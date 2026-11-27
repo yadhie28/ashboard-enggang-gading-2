@@ -260,7 +260,18 @@ function updateRoleUI() {
       }
     }
   }
+
+  // Refresh Jasa Pelayanan tab masking/PIN state if initialized
+  if (typeof window.refreshJasaPelayananPrivacy === 'function') {
+    window.refreshJasaPelayananPrivacy();
+  }
 }
+
+window.isClinicalUnlocked = function () {
+  return state.role === 'clinical';
+};
+window.openPinModal = openPinModal;
+window.lockToManagementMode = lockToManagementMode;
 
 function openPinModal() {
   const modal = document.getElementById('pinModal');

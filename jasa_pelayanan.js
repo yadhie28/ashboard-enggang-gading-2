@@ -48,6 +48,82 @@
     return window.JASA_PELAYANAN_DATA || null;
   }
 
+  function isPrivacyUnlocked() {
+    if (typeof window.isClinicalUnlocked === 'function') {
+      return window.isClinicalUnlocked();
+    }
+    return localStorage.getItem('eg2_role') === 'clinical';
+  }
+
+  function maskPersonName(name) {
+    if (isPrivacyUnlocked() || !name) return name || '';
+    const str = String(name).trim();
+    const commaIdx = str.indexOf(',');
+    const mainName = commaIdx >= 0 ? str.slice(0, commaIdx) : str;
+    const suffix = commaIdx >= 0 ? str.slice(commaIdx) : '';
+    const maskedMain = mainName
+      .split(/\s+/)
+      .map(w => (w.length <= 1 ? w : w[0] + '***'))
+      .join(' ');
+    return maskedMain + suffix;
+  }
+
+  function maskAccount(rek) {
+    if (isPrivacyUnlocked() || !rek) return rek || '-';
+    const str = String(rek).trim();
+    const bankMatch = str.match(/^([A-Za-z\s]+?)\s+([0-9\s-]+)$/);
+    if (bankMatch) {
+      const bank = bankMatch[1].trim();
+      const digits = bankMatch[2].replace(/\s+/g, '');
+      const tail = digits.length > 4 ? digits.slice(-4) : digits;
+      return `${bank} ••••••${tail}`;
+    }
+    const digits = str.replace(/\s+/g, '');
+    const tail = digits.length > 4 ? digits.slice(-4) : digits;
+    return `••••••${tail}`;
+  }
+
+  function maskSensitiveText(text) {
+    if (isPrivacyUnlocked() || !text) return text || '';
+    let out = String(text);
+    // Mask bank account patterns like "BSI 7342906111" or "1021 125284"
+    out = out.replace(/\b(BSI|BRI|BNI|BCA|Mandiri|Bank\s+Kalbar)\s+[0-9][0-9\s-]{5,}/gi, (m, bank) => {
+      const digits = m.replace(/[^0-9]/g, '');
+      return `${bank} ••••••${digits.slice(-4)}`;
+    });
+    out = out.replace(/\b\d{4}\s\d{5,}\b/g, (m) => `••••••${m.replace(/\s+/g, '').slice(-4)}`);
+    // Mask known staff full names in audit/recommendation text
+    const data = getData();
+    if (data && Array.isArray(data.staffOverall)) {
+      data.staffOverall.forEach(s => {
+        if (!s.nama) return;
+        const full = s.nama.trim();
+        const base = full.split(',')[0].trim();
+        const masked = maskPersonName(full);
+        const maskedBase = maskPersonName(base);
+        if (full.length > 4 && out.includes(full)) {
+          out = out.split(full).join(masked);
+        }
+        if (base.length > 4 && out.includes(base)) {
+          out = out.split(base).join(maskedBase);
+        }
+      });
+    }
+    return out;
+  }
+
+  function promptPinForJasaPelayanan(reasonMsg) {
+    if (typeof showToast === 'function' && reasonMsg) {
+      showToast(reasonMsg, 'info');
+    }
+    if (typeof window.openPinModal === 'function') {
+      window.openPinModal();
+    } else {
+      const roleBtn = document.getElementById('roleToggleBtn');
+      if (roleBtn) roleBtn.click();
+    }
+  }
+
   function getFilteredRecords() {
     const data = getData();
     if (!data) return { staff: [], periodObj: null, isAll: true };
@@ -81,13 +157,18 @@
     }
     if (jpState.search.trim()) {
       const q = jpState.search.trim().toLowerCase();
-      list = list.filter(s =>
-        s.nama.toLowerCase().includes(q) ||
-        (s.rekening || '').toLowerCase().includes(q) ||
-        (s.gol || '').toLowerCase().includes(q) ||
-        (s.status || '').toLowerCase().includes(q) ||
-        (s.role || '').toLowerCase().includes(q)
-      );
+      const unlocked = isPrivacyUnlocked();
+      list = list.filter(s => {
+        const displayName = (unlocked ? s.nama : maskPersonName(s.nama)).toLowerCase();
+        const displayRek = (unlocked ? (s.rekening || '') : maskAccount(s.rekening)).toLowerCase();
+        return (
+          displayName.includes(q) ||
+          displayRek.includes(q) ||
+          (s.gol || '').toLowerCase().includes(q) ||
+          (s.status || '').toLowerCase().includes(q) ||
+          (s.role || '').toLowerCase().includes(q)
+        );
+      });
     }
 
     const dir = jpState.sortDir === 'asc' ? 1 : -1;
@@ -188,9 +269,26 @@
           <button class="btn btn-secondary btn-sm" id="jpBtnCopyExecutive" title="Salin Ringkasan Eksekutif Keuangan & MARS ke Clipboard">
             📋 Salin Laporan Eksekutif
           </button>
-          <button class="btn btn-primary btn-sm" id="jpBtnExportCsv" title="Unduh Data Terfilter dalam Format CSV Excel">
-            ⬇️ Ekspor CSV
+          <button class="btn btn-primary btn-sm" id="jpBtnExportCsv" title="${isPrivacyUnlocked() ? 'Unduh Data Terfilter dalam Format CSV Excel' : 'Memerlukan PIN untuk mengunduh rincian pegawai (CSV)'}">
+            ${isPrivacyUnlocked() ? '⬇️ Ekspor CSV' : '🔒 Ekspor CSV (PIN)'}
           </button>
+        </div>
+      </div>
+
+      <!-- Privacy & PIN Protection Bar -->
+      <div class="jp-privacy-bar ${isPrivacyUnlocked() ? 'jp-privacy-unlocked' : 'jp-privacy-locked'}">
+        <div class="jp-privacy-bar-left">
+          <span class="jp-privacy-icon">${isPrivacyUnlocked() ? '🔓' : '🛡️'}</span>
+          <span>
+            ${isPrivacyUnlocked()
+              ? '<strong>Akses Penuh Aktif:</strong> Identitas pegawai, nomor rekening bank, slip individual, dan ekspor CSV sedang ditampilkan.'
+              : '<strong>Mode Privasi Aktif (UU PDP No. 27/2022):</strong> Nama pegawai, nomor rekening bank, slip individual, dan ekspor CSV disamarkan. Buka dengan PIN untuk melihat rincian lengkap.'}
+          </span>
+        </div>
+        <div class="jp-privacy-actions">
+          ${isPrivacyUnlocked()
+            ? '<button class="btn btn-secondary btn-sm" id="jpBtnLockPrivacy">🔒 Kunci Privasi</button>'
+            : '<button class="btn btn-primary btn-sm" id="jpBtnUnlockPrivacy">🔓 Buka Akses PIN</button>'}
         </div>
       </div>
 
@@ -453,10 +551,10 @@
         <div class="jp-card-header" style="flex-wrap:wrap; gap:0.75rem;">
           <div>
             <h3 class="jp-card-title">👥 Rincian Remunerasi &amp; Slip Digital Per Pegawai</h3>
-            <p class="jp-card-desc">Klik nama pegawai untuk melihat riwayat tren bulanan &amp; rincian slip per bulan. Total tampil: <strong>${staff.length}</strong> pegawai.</p>
+            <p class="jp-card-desc">${isPrivacyUnlocked() ? 'Klik nama pegawai untuk melihat riwayat tren bulanan &amp; rincian slip per bulan.' : 'Identitas &amp; nomor rekening disamarkan. Buka PIN untuk melihat slip individual per pegawai.'} Total tampil: <strong>${staff.length}</strong> pegawai.</p>
           </div>
           <div class="jp-search-wrap">
-            <input type="text" id="jpStaffSearch" class="jp-input" placeholder="🔍 Cari nama, rekening, golongan..." value="${esc(jpState.search)}" />
+            <input type="text" id="jpStaffSearch" class="jp-input" placeholder="${isPrivacyUnlocked() ? '🔍 Cari nama, rekening, golongan...' : '🔍 Cari status, peran, golongan...'}" value="${esc(jpState.search)}" />
           </div>
         </div>
         <div class="table-responsive">
@@ -478,12 +576,15 @@
               </tr>
             </thead>
             <tbody>
-              ${staff.map((s, idx) => `
-                <tr class="jp-staff-row" data-staff-name="${esc(s.nama)}" title="Klik untuk melihat profil & tren bulanan ${esc(s.nama)}">
+              ${staff.map((s, idx) => {
+                const dispName = maskPersonName(s.nama);
+                const dispRek = maskAccount(s.rekening);
+                return `
+                <tr class="jp-staff-row" data-staff-name="${esc(s.nama)}" title="${isPrivacyUnlocked() ? `Klik untuk melihat profil & tren bulanan ${esc(dispName)}` : '🔒 Buka PIN untuk melihat profil & slip remunerasi pegawai'}">
                   <td>${idx + 1}</td>
                   <td>
-                    <div class="jp-staff-name">${esc(s.nama)}</div>
-                    <div class="jp-staff-rek">Rek: ${esc(s.rekening)} &bull; Gol: ${esc(s.gol === '0' ? 'Non-ASN' : s.gol)}</div>
+                    <div class="jp-staff-name">${esc(dispName)}</div>
+                    <div class="jp-staff-rek">Rek: ${esc(dispRek)} &bull; Gol: ${esc(s.gol === '0' ? 'Non-ASN' : s.gol)}</div>
                   </td>
                   <td>
                     <span class="jp-status-pill jp-st-${statusKey(s.status)}">${esc(s.status)}</span>
@@ -499,7 +600,8 @@
                   <td class="num"><strong>${fmtRp(s.nettoTotal)}</strong></td>
                   <td class="num">${fmtRp(s.nettoPerHK)}</td>
                 </tr>
-              `).join('')}
+              `;
+              }).join('')}
             </tbody>
           </table>
         </div>
@@ -602,8 +704,8 @@
                 <span class="jp-audit-period">&bull; ${esc(f.period)}</span>
               </div>
             </div>
-            <h4 class="jp-audit-title">${esc(f.title)}</h4>
-            <p class="jp-audit-detail">${esc(f.detail)}</p>
+            <h4 class="jp-audit-title">${esc(maskSensitiveText(f.title))}</h4>
+            <p class="jp-audit-detail">${esc(maskSensitiveText(f.detail))}</p>
           </div>
         `).join('')}
       </div>
@@ -670,7 +772,7 @@
           <ul>
             <li><strong>Kontrol Versi &amp; Deduplikasi Daftar Remunerasi:</strong> Terapkan penomoran dokumen baku (mis. <code>JP-EG2-2026-02-REV1</code>) sebelum pencairan. Pada data mentah ditemukan 1 sheet duplikat identik (Rp 86,41 jt) dan 1 versi pra-revisi yang berisiko memicu <em>double-counting</em> dalam pelaporan manajemen.</li>
             <li><strong>Review Kepatuhan PPh Pasal 21 (PMK 168/2023):</strong> Evaluasi pemotongan pajak 0% pada PPPK Gol VII dan Non-ASN/BLUD (vs 5% PNS &amp; PPPK Gol X). Pastikan penghasilan bruto gabungan (Gaji/Honor + Jasa Pelayanan) telah diuji terhadap batas PTKP &amp; skema TER agar tidak muncul kurang bayar saat SPT Tahunan.</li>
-            <li><strong>Pengendalian Internal Master Payroll:</strong> Perubahan rekening bank pegawai (terdeteksi pada <em>Ratna Yuniawati</em> dari Bank Kalbar ke BSI) wajib melalui form otorisasi tertulis &amp; verifikasi <em>maker-checker</em> oleh Bendahara.</li>
+            <li><strong>Pengendalian Internal Master Payroll:</strong> Perubahan rekening bank pegawai (terdeteksi pada <em>${esc(isPrivacyUnlocked() ? 'Ratna Yuniawati' : 'R*** Y***')}</em> dari Bank Kalbar ke BSI) wajib melalui form otorisasi tertulis &amp; verifikasi <em>maker-checker</em> oleh Bendahara.</li>
             <li><strong>Transparansi Rekonsiliasi Susulan:</strong> Pada Des 2025, 40,9% total penerimaan berasal dari 2 tahap Susulan (Rp 66,75 jt). Buat log pencatatan piutang klaim pending BPJS per bulan layanan agar staf memahami jadwal pencairan susulan.</li>
           </ul>
         </div>
@@ -892,6 +994,10 @@
 
   /* ==================== STAFF DETAIL MODAL ==================== */
   function openStaffModal(staffName) {
+    if (!isPrivacyUnlocked()) {
+      promptPinForJasaPelayanan('🔒 Masukkan PIN untuk membuka rincian slip remunerasi pegawai.');
+      return;
+    }
     const data = getData();
     if (!data) return;
     const st = data.staffOverall.find(s => s.nama === staffName);
@@ -968,6 +1074,10 @@
 
   /* ==================== EXPORT & COPY ==================== */
   function exportFilteredCsv(staff) {
+    if (!isPrivacyUnlocked()) {
+      promptPinForJasaPelayanan('🔒 Ekspor CSV rincian pegawai memerlukan verifikasi PIN.');
+      return;
+    }
     const headers = ['No', 'Nama', 'No_Rekening', 'Golongan', 'Status_Kepegawaian', 'Peran_Klinis', 'Index_TkLsg', 'Index_Lsg', 'Hari_Kerja', 'Jasa_TkLsg_Bruto', 'Jasa_Lsg_Bruto', 'Proporsi_Kebijakan_Bruto', 'Total_Bruto', 'Total_Pajak', 'Total_Netto', 'Netto_Per_HK'];
     const lines = [headers.join(',')];
     staff.forEach((s, i) => {
@@ -1090,6 +1200,18 @@
     const btnCopy = document.getElementById('jpBtnCopyExecutive');
     if (btnCopy) btnCopy.addEventListener('click', () => copyExecutiveSummary(data));
 
+    const btnUnlock = document.getElementById('jpBtnUnlockPrivacy');
+    if (btnUnlock) btnUnlock.addEventListener('click', () => promptPinForJasaPelayanan());
+
+    const btnLock = document.getElementById('jpBtnLockPrivacy');
+    if (btnLock) {
+      btnLock.addEventListener('click', () => {
+        if (typeof window.lockToManagementMode === 'function') {
+          window.lockToManagementMode();
+        }
+      });
+    }
+
     const modal = document.getElementById('jpStaffDetailModal');
     const closeBtn = document.getElementById('jpModalCloseBtn');
     if (closeBtn && modal) {
@@ -1103,6 +1225,12 @@
       jpState.initialized = true;
     }
     renderAll();
+  };
+
+  window.refreshJasaPelayananPrivacy = function () {
+    if (jpState.initialized) {
+      renderAll();
+    }
   };
 
   document.addEventListener('DOMContentLoaded', () => {
