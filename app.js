@@ -401,6 +401,8 @@ function setupEventListeners() {
 
       if (targetId === 'tabAnalytics') {
         renderBorChart();
+      } else if (targetId === 'tabJasaPelayanan' && typeof window.initJasaPelayananModule === 'function') {
+        window.initJasaPelayananModule();
       }
       if (targetId === 'tabBarberJohnson') {
         renderBarberJohnsonTab();
@@ -1890,7 +1892,8 @@ function initClinicalCommandPalette() {
       { name: 'Papan Operan Jaga Shift (Handover)', tab: 'tabHandover', tag: 'Navigasi' },
       { name: 'Tren Hunian & Analisis BOR', tab: 'tabAnalytics', tag: 'Navigasi' },
       { name: 'Direktori Master Pasien (Direktori)', tab: 'tabDirectory', tag: 'Navigasi' },
-      { name: 'Kronologi Rawat Pasien (CPPT)', tab: 'tabChronology', tag: 'Navigasi' }
+      { name: 'Kronologi Rawat Pasien (CPPT)', tab: 'tabChronology', tag: 'Navigasi' },
+      { name: 'Analisis Jasa Pelayanan JKN & MARS', tab: 'tabJasaPelayanan', tag: 'Keuangan' }
     ].filter(n => !q || n.name.toLowerCase().includes(q));
 
     if (navItems.length > 0) {
