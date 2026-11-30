@@ -246,7 +246,7 @@
       const sumHp26 = m26.reduce((s, m) => s + m.clinical.hp, 0);
       const avgYield = sumHp26 > 0 ? sumJl26 / sumHp26 : 0;
       yieldVal = fmtRp(avgYield) + ' / HP';
-      yieldSub = `Rata-rata Jan–Agu 2026 (${sumHp26.toLocaleString('id-ID')} HP)`;
+      yieldSub = `Rata-rata Jan–Sep 2026 (${sumHp26.toLocaleString('id-ID')} HP)`;
     }
 
     const periodTitle = isAll
@@ -304,7 +304,7 @@
 
         <div class="jp-filters">
           <select id="jpFilterPeriod" class="jp-select" aria-label="Pilih Periode">
-            <option value="ALL" ${jpState.period === 'ALL' ? 'selected' : ''}>📅 Semua Periode (Des 2025 – Agu 2026)</option>
+            <option value="ALL" ${jpState.period === 'ALL' ? 'selected' : ''}>📅 Semua Periode (Des 2025 – Sep 2026)</option>
             ${data.monthly.map(m => `<option value="${m.period}" ${jpState.period === m.period ? 'selected' : ''}>${esc(m.labelBulan)} (${fmtRpShort(m.nettoTotal)})</option>`).join('')}
           </select>
           <select id="jpFilterStatus" class="jp-select" aria-label="Filter Status Kepegawaian">
@@ -396,7 +396,7 @@
           <div class="modal-header">
             <div>
               <h3 class="modal-title" id="jpModalStaffTitle">Profil Remunerasi Pegawai</h3>
-              <span class="caption-text" id="jpModalStaffSub">Riwayat Jasa Pelayanan Des 2025 – Agu 2026</span>
+              <span class="caption-text" id="jpModalStaffSub">Riwayat Jasa Pelayanan Des 2025 – Sep 2026</span>
             </div>
             <button class="modal-close-btn" id="jpModalCloseBtn">&times;</button>
           </div>
@@ -425,7 +425,7 @@
         <div class="jp-card jp-span-2">
           <div class="jp-card-header">
             <div>
-              <h3 class="jp-card-title">📈 Tren Bulanan Komposisi Jasa Pelayanan (Des 2025 – Agu 2026)</h3>
+              <h3 class="jp-card-title">📈 Tren Bulanan Komposisi Jasa Pelayanan (Des 2025 – Sep 2026)</h3>
               <p class="jp-card-desc">Perbandingan Jasa Tak Langsung, Jasa Langsung R.Inap, dan Proporsi Kebijakan (sudah dideduplikasi dari sheet ganda &amp; revisi).</p>
             </div>
             <div class="jp-legend-inline">
@@ -618,7 +618,7 @@
           <div class="jp-card-header">
             <div>
               <h3 class="jp-card-title">🩺 Korelasi Beban Kerja Klinis (BOR %) vs Yield Jasa Langsung per Hari Perawatan (Rp/HP)</h3>
-              <p class="jp-card-desc">Integrasi data sensus rawat inap Ruang Enggang Gading 2 (<code>hospital_indicators.json</code>) dengan realisasi Jasa Pelayanan JKN Jan–Agu 2026.</p>
+              <p class="jp-card-desc">Integrasi data sensus rawat inap Ruang Enggang Gading 2 (<code>hospital_indicators.json</code>) dengan realisasi Jasa Pelayanan JKN, Susulan &amp; Umum Jan–Sep 2026.</p>
             </div>
             <div class="jp-legend-inline">
               <span><i style="background:#0284c7"></i>BOR (%)</span>
@@ -637,7 +637,7 @@
         <div class="jp-card jp-span-2">
           <div class="jp-card-header">
             <div>
-              <h3 class="jp-card-title">📊 Matriks Integrasi Indikator Mutu RS &amp; Produktivitas Jasa Pelayanan (Jan–Agu 2026)</h3>
+              <h3 class="jp-card-title">📊 Matriks Integrasi Indikator Mutu RS &amp; Produktivitas Jasa Pelayanan (Jan–Sep 2026)</h3>
               <p class="jp-card-desc">Menghubungkan beban kerja asuhan keperawatan (HP/Perawat Aktif) dengan produktivitas finansial per hari rawat dan per episode pulang (klaim).</p>
             </div>
           </div>
