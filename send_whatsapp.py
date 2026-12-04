@@ -2,8 +2,7 @@
 """
 Sistem Pengirim Pesan WhatsApp Messenger
 Tujuan: Kepala Ruang Enggang Gading 2 (Ns. Rusmulyadi, S.Kep.,M.A.R.S)
-Nomor : +6281284070082
-Isi    : 'Test Boss' (atau pesan sensus / dinamis lainnya)
+Nomor : disetel via variabel lingkungan KARU_WA_PHONE (tidak disimpan di kode publik)
 """
 
 import os
@@ -20,11 +19,11 @@ DEFAULT_RECIPIENT = {
     "name": "Ns. Rusmulyadi, S.Kep.,M.A.R.S",
     "role": "Kepala Ruang Enggang Gading 2",
     "hospital": "RSUD Dr. Soedarso Pontianak",
-    "phone_raw": "+6281284070082",
-    "phone": "6281284070082"  # Format nomor internasional WhatsApp
+    "phone_raw": os.getenv("KARU_WA_PHONE_RAW", "+62 812-xxxx-0082"),
+    "phone": os.getenv("KARU_WA_PHONE", "")
 }
 
-DEFAULT_MESSAGE = "Test Boss"
+DEFAULT_MESSAGE = ""
 
 def normalize_phone_number(phone: str) -> str:
     """Membersihkan dan menstandarkan nomor HP ke format internasional WhatsApp."""
@@ -366,9 +365,9 @@ def main():
         print("[INFO] Pengiriman pesan WhatsApp ke Kepala Ruang telah dinonaktifkan (WHATSAPP_ENABLED = False).")
         return
     parser = argparse.ArgumentParser(description="Kirim Pesan WhatsApp ke Kepala Ruang Enggang Gading 2")
-    parser.add_argument("-m", "--message", default=None, help="Isi pesan (default: 'Test Boss' atau template sensus bila --sensus aktif)")
+    parser.add_argument("-m", "--message", default=None, help="Isi pesan (default: kosong atau template sensus bila --sensus aktif)")
     parser.add_argument("--sensus", action="store_true", help="Gunakan template resmi laporan sensus WhatsApp EG2 (format bold baku)")
-    parser.add_argument("-p", "--phone", default=DEFAULT_RECIPIENT["phone"], help="Nomor tujuan (default: 6281284070082)")
+    parser.add_argument("-p", "--phone", default=DEFAULT_RECIPIENT["phone"], help="Nomor tujuan (default: )")
     parser.add_argument("--mode", choices=["web", "app", "universal"], default="web", help="Mode peluncuran: web (WhatsApp Web langsung), app (Aplikasi Desktop), universal (wa.me)")
     parser.add_argument("--gateway", choices=["fonnte", "wablas"], help="Kirim melalui Gateway API otomatis di background (dari nomor bot mana pun)")
     parser.add_argument("--token", help="API Token untuk gateway Fonnte / Wablas")

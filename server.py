@@ -358,11 +358,11 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                     "name": "Ns. Rusmulyadi, S.Kep.,M.A.R.S",
                     "role": "Kepala Ruang Enggang Gading 2",
                     "hospital": "RSUD Dr. Soedarso Pontianak",
-                    "phone": "6281284070082",
-                    "phoneFormatted": "+62 812-8407-0082"
+                    "phone": os.getenv("KARU_WA_PHONE", ""),
+                    "phoneFormatted": "+62 812-xxxx-0082"
                 },
-                "defaultMessage": "Test Boss",
-                "defaultUrl": "https://wa.me/6281284070082?text=Test%20Boss",
+                "defaultMessage": "",
+                "defaultUrl": "https://api.whatsapp.com/send",
                 "status": "ready"
             }
             self.wfile.write(json.dumps(info, ensure_ascii=False).encode("utf-8"))
