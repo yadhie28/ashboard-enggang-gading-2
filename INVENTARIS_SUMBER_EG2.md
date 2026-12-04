@@ -21,3 +21,4 @@
 | `Px Awal: 52`, `Px Sekarang: 54`, `Operan Jaga: Minggu, 18 Oktober 2026` | **(D)** | **Dihapus** → dihitung otomatis dari data nyata (tampil `—` sebelum dimuat) |
 | Template WA `"Test Boss"`, nomor WA Karu terbuka, token Fonnte di kode publik | **(D)** | **Dihapus / diamankan** (nomor disamarkan `+62 812-xxxx-0082`, token dihapus dari kode publik) |
 | Menu `Analisis Jasa Pelayanan` (agregat bulanan & rincian per pegawai) | **(B/D)** | Agregat dipertahankan dengan catatan *perlu verifikasi dokumen keuangan RS*; **rincian penghasilan per pegawai dikunci di balik PIN Mode Klinis**; narasi hardcoded Jul–Agu diganti otomatis dari data |
+
