@@ -541,6 +541,21 @@
 
   /* ==================== SUB-VIEW 2: RINCIAN PER PEGAWAI ==================== */
   function renderStaffView(data, staff, isAll) {
+    if (!isPrivacyUnlocked()) {
+      return `
+        <div class="jp-card" style="text-align:center; padding:2.2rem 1.5rem;">
+          <div style="font-size:2rem; margin-bottom:0.5rem;">🔒</div>
+          <h3 class="jp-card-title" style="margin-bottom:0.4rem;">Rincian Jasa Pelayanan Per Pegawai Dilindungi PIN</h3>
+          <p class="jp-card-desc" style="max-width:520px; margin:0 auto 1rem auto;">
+            Demi privasi penghasilan individu, rincian jasa pelayanan, pajak, dan nomor rekening per pegawai tidak ditampilkan pada tampilan publik. Buka <strong>Mode Klinis (PIN)</strong> untuk melihat rincian per orang.
+          </p>
+          <button type="button" class="btn btn-primary btn-sm" onclick="if(typeof window.openPinModal==='function') window.openPinModal();">
+            🔓 Buka PIN Mode Klinis
+          </button>
+        </div>
+      `;
+    }
+
     const sortArrow = (col) => {
       if (jpState.sortBy !== col) return '<span class="jp-sort-icon">⇅</span>';
       return jpState.sortDir === 'asc' ? '<span class="jp-sort-icon active">▲</span>' : '<span class="jp-sort-icon active">▼</span>';
@@ -629,8 +644,17 @@
             ${buildClinicalCorrelationSvg(m26)}
           </div>
           <div class="jp-insight-box jp-insight-warning">
-            <strong>🚨 Temuan Kunci MARS (Workload-Remuneration Paradox):</strong>
-            Pada <strong>Juli–Agustus 2026</strong>, tingkat hunian mencapai puncak beban kerja (<strong>BOR 92,74% &amp; 92,17%</strong>, 1.600+ Hari Perawatan/bulan) dengan pemanjangan <strong>AVLOS 13,64 &amp; 13,11 hari</strong>. Namun pada Agustus 2026, yield Jasa Langsung justru merosot ke <strong>Rp 12.552/HP</strong> (terendah sepanjang 2026, turun -39,6% dari Feb Rp 20.793/HP). Dalam sistem <strong>INA-CBG (Prospective Payment)</strong>, pemanjangan lama rawat (AVLOS &gt; 9 hari) dan penurunan BTO (2,11–2,18) menunda siklus penagihan klaim pasien pulang sekaligus menggerus margin rumah sakit per hari rawat.
+            <strong>📊 Ringkasan Data Korelasi Klinis vs Jasa Langsung (Otomatis):</strong>
+            ${(() => {
+              const valid = m26.filter(m => m.clinical && m.clinical.hp > 0);
+              if (!valid.length) return 'Data korelasi bulanan belum tersedia.';
+              const maxBorM = valid.reduce((a, b) => (b.clinical.bor > a.clinical.bor ? b : a));
+              const minYieldM = valid.reduce((a, b) => ((b.jlBruto / b.clinical.hp) < (a.jlBruto / a.clinical.hp) ? b : a));
+              const maxYieldM = valid.reduce((a, b) => ((b.jlBruto / b.clinical.hp) > (a.jlBruto / a.clinical.hp) ? b : a));
+              const minY = Math.round(minYieldM.jlBruto / minYieldM.clinical.hp);
+              const maxY = Math.round(maxYieldM.jlBruto / maxYieldM.clinical.hp);
+              return `BOR tertinggi tercatat pada <strong>${esc(maxBorM.labelBulan)}</strong> (${maxBorM.clinical.bor}%, ${maxBorM.clinical.hp.toLocaleString('id-ID')} HP). Yield Jasa Langsung per HP tertinggi pada <strong>${esc(maxYieldM.labelBulan)}</strong> (Rp ${maxY.toLocaleString('id-ID')}/HP) dan terendah pada <strong>${esc(minYieldM.labelBulan)}</strong> (Rp ${minY.toLocaleString('id-ID')}/HP). <em>Catatan: angka jasa pelayanan bersumber dari rekap internal ruangan dan perlu verifikasi terhadap dokumen keuangan resmi RS.</em>`;
+            })()}
           </div>
         </div>
 

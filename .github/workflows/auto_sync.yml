@@ -44,11 +44,7 @@ jobs:
           python run_build_data.py
 
       # Pengiriman WA otomatis dinonaktifkan atas permintaan pengguna
-      # - name: Send Daily Census WhatsApp Report (Auto Catch-Up 07.00, 14.00, 20.00 WIB)
-      #   env:
-      #     FONNTE_TOKEN: ${{ secrets.FONNTE_TOKEN || 'Ayfow2x1hFiscQZSphzq' }}
-      #   run: |
-      #     python send_whatsapp.py --sensus --scheduled-only --gateway fonnte --token "$FONNTE_TOKEN"
+      # (Jika diaktifkan kembali, wajib menggunakan GitHub Secrets: secrets.FONNTE_TOKEN)
 
       - name: Commit Updated Data to Repository
         run: |

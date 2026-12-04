@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="index.css?v=20261127_02">
+  <link rel="stylesheet" href="index.css?v=20261204_01">
 </head>
 <body>
   <!-- Header / Navigation -->
@@ -22,8 +22,8 @@
         <div class="brand-text">
           <div class="brand-title-row">
             <h1 class="brand-title">Ruang Enggang Gading 2</h1>
-            <span class="badge live-badge" id="liveIndicator">
-              <span class="pulsing-dot"></span> LIVE SENSUS
+            <span class="badge badge-outline" id="liveIndicator">
+              Memuat status...
             </span>
           </div>
           <p class="brand-subtitle">RSUD Dr. Soedarso &bull; Rawat Inap EG 2A & EG 2B</p>
@@ -42,7 +42,7 @@
         <button class="btn btn-icon" id="nextDayBtn" title="Hari Berikutnya">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
         </button>
-        <button class="btn btn-secondary btn-sm" id="todayBtn">Hari Ini</button>
+        <button class="btn btn-secondary btn-sm" id="todayBtn">Data Terbaru</button>
       </div>
 
       <!-- Action Tools -->
@@ -71,33 +71,32 @@
           </button>
         </div>
 
-        <!-- Tombol Eksekusi Pengambilan Data Real-Time & Kirim Sensus WA -->
-        <button class="btn btn-wa-realtime" id="btnRealtimeSyncWA" title="Eksekusi penarikan data real-time dari spreadsheet, susun laporan sensus dengan pembanding shift terakhir (07.00 / 14.00 / 20.00), dan langsung kirimkan via WhatsApp ke Kepala Ruang">
-          <span class="btn-wa-icon">⚡</span>
+        <!-- Tombol Ringkasan Sensus & Kirim WA -->
+        <button class="btn btn-wa-realtime" id="btnRealtimeSyncWA" title="Susun ringkasan sensus dari data terbaru spreadsheet dan siapkan pesan WhatsApp untuk Kepala Ruang">
+          <span class="btn-wa-icon">📋</span>
           <div class="btn-wa-text-col">
-            <span class="btn-wa-main-title">Tarik Real-Time &amp; Kirim WA</span>
-            <span class="btn-wa-sub-title">Pembanding Shift Terakhir</span>
+            <span class="btn-wa-main-title">Ringkasan Sensus &amp; WA</span>
+            <span class="btn-wa-sub-title">Dari Data Sensus Terakhir</span>
           </div>
         </button>
 
-        <!-- Shift Auto-Sync Widget (07.00, 14.00, 20.00) -->
+        <!-- Status Penarikan Data -->
         <div class="sync-widget" id="syncWidget">
-          <button class="btn btn-primary btn-sm btn-sync-action" id="syncSheetsBtn" title="Tarik data terbaru dari Google Spreadsheet sekarang (Sinkron Manual)">
+          <button class="btn btn-primary btn-sm btn-sync-action" id="syncSheetsBtn" title="Muat ulang data dari file hasil tarikan spreadsheet">
             <svg class="sync-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-            <span id="syncBtnText">Sinkron Data</span>
+            <span id="syncBtnText">Muat Ulang Data</span>
           </button>
-          <button class="btn-sync-schedule-pill" id="openSyncModalBtn" title="Jadwal Tarik Otomatis Tiap Shift: 07:00 (07.00 – 07.15), 14:00 (14.00 – 14.15), 20:00 (20.00 – 20.15) WIB dilengkapi Auto Catch-Up. Klik untuk info detail &amp; riwayat.">
-            <span class="sync-schedule-icon">⏱️</span>
+          <button class="btn-sync-schedule-pill" id="openSyncModalBtn" title="Lihat status penarikan data dan informasi arsip Ruang Enggang Gading 2">
+            <span class="sync-schedule-icon">📁</span>
             <div class="sync-schedule-text-col">
-              <span class="sync-schedule-tag">Auto-Sync Shift</span>
-              <span class="sync-schedule-next" id="syncScheduleNextBadge">Berikutnya: 14:00</span>
+              <span class="sync-schedule-tag">Status Data</span>
+              <span class="sync-schedule-next" id="syncScheduleNextBadge">Memuat...</span>
             </div>
-            <span class="sync-live-dot pulse-emerald" title="Scheduler Aktif"></span>
           </button>
         </div>
 
         <!-- Tombol Ekspor Bundle HL7 FHIR v4 Sensus Bangsal -->
-        <button class="btn btn-fhir-ward" id="btnExportWardFhir" title="Ekspor Seluruh Sensus Pasien Bangsal (56 Bed) ke Bundle Standar HL7 FHIR Release 4 (SatuSehat Ready)">
+        <button class="btn btn-fhir-ward" id="btnExportWardFhir" title="Ekspor Sensus Pasien Bangsal (56 Bed) ke Format HL7 FHIR R4 (belum divalidasi SatuSehat)">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span class="fhir-btn-text">Ekspor FHIR v4</span>
         </button>
@@ -117,6 +116,17 @@
 
   <!-- Main Container -->
   <main class="main-content">
+    <!-- Peringatan Arsip (tampil otomatis bila data terakhir > 1 hari dari hari ini) -->
+    <div id="archiveWarningBanner" style="display:none; background:#fef3c7; border:1px solid #f59e0b; color:#92400e; padding:0.7rem 1rem; border-radius:10px; margin-bottom:0.85rem; font-size:0.86rem; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
+      <span id="archiveWarningText">⚠️ Data terakhir lebih tua dari hari ini (mode arsip).</span>
+    </div>
+
+    <!-- Banner Gagal Memuat Data (tanpa data contoh/fallback) -->
+    <div id="dataLoadErrorBanner" style="display:none; background:#fee2e2; border:1px solid #ef4444; color:#991b1b; padding:0.85rem 1rem; border-radius:10px; margin-bottom:0.85rem; font-size:0.9rem; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
+      <span id="dataLoadErrorText">❌ Gagal memuat data, coba lagi.</span>
+      <button type="button" class="btn btn-primary btn-sm" id="btnRetryLoadData">🔄 Coba Lagi</button>
+    </div>
+
     <!-- Navigation Tabs & Filter Bar -->
     <section class="navigation-controls">
       <div class="tab-pills" role="tablist">
@@ -160,42 +170,12 @@
         <button class="filter-chip" data-filter="Onkologi">Onkologi / Kanker</button>
         <button class="filter-chip" data-filter="Rencana Pulang">Rencana Pulang</button>
         <button class="filter-chip" data-filter="Monitoring DM">Monitoring DM</button>
-        <button class="filter-chip chip-ews-high" data-filter="ews-high" title="Filter Pasien EWS Kritis (Skor ≥ 7)">🚨 EWS Kritis (≥7)</button>
-        <button class="filter-chip chip-ews-medium" data-filter="ews-medium" title="Filter Pasien EWS Waspada (Skor 5-6 / Ekstrem 3)">⚠️ EWS Waspada (5-6)</button>
         <button class="filter-chip" data-filter="empty">Bed Kosong / BAU</button>
       </div>
     </section>
 
     <!-- TAB 1: DENAH BED & SENSUS PASIEN -->
     <section id="tabBedMap" class="tab-content">
-      <!-- EWS/NEWS2 Clinical Triage Surveillance Bar -->
-      <div class="ews-surveillance-strip" id="ewsSurveillanceStrip">
-        <div class="ews-strip-left">
-          <span class="ews-strip-icon">🛡️</span>
-          <div>
-            <h4 class="ews-strip-title">Surveilans Klinis EWS / NEWS2 (56 Bed Rawat Inap)</h4>
-            <span class="ews-strip-desc">Pemantauan Triase Fisiologis &amp; Deteksi Dini Perburukan Pasien (Standar Royal College of Physicians &amp; Kemenkes SatuSehat)</span>
-          </div>
-        </div>
-        <div class="ews-strip-counters">
-          <div class="ews-counter-pill counter-high" id="filterEwsHigh" role="button" tabindex="0" title="Klik untuk menyaring pasien risiko tinggi (NEWS2 ≥ 7)">
-            <span class="pulse-indicator-red"></span>
-            <span class="ews-counter-val" id="cntEwsHigh">0</span>
-            <span class="ews-counter-lbl">Risiko Tinggi (≥ 7)</span>
-          </div>
-          <div class="ews-counter-pill counter-medium" id="filterEwsMedium" role="button" tabindex="0" title="Klik untuk menyaring pasien risiko sedang (NEWS2 5-6)">
-            <span class="dot-indicator-amber"></span>
-            <span class="ews-counter-val" id="cntEwsMedium">0</span>
-            <span class="ews-counter-lbl">Risiko Sedang (5-6)</span>
-          </div>
-          <div class="ews-counter-pill counter-low" id="filterEwsLow" role="button" tabindex="0" title="Klik untuk menyaring pasien stabil">
-            <span class="dot-indicator-green"></span>
-            <span class="ews-counter-val" id="cntEwsLow">0</span>
-            <span class="ews-counter-lbl">Stabil / Rendah (0-4)</span>
-          </div>
-        </div>
-      </div>
-
       <!-- KPI Summary Grid (Daily Census) -->
       <section class="kpi-grid daily-census-kpi-grid">
         <div class="kpi-card card-glow-primary">
@@ -225,8 +205,8 @@
             </div>
           </div>
           <div class="kpi-value-row">
-            <span class="kpi-value" id="kpiBor">--%</span>
-            <span class="status-chip chip-success" id="kpiBorStatus">Optimal</span>
+            <span class="kpi-value" id="kpiBor">—</span>
+            <span class="status-chip" id="kpiBorStatus">—</span>
           </div>
           <div class="kpi-footer">
             <div class="progress-bar-bg">
@@ -285,42 +265,40 @@
         </div>
       </section>
 
-      <!-- Real-Time Census & WA Gateway Banner -->
+      <!-- Census & WA Summary Banner -->
       <div class="realtime-census-action-banner" id="realtimeCensusActionBanner">
         <div class="rcb-glow-accent"></div>
         <div class="rcb-content">
           <div class="rcb-info-col">
             <div class="rcb-badge-row">
-              <span class="rcb-badge-pulse"><span class="pulse-dot"></span> LIVE SPREADSHEET</span>
-              <span class="rcb-badge-rule">RULE BAKU: Pembanding Akhir Shift Terakhir</span>
-              <span class="rcb-badge-target" title="Nomor Resmi WhatsApp Kepala Ruang">📱 Karu: +6281284070082</span>
+              <span class="rcb-badge-rule">SUMBER: GOOGLE SHEETS EG 2A &amp; EG 2B</span>
+              <span class="rcb-badge-target" title="Nomor WhatsApp Kepala Ruang (disamarkan di halaman publik)">📱 Karu: +62 812-xxxx-0082</span>
             </div>
-            <h3 class="rcb-title">Eksekusi Penarikan Sensus Real-Time &amp; Kirim WA Kepala Ruang</h3>
+            <h3 class="rcb-title">Ringkasan Sensus Harian &amp; Pesan WA Kepala Ruang</h3>
             <p class="rcb-desc">
-              Tarik data real-time langsung dari Google Spreadsheet EG2A &amp; EG2B, susun laporan sensus mutasi berdasar pembanding akhir shift terakhir 
-              <strong>(07.00 / 14.00 / 20.00 WIB)</strong>, lalu kirimkan otomatis ke WhatsApp Kepala Ruang Enggang Gading 2.
+              Menyusun ringkasan mutasi sensus dari data spreadsheet EG 2A &amp; EG 2B yang sudah ditarik untuk dibagikan melalui WhatsApp ke Kepala Ruang Enggang Gading 2.
             </p>
             <div class="rcb-meta-chips" id="rcbMetaChips">
               <div class="rcb-chip">
                 <span class="rcb-chip-label">Dasar Pembanding:</span>
-                <strong class="rcb-chip-value" id="rcbChipBaseline">Shift Malam (07.00 WIB) &bull; Px Awal: 52</strong>
+                <strong class="rcb-chip-value" id="rcbChipBaseline">—</strong>
               </div>
               <div class="rcb-chip">
-                <span class="rcb-chip-label">Sensus Real-Time:</span>
-                <strong class="rcb-chip-value" id="rcbChipCurrent">Px Sekarang: 54 &bull; Delta (+2 Baru)</strong>
+                <span class="rcb-chip-label">Sensus Tanggal Terpilih:</span>
+                <strong class="rcb-chip-value" id="rcbChipCurrent">—</strong>
               </div>
               <div class="rcb-chip">
                 <span class="rcb-chip-label">Format Baku:</span>
-                <strong class="rcb-chip-value">Nihil / 0 diisi '-' (Bukan 0)</strong>
+                <strong class="rcb-chip-value">Nihil / 0 diisi '-'</strong>
               </div>
             </div>
           </div>
           <div class="rcb-action-col">
-            <button class="btn btn-wa-banner-action" id="btnBannerRealtimeSyncWA" title="Klik untuk eksekusi penarikan data real-time spreadsheet dan kirim laporan sensus ke WA Karu">
-              <span class="btn-wa-banner-icon">⚡</span>
+            <button class="btn btn-wa-banner-action" id="btnBannerRealtimeSyncWA" title="Susun ringkasan sensus dari data terbaru dan buka pratinjau pesan WA">
+              <span class="btn-wa-banner-icon">📋</span>
               <div class="btn-wa-banner-texts">
-                <span class="btn-wa-banner-title">Eksekusi &amp; Kirim Sensus WA</span>
-                <span class="btn-wa-banner-sub">Tarik Spreadsheet &bull; Hitung Mutasi &bull; Kirim WA</span>
+                <span class="btn-wa-banner-title">Susun Ringkasan &amp; WA</span>
+                <span class="btn-wa-banner-sub">Hitung Mutasi &bull; Pratinjau WA</span>
               </div>
               <span class="btn-wa-banner-arrow">&rarr;</span>
             </button>
@@ -431,7 +409,7 @@
 
           <div class="handover-filter-info">
             <span id="handoverActiveShiftTitle">Operan Jaga: Shift Pagi</span>
-            <span class="text-muted" id="handoverActiveDateText">Minggu, 18 Oktober 2026</span>
+            <span class="text-muted" id="handoverActiveDateText">—</span>
           </div>
         </div>
 
@@ -459,7 +437,7 @@
             </div>
             <div class="meta-pill-large">
               <span class="meta-label">Total Hari Perawatan (HP)</span>
-              <span class="meta-val" id="bjTotalHp">16.280 Hari</span>
+              <span class="meta-val" id="bjTotalHp">Memuat...</span>
             </div>
           </div>
         </div>
@@ -490,10 +468,10 @@
             <div class="param-canvas-container" id="chartBorGauge"></div>
             <div class="param-card-footer">
               <div class="param-eval-row">
-                <span class="eval-pill pill-danger">Over-Capacity (87.8%)</span>
-                <span class="eval-diff">+2.8% di atas batas atas 85%</span>
+                <span class="eval-pill" id="cardBorPill">Memuat...</span>
+                <span class="eval-diff" id="cardBorDiff">—</span>
               </div>
-              <p class="param-desc">Tingkat hunian tempat tidur rata-rata 87.8% (di atas rentang aman 60-85%). Menandakan utilitas prima namun perlu kewaspadaan beban kerja perawat.</p>
+              <p class="param-desc" id="cardBorDesc">Dihitung dari total hari perawatan dibagi (56 TT × jumlah hari).</p>
             </div>
           </div>
 
@@ -509,10 +487,10 @@
             <div class="param-canvas-container" id="chartAvlosRange"></div>
             <div class="param-card-footer">
               <div class="param-eval-row">
-                <span class="eval-pill pill-success">Efisien (5.7 Hari)</span>
-                <span class="eval-diff">-0.3 hari di bawah batas min</span>
+                <span class="eval-pill" id="cardAvlosPill">Memuat...</span>
+                <span class="eval-diff" id="cardAvlosDiff">—</span>
               </div>
-              <p class="param-desc">Rata-rata lama perawatan 5.7 hari, terkendali dengan baik di bawah batas atas 9 hari (alur pemulangan efisien, tidak ada prolonged stay).</p>
+              <p class="param-desc" id="cardAvlosDesc">Dihitung dari total hari perawatan dibagi jumlah pasien keluar.</p>
             </div>
           </div>
 
@@ -528,10 +506,10 @@
             <div class="param-canvas-container" id="chartToiDial"></div>
             <div class="param-card-footer">
               <div class="param-eval-row">
-                <span class="eval-pill pill-warning">Sangat Cepat (~19 Jam)</span>
-                <span class="eval-diff">-5.1 jam dari batas min 24h</span>
+                <span class="eval-pill" id="cardToiPill">Memuat...</span>
+                <span class="eval-diff" id="cardToiDiff">—</span>
               </div>
-              <p class="param-desc">Ranjang kosong hanya 18.9 jam (0.79 hari) sebelum terisi kembali. Alur sterilisasi dan perputaran tempat tidur berjalan sangat padat.</p>
+              <p class="param-desc" id="cardToiDesc">Rata-rata hari tempat tidur kosong sebelum terisi kembali.</p>
             </div>
           </div>
 
@@ -540,17 +518,17 @@
             <div class="param-card-header">
               <div class="param-badge-row">
                 <span class="param-code-badge badge-bto">BTO</span>
-                <span class="param-std-badge">Standar: 40 – 50 Kali</span>
+                <span class="param-std-badge">Standar: 40 – 50 Kali/Tahun</span>
               </div>
               <h4 class="param-card-title">Bed Turn Over (Perputaran Bed)</h4>
             </div>
             <div class="param-canvas-container" id="chartBtoMilestone"></div>
             <div class="param-card-footer">
               <div class="param-eval-row">
-                <span class="eval-pill pill-success">Optimal (44.4 Kali)</span>
-                <span class="eval-diff">★ Masuk Target Depkes</span>
+                <span class="eval-pill" id="cardBtoPill">Memuat...</span>
+                <span class="eval-diff" id="cardBtoDiff">—</span>
               </div>
-              <p class="param-desc">Setiap ranjang digunakan 44.4 pasien bergantian s/d 19 Oktober (proyeksi 1 tahun ~56x), produktivitas penggunaan ranjang sangat tinggi.</p>
+              <p class="param-desc" id="cardBtoDesc">Frekuensi pemakaian tiap tempat tidur pada periode data tercatat.</p>
             </div>
           </div>
         </div>
@@ -598,40 +576,12 @@
             </div>
           </div>
 
-          <div class="bj-insights-list">
-            <div class="insight-box insight-success">
-              <div class="insight-icon">🎯</div>
-              <div class="insight-body">
-                <h4>Deteksi Warna Cell: Titik Masuk Daerah Efisiensi Barber Johnson</h4>
-                <p>Melalui deteksi penandaan warna cell (filler warna pasien pulang), terdata <strong>2.485 pasien keluar/pulang</strong> dengan <strong>AVLOS 5,7 Hari</strong> dan <strong>BTO 44,4 Kali/Tahun</strong> (tepat di target Kemenkes 40–50x). Titik koordinat bulan <strong>Maret 2026 (BOR 75,8%, TOI 1,8h)</strong> dan <strong>Februari 2026 (BOR 83,0%, TOI 1,1h)</strong> berhasil masuk tepat di dalam <strong>Daerah Efisiensi Depkes/Kemenkes RI</strong>!</p>
-              </div>
-            </div>
-
+          <div class="bj-insights-list" id="bjInsightsDynamic">
             <div class="insight-box insight-info">
-              <div class="insight-icon">⚡</div>
-              <div class="insight-body">
-                <h4>TOI Cepat &amp; Responsif (0,79 Hari / ~19 Jam)</h4>
-                <p>Rata-rata tenggang perputaran tempat tidur kosong berkisar 19 jam sebelum terisi pasien baru dari IGD atau rawat jalan. Hal ini membuktikan kecepatan respons alur penerimaan dan sterilisasi ruangan yang sangat produktif.</p>
-              </div>
-            </div>
-
-            <div class="insight-box insight-alert">
               <div class="insight-icon">📊</div>
               <div class="insight-body">
-                <h4>BOR Kumulatif 87,8% (Kapasitas Maksimal 56 Bed)</h4>
-                <p>Tingkat keterisian tahun 2026 stabil di kisaran 87,8% (EG2A 16 bed, EG2B 40 bed). Utilisasi ini menunjukkan tingginya kepercayaan masyarakat dan produktivitas tinggi bangsal rawat inap RSUD Dr. Soedarso.</p>
-              </div>
-            </div>
-
-            <div class="insight-box insight-recommendation">
-              <div class="insight-icon">💡</div>
-              <div class="insight-body">
-                <h4>Rekomendasi Manajerial</h4>
-                <ul class="recommendation-list">
-                  <li>Pertahankan kepatuhan penandaan warna cell bagi perawat jaga karena terbukti menghasilkan akurasi indikator mutu sensus yang presisi.</li>
-                  <li>Pertahankan rotasi sterilisasi bed 19 jam (TOI) agar tidak terjadi penumpukan pasien antre di IGD pada jam-jam sibuk.</li>
-                  <li>Monitoring berkala rasio perawat terhadap pasien terutama pada bulan-bulan puncak hunian guna menjaga keselamatan pasien (*patient safety*).</li>
-                </ul>
+                <h4>Memuat Ringkasan Indikator...</h4>
+                <p>Ringkasan otomatis akan ditampilkan setelah data sensus dari spreadsheet selesai dimuat.</p>
               </div>
             </div>
           </div>
@@ -693,17 +643,17 @@
         <div class="kpi-card card-glow-accent">
           <div class="kpi-header">
             <span class="kpi-label">BOR (BED OCCUPANCY RATE)</span>
-            <span class="status-chip chip-success" id="bjBorChip">Optimal</span>
+            <span class="status-chip" id="bjBorChip">—</span>
           </div>
           <div class="kpi-value-row">
-            <span class="kpi-value" id="bjValBor">87.8%</span>
-            <span class="kpi-sub">Target: 60 - 85%</span>
+            <span class="kpi-value" id="bjValBor">—</span>
+            <span class="kpi-sub">Standar: 60 – 85%</span>
           </div>
           <div class="kpi-footer">
             <div class="progress-bar-bg">
-              <div class="progress-bar-fill" id="bjBorFill" style="width: 88%; background: #0284c7;"></div>
+              <div class="progress-bar-fill" id="bjBorFill" style="width: 0%; background: #0284c7;"></div>
             </div>
-            <span class="caption-text">Tingkat pemanfaatan tempat tidur rata-rata 2026</span>
+            <span class="caption-text">Tingkat hunian (penyebut tetap 56 TT termasuk ekstra bed)</span>
           </div>
         </div>
 
@@ -711,17 +661,17 @@
         <div class="kpi-card card-glow-primary">
           <div class="kpi-header">
             <span class="kpi-label">AVLOS (AVG LENGTH OF STAY)</span>
-            <span class="status-chip chip-success" id="bjAvlosChip">Sesuai Standar</span>
+            <span class="status-chip" id="bjAvlosChip">—</span>
           </div>
           <div class="kpi-value-row">
-            <span class="kpi-value" id="bjValAvlos">5.7</span>
-            <span class="kpi-sub">Hari (Target: 6 - 9h)</span>
+            <span class="kpi-value" id="bjValAvlos">—</span>
+            <span class="kpi-sub">Hari (Standar: 6 – 9h)</span>
           </div>
           <div class="kpi-footer">
             <div class="progress-bar-bg">
-              <div class="progress-bar-fill" id="bjAvlosFill" style="width: 63%; background: #38bdf8;"></div>
+              <div class="progress-bar-fill" id="bjAvlosFill" style="width: 0%; background: #38bdf8;"></div>
             </div>
-            <span class="caption-text">Rata-rata lama perawatan pasien rawat inap</span>
+            <span class="caption-text">Rata-rata lama perawatan pasien keluar</span>
           </div>
         </div>
 
@@ -729,15 +679,15 @@
         <div class="kpi-card card-glow-orange">
           <div class="kpi-header">
             <span class="kpi-label">TOI (TURN OVER INTERVAL)</span>
-            <span class="status-chip chip-warning" id="bjToiChip">Sangat Cepat</span>
+            <span class="status-chip" id="bjToiChip">—</span>
           </div>
           <div class="kpi-value-row">
-            <span class="kpi-value" id="bjValToi">0.79</span>
-            <span class="kpi-sub">Hari (Target: 1 - 3h)</span>
+            <span class="kpi-value" id="bjValToi">—</span>
+            <span class="kpi-sub">Hari (Standar: 1 – 3h)</span>
           </div>
           <div class="kpi-footer">
             <div class="progress-bar-bg">
-              <div class="progress-bar-fill" id="bjToiFill" style="width: 26%; background: #f97316;"></div>
+              <div class="progress-bar-fill" id="bjToiFill" style="width: 0%; background: #f97316;"></div>
             </div>
             <span class="caption-text">Rata-rata hari tempat tidur kosong sebelum terisi</span>
           </div>
@@ -747,17 +697,17 @@
         <div class="kpi-card card-glow-purple">
           <div class="kpi-header">
             <span class="kpi-label">BTO (BED TURN OVER)</span>
-            <span class="status-chip chip-success" id="bjBtoChip">Optimal</span>
+            <span class="status-chip" id="bjBtoChip">—</span>
           </div>
           <div class="kpi-value-row">
-            <span class="kpi-value" id="bjValBto">44.4</span>
-            <span class="kpi-sub">Kali/Th (Target: 40-50x)</span>
+            <span class="kpi-value" id="bjValBto">—</span>
+            <span class="kpi-sub">Kali (Standar: 40–50x/th)</span>
           </div>
           <div class="kpi-footer">
             <div class="progress-bar-bg">
-              <div class="progress-bar-fill" id="bjBtoFill" style="width: 88%; background: #a855f7;"></div>
+              <div class="progress-bar-fill" id="bjBtoFill" style="width: 0%; background: #a855f7;"></div>
             </div>
-            <span class="caption-text">Frekuensi pemakaian 1 tempat tidur per tahun</span>
+            <span class="caption-text" id="bjBtoCaption">Frekuensi pemakaian 1 tempat tidur pada periode data</span>
           </div>
         </div>
 
@@ -765,15 +715,15 @@
         <div class="kpi-card card-glow-emerald">
           <div class="kpi-header">
             <span class="kpi-label">GDR (GROSS DEATH RATE)</span>
-            <span class="status-chip chip-success" id="bjGdrChip">Baik (&lt;45‰)</span>
+            <span class="status-chip" id="bjGdrChip">—</span>
           </div>
           <div class="kpi-value-row">
-            <span class="kpi-value" id="bjValGdr">47.1‰</span>
+            <span class="kpi-value" id="bjValGdr">—</span>
             <span class="kpi-sub">Standar: &le; 45‰</span>
           </div>
           <div class="kpi-footer">
             <div class="progress-bar-bg">
-              <div class="progress-bar-fill" id="bjGdrFill" style="width: 78%; background: #10b981;"></div>
+              <div class="progress-bar-fill" id="bjGdrFill" style="width: 0%; background: #10b981;"></div>
             </div>
             <span class="caption-text">Angka kematian kasar per 1.000 pasien keluar</span>
           </div>
@@ -782,16 +732,16 @@
         <!-- NDR Card -->
         <div class="kpi-card card-glow-emerald">
           <div class="kpi-header">
-            <span class="kpi-label">NDR (NET DEATH RATE &gt;48H)</span>
-            <span class="status-chip chip-success" id="bjNdrChip">Baik (&lt;25‰)</span>
+            <span class="kpi-label">NDR (NET DEATH RATE &ge;48J)</span>
+            <span class="status-chip" id="bjNdrChip">—</span>
           </div>
           <div class="kpi-value-row">
-            <span class="kpi-value" id="bjValNdr">33.8‰</span>
+            <span class="kpi-value" id="bjValNdr">—</span>
             <span class="kpi-sub">Standar: &le; 25‰</span>
           </div>
           <div class="kpi-footer">
             <div class="progress-bar-bg">
-              <div class="progress-bar-fill" id="bjNdrFill" style="width: 80%; background: #10b981;"></div>
+              <div class="progress-bar-fill" id="bjNdrFill" style="width: 0%; background: #10b981;"></div>
             </div>
             <span class="caption-text">Kematian &ge; 48 jam per 1.000 pasien keluar</span>
           </div>
@@ -843,7 +793,7 @@
               <p class="chart-subtitle">Fluktuasi harian dan bulanan kapasitas ruang rawat inap</p>
             </div>
             <div class="chart-controls">
-              <span class="badge badge-primary">288 Hari Tercatat</span>
+              <span class="badge badge-primary" id="analyticsTotalDaysBadge">Memuat...</span>
             </div>
           </div>
           <div class="chart-canvas-wrapper" id="borChartContainer">
@@ -1090,6 +1040,11 @@
     <section id="tabJasaPelayanan" class="tab-content">
       <div id="jasaPelayananRoot" class="jp-wrapper"></div>
     </section>
+
+    <!-- Sumber Data Footer (Otomatis dari Data Nyata) -->
+    <footer id="dashboardSourceFooter" style="margin-top:1.5rem; padding:0.75rem 1rem; border-top:1px solid var(--border-color, #e2e8f0); font-size:0.78rem; color:var(--text-muted, #64748b); text-align:center;">
+      Sumber: Google Sheets LAPORAN EG 2A/2B 2026 &bull; tab tanggal terakhir: — &bull; ditarik: — &bull; — pasien
+    </footer>
   </main>
 
   <!-- PATIENT DETAIL & SBAR MODAL -->
@@ -1098,101 +1053,25 @@
       <div class="modal-header">
         <div class="modal-patient-info">
           <div class="modal-badge-row">
-            <span class="badge" id="modalBedBadge">BED --</span>
-            <span class="badge badge-secondary" id="modalWingBadge">EG 2A</span>
-            <span class="badge" id="modalInsuranceBadge">BPJS 3</span>
-            <span class="badge badge-outline" id="modalLosBadge">LOS: 1 Hari</span>
+            <span class="badge" id="modalBedBadge">—</span>
+            <span class="badge badge-secondary" id="modalWingBadge">—</span>
+            <span class="badge" id="modalInsuranceBadge">—</span>
+            <span class="badge badge-outline" id="modalLosBadge">—</span>
           </div>
-          <h2 id="modalPatientName" class="modal-title">Nama Pasien</h2>
+          <h2 id="modalPatientName" class="modal-title">—</h2>
           <div class="modal-sub-row">
-            <span id="modalMrNo">MR: 00000000</span> &bull;
-            <span id="modalAgeGender">L / -- th</span> &bull;
-            <span id="modalAdmissionDate">Masuk: --/--/----</span>
+            <span id="modalMrNo">—</span> &bull;
+            <span id="modalAgeGender">—</span> &bull;
+            <span id="modalAdmissionDate">—</span>
           </div>
         </div>
         <button class="modal-close-btn" id="modalCloseBtn" aria-label="Tutup Modal">&times;</button>
       </div>
 
       <div class="modal-body">
-        <!-- Patient Safety Triad & NEWS2 Early Warning Bar -->
-        <div class="clinical-safety-bar" id="modalClinicalSafetyBar">
-          <div class="safety-chip safety-allergy" id="modalSafetyAllergy">
-            <span class="sc-label">Alergi Obat</span>
-            <strong class="sc-value" id="modalSafetyAllergyVal">NKDA (Nihil Alergi)</strong>
-          </div>
-          <div class="safety-chip safety-fall" id="modalSafetyFall">
-            <span class="sc-label">Resiko Jatuh (Morse)</span>
-            <strong class="sc-value" id="modalSafetyFallVal">Rendah</strong>
-          </div>
-          <div class="safety-chip safety-braden" id="modalSafetyBraden">
-            <span class="sc-label">Dekubitus (Braden)</span>
-            <strong class="sc-value" id="modalSafetyBradenVal">Skor 16 (Rendah)</strong>
-          </div>
-          <div class="safety-chip safety-resusc" id="modalSafetyResusc">
-            <span class="sc-label">Status Resusitasi</span>
-            <strong class="sc-value" id="modalSafetyResuscVal">FULL CODE</strong>
-          </div>
-          <div class="safety-chip safety-news" id="modalSafetyNews">
-            <span class="sc-label">NEWS2 / EWS</span>
-            <strong class="sc-value" id="modalSafetyNewsVal">0 • Stabil</strong>
-          </div>
-        </div>
-
-        <!-- Dynamic NEWS2 Clinical Escalation Protocol Callout -->
-        <div class="news2-escalation-callout" id="modalNewsEscalationCallout">
-          <span class="nec-icon" id="modalNewsIcon">ℹ️</span>
-          <div class="nec-content">
-            <strong id="modalNewsEscalationTitle">Protokol Respons Klinis EWS:</strong>
-            <p id="modalNewsEscalationDesc">Observasi rutin per shift (4-6 jam) oleh Perawat Pelaksana / PPJA.</p>
-          </div>
-        </div>
-
-        <!-- Interactive NEWS2 Physiological Breakdown Matrix -->
-        <div class="news2-vitals-breakdown" id="modalNewsVitalsBreakdown">
-          <div class="nvb-header">
-            <div class="nvb-title-group">
-              <span class="nvb-title">📊 Rincian 7 Parameter Fisiologis NEWS2:</span>
-              <span class="nvb-subtitle">Standar Royal College of Physicians (UK) &amp; Kemenkes RI SATUSEHAT</span>
-            </div>
-            <span class="nvb-aggregate-badge" id="nvbAggregateBadge">Total Skor: 0</span>
-          </div>
-          <div class="nvb-grid">
-            <div class="nvb-item" id="nvbItemRR">
-              <span class="nvb-label">Laju Napas (RR)</span>
-              <strong class="nvb-value" id="nvbValRR">18 x/m</strong>
-              <span class="nvb-score-pill" id="nvbScoreRR">Skor 0</span>
-            </div>
-            <div class="nvb-item" id="nvbItemSpO2">
-              <span class="nvb-label">Saturasi O2 (SpO2)</span>
-              <strong class="nvb-value" id="nvbValSpO2">98%</strong>
-              <span class="nvb-score-pill" id="nvbScoreSpO2">Skor 0</span>
-            </div>
-            <div class="nvb-item" id="nvbItemO2">
-              <span class="nvb-label">Terapi Oksigen</span>
-              <strong class="nvb-value" id="nvbValO2">Udara Kamar</strong>
-              <span class="nvb-score-pill" id="nvbScoreO2">Skor 0</span>
-            </div>
-            <div class="nvb-item" id="nvbItemSBP">
-              <span class="nvb-label">Tensi Sistolik</span>
-              <strong class="nvb-value" id="nvbValSBP">120 mmHg</strong>
-              <span class="nvb-score-pill" id="nvbScoreSBP">Skor 0</span>
-            </div>
-            <div class="nvb-item" id="nvbItemHR">
-              <span class="nvb-label">Denyut Nadi</span>
-              <strong class="nvb-value" id="nvbValHR">78 x/m</strong>
-              <span class="nvb-score-pill" id="nvbScoreHR">Skor 0</span>
-            </div>
-            <div class="nvb-item" id="nvbItemAVPU">
-              <span class="nvb-label">Kesadaran (AVPU)</span>
-              <strong class="nvb-value" id="nvbValAVPU">Alert (Sadar)</strong>
-              <span class="nvb-score-pill" id="nvbScoreAVPU">Skor 0</span>
-            </div>
-            <div class="nvb-item" id="nvbItemTemp">
-              <span class="nvb-label">Suhu Tubuh</span>
-              <strong class="nvb-value" id="nvbValTemp">36.6 °C</strong>
-              <span class="nvb-score-pill" id="nvbScoreTemp">Skor 0</span>
-            </div>
-          </div>
+        <!-- Catatan jujur: parameter klinis tambahan tidak tersedia di spreadsheet -->
+        <div style="background:var(--bg-subtle, #f8fafc); border:1px solid var(--border-color, #e2e8f0); border-radius:8px; padding:0.6rem 0.85rem; margin-bottom:0.9rem; font-size:0.8rem; color:var(--text-muted, #64748b);">
+          ℹ️ Tanda vital terstruktur, alergi obat, skor Morse/Braden, NEWS2/EWS, dan status resusitasi <strong>tidak tersedia di spreadsheet</strong> LAPORAN EG 2A/2B. Hanya data yang tercatat di spreadsheet yang ditampilkan.
         </div>
 
         <!-- Doctor & Diagnosis Box -->
@@ -1327,8 +1206,8 @@
         <div class="modal-title-group">
           <div class="badge-role-icon">⏱️</div>
           <div>
-            <h3 class="modal-title">Jadwal Penarikan Otomatis Spreadsheet</h3>
-            <p class="modal-subtitle">Sinkronisasi otomatis Ruang Enggang Gading 2 (EG 2A &amp; EG 2B)</p>
+            <h3 class="modal-title">Status Penarikan Data Spreadsheet</h3>
+            <p class="modal-subtitle">Arsip Ruang Enggang Gading 2 (EG 2A &amp; EG 2B)</p>
           </div>
         </div>
         <button class="btn btn-icon btn-close-modal" id="closeSyncModalBtn" aria-label="Tutup">&times;</button>
@@ -1338,58 +1217,26 @@
         <div class="sync-info-banner">
           <svg class="banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           <p>
-            Sistem secara <strong>otomatis menarik data &amp; mengirimkan sensus WA</strong> tepat waktu (toleransi 15 menit) dilengkapi <strong>Auto Catch-Up</strong> jika laptop baru menyala:
+            Penarikan otomatis terjadwal (Auto-Sync) saat ini <strong>nonaktif</strong> karena Ruang Enggang Gading 2 telah ditutup dan digantikan Ruang Kakap sejak 2 November 2026. Data diperbarui hanya melalui penarikan manual.
           </p>
-        </div>
-
-        <div class="sync-shift-grid">
-          <!-- Shift Pagi -->
-          <div class="shift-card" id="shiftCardPagi">
-            <div class="shift-card-header">
-              <span class="shift-badge badge-morning">🌅 Shift Pagi</span>
-              <span class="shift-time">07.00 WIB (07.00 – 07.15)</span>
-            </div>
-            <p class="shift-desc">Operan Jaga Malam ➔ Pagi. Penarikan data sensus malam, bed kosong, &amp; persiapan visite DPJP.</p>
-            <div class="shift-card-status" id="shiftStatusPagi">Terjadwal Harian</div>
-          </div>
-
-          <!-- Shift Sore -->
-          <div class="shift-card" id="shiftCardSore">
-            <div class="shift-card-header">
-              <span class="shift-badge badge-afternoon">☀️ Shift Sore</span>
-              <span class="shift-time">14.00 WIB (14.00 – 14.15)</span>
-            </div>
-            <p class="shift-desc">Operan Jaga Pagi ➔ Sore. Pembaruan data pasien pulang hari ini, rotasi tempat tidur, &amp; program tindakan.</p>
-            <div class="shift-card-status" id="shiftStatusSore">Berikutnya</div>
-          </div>
-
-          <!-- Shift Malam -->
-          <div class="shift-card" id="shiftCardMalam">
-            <div class="shift-card-header">
-              <span class="shift-badge badge-night">🌙 Shift Malam</span>
-              <span class="shift-time">20.00 WIB (20.00 – 20.15)</span>
-            </div>
-            <p class="shift-desc">Operan Jaga Sore ➔ Malam. Rekapitulasi sensus harian lengkap &amp; handover perawat malam.</p>
-            <div class="shift-card-status" id="shiftStatusMalam">Terjadwal Harian</div>
-          </div>
         </div>
 
         <div class="sync-meta-box">
           <div class="sync-meta-row">
-            <span class="meta-label">Status Background Scheduler:</span>
-            <span class="meta-val val-green">🟢 Aktif (Server Daemon Siaga)</span>
+            <span class="meta-label">Mode Penarikan Data:</span>
+            <span class="meta-val" id="metaSchedulerStatusVal">Penarikan Manual (Arsip)</span>
           </div>
           <div class="sync-meta-row">
-            <span class="meta-label">Penarikan Terakhir:</span>
-            <span class="meta-val" id="metaLastSyncVal">Sedang memeriksa...</span>
+            <span class="meta-label">Data Sensus Terakhir:</span>
+            <span class="meta-val" id="metaLastSyncVal">Memuat...</span>
           </div>
           <div class="sync-meta-row">
             <span class="meta-label">Jadwal Penarikan Berikutnya:</span>
-            <span class="meta-val val-blue" id="metaNextSyncVal">Sedang memeriksa...</span>
+            <span class="meta-val" id="metaNextSyncVal">Tidak ada (Auto-Sync nonaktif)</span>
           </div>
           <div class="sync-meta-row">
-            <span class="meta-label">Hitung Mundur:</span>
-            <span class="meta-val val-countdown" id="metaCountdownVal">-</span>
+            <span class="meta-label">Status Arsip:</span>
+            <span class="meta-val" id="metaCountdownVal">—</span>
           </div>
         </div>
 
@@ -1530,21 +1377,21 @@
           <div class="stepper-step" id="stepSendWA">
             <span class="step-num" id="stepNum3">3</span>
             <div class="step-text">
-              <strong>3. Kirim WhatsApp Gateway</strong>
-              <small id="stepSub3">Karu (+6281284070082)</small>
+              <strong>3. Siapkan Pesan WhatsApp</strong>
+              <small id="stepSub3">Karu (+62 812-xxxx-0082)</small>
             </div>
           </div>
         </div>
 
         <!-- Success Banner -->
         <div class="census-dispatch-status-banner" id="censusDispatchStatusBanner" style="display:none;">
-          <div class="cdsb-icon">🎉</div>
+          <div class="cdsb-icon">✅</div>
           <div class="cdsb-content">
-            <h4 id="cdsbTitle">Laporan Sensus Real-Time Berhasil Terkirim ke WhatsApp Karu!</h4>
-            <p id="cdsbSubtitle">Pesan WhatsApp telah diterima gateway dan dikirimkan ke Kepala Ruang Enggang Gading 2.</p>
+            <h4 id="cdsbTitle">Ringkasan Sensus Siap Dikirim ke WhatsApp Karu</h4>
+            <p id="cdsbSubtitle">Pesan disusun otomatis dari data sensus terakhir Ruang Enggang Gading 2.</p>
             <div class="cdsb-meta">
-              <span>📱 Tujuan: <strong id="cdsbPhone">+6281284070082 (Ns. Rusmulyadi, S.Kep.,M.A.R.S)</strong></span>
-              <span>⏱️ Waktu Eksekusi: <strong id="cdsbTime">--:--:--</strong></span>
+              <span>📱 Tujuan: <strong id="cdsbPhone">+62 812-xxxx-0082 (Ns. Rusmulyadi, S.Kep.,M.A.R.S)</strong></span>
+              <span>⏱️ Waktu Susun: <strong id="cdsbTime">--:--:--</strong></span>
             </div>
           </div>
         </div>
@@ -1661,7 +1508,7 @@
             <div style="text-align: right;">
               <span class="badge" style="background: #25D366; color: #ffffff; font-weight: 700; font-size: 0.85rem; padding: 4px 10px; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px;">
                 <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
-                +62 812-8407-0082
+                +62 812-xxxx-0082
               </span>
             </div>
           </div>
@@ -1669,12 +1516,9 @@
 
         <!-- Quick Template Selector -->
         <div style="margin-bottom: 0.85rem;">
-          <label style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-primary, #334155); margin-bottom: 0.35rem;">Pilih Template Pesan Cepat:</label>
+          <label style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-primary, #334155); margin-bottom: 0.35rem;">Pilih Template Pesan:</label>
           <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-            <button type="button" class="btn btn-sm btn-outline-wa wa-tmpl-btn active" data-tmpl="test" style="font-size: 0.78rem; padding: 0.35rem 0.65rem;">
-              ⚡ Test Boss
-            </button>
-            <button type="button" class="btn btn-sm btn-outline-wa wa-tmpl-btn" data-tmpl="sensus" style="font-size: 0.78rem; padding: 0.35rem 0.65rem;">
+            <button type="button" class="btn btn-sm btn-outline-wa wa-tmpl-btn active" data-tmpl="sensus" style="font-size: 0.78rem; padding: 0.35rem 0.65rem;">
               📊 Ringkasan Sensus
             </button>
             <button type="button" class="btn btn-sm btn-outline-wa wa-tmpl-btn" data-tmpl="operan" style="font-size: 0.78rem; padding: 0.35rem 0.65rem;">
@@ -1691,30 +1535,27 @@
           <label for="whatsAppMessageInput" style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-primary, #334155); margin-bottom: 0.35rem;">
             Isi Pesan WhatsApp:
           </label>
-          <textarea id="whatsAppMessageInput" rows="4" style="width: 100%; border-radius: 6px; border: 1.2px solid var(--border-color, #cbd5e1); background: var(--bg-card, #ffffff); color: var(--text-primary, #1e293b); padding: 0.65rem 0.85rem; font-family: inherit; font-size: 0.9rem; line-height: 1.45; resize: vertical;" placeholder="Tuliskan pesan untuk Kepala Ruang...">Test Boss</textarea>
+          <textarea id="whatsAppMessageInput" rows="4" style="width: 100%; border-radius: 6px; border: 1.2px solid var(--border-color, #cbd5e1); background: var(--bg-card, #ffffff); color: var(--text-primary, #1e293b); padding: 0.65rem 0.85rem; font-family: inherit; font-size: 0.9rem; line-height: 1.45; resize: vertical;" placeholder="Pilih template di atas atau tuliskan pesan untuk Kepala Ruang..."></textarea>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 0.75rem; color: var(--text-muted, #64748b);">
-            <span>Target: <strong>+6281284070082</strong></span>
-            <span id="waCharCount">9 karakter</span>
+            <span>Target: <strong>+62 812-xxxx-0082</strong> (nomor lengkap tidak disimpan di halaman publik)</span>
+            <span id="waCharCount">0 karakter</span>
           </div>
         </div>
 
         <!-- Instructive Tip -->
         <div style="background: rgba(14, 165, 233, 0.08); border-left: 3px solid #0284c7; border-radius: 4px; padding: 0.6rem 0.8rem; margin-bottom: 0.85rem; font-size: 0.78rem; line-height: 1.4; color: var(--text-secondary, #334155);">
-          ℹ️ <strong>Cara Pengiriman:</strong> Klik tombol <strong>Kirim via WhatsApp Web</strong> atau <strong>Buka Aplikasi WhatsApp</strong>. Obrolan langsung terbuka dengan pesan yang sudah siap di kotak ketik. Cukup tekan tombol <strong>Enter</strong> atau ikon <strong>Panah Kirim</strong> di WhatsApp untuk mengirimkan pesan ke Kepala Ruang (+6281284070082).
+          ℹ️ <strong>Cara Pengiriman:</strong> Klik <strong>Salin Pesan</strong> lalu tempel di WhatsApp, atau masukkan nomor tujuan lokal di peramban Anda untuk membuka obrolan langsung. Nomor lengkap Kepala Ruang disamarkan demi privasi publik.
         </div>
 
         <!-- Gateway Integration (Fonnte / Wablas) -->
         <div style="background: rgba(37, 211, 102, 0.05); border: 1.2px dashed #25D366; border-radius: 6px; padding: 0.75rem 0.9rem; margin-bottom: 0.85rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
             <span style="font-size: 0.8rem; font-weight: 700; color: #075E54; display: inline-flex; align-items: center; gap: 4px;">
-              ⚡ Pengiriman Otomatis via Gateway (Tanpa Buka Browser)
+              ⚡ Pengiriman via Gateway (Opsional — Token Disimpan Lokal di Peramban)
             </span>
-            <a href="https://fonnte.com" target="_blank" rel="noopener noreferrer" style="font-size: 0.74rem; color: #128C7E; text-decoration: underline; font-weight: 600;">
-              Daftar Fonnte Gratis ↗
-            </a>
           </div>
           <div style="display: flex; gap: 0.4rem; align-items: center;">
-            <input type="password" id="waGatewayTokenInput" placeholder="Masukkan API Token Fonnte Anda..." style="flex: 1; font-size: 0.8rem; padding: 0.4rem 0.65rem; border: 1px solid var(--border-color, #cbd5e1); border-radius: 4px; background: var(--bg-card, #ffffff); color: var(--text-primary, #1e293b);" />
+            <input type="password" id="waGatewayTokenInput" placeholder="Masukkan API Token Fonnte (opsional)..." style="flex: 1; font-size: 0.8rem; padding: 0.4rem 0.65rem; border: 1px solid var(--border-color, #cbd5e1); border-radius: 4px; background: var(--bg-card, #ffffff); color: var(--text-primary, #1e293b);" />
             <button type="button" class="btn btn-secondary btn-sm" id="saveGatewayTokenBtn" style="font-size: 0.78rem; padding: 0.4rem 0.65rem;">
               Simpan Token
             </button>
@@ -1723,7 +1564,7 @@
             </button>
           </div>
           <div id="gatewayStatusNotice" style="font-size: 0.72rem; color: var(--text-muted, #64748b); margin-top: 4px;">
-            Token tersimpan akan mengirimkan pesan otomatis dari nomor bot mana pun langsung ke +6281284070082.
+            Token hanya tersimpan di perangkat Anda (tidak disimpan di repositori publik).
           </div>
         </div>
 
@@ -1761,7 +1602,7 @@
         <span class="cmd-footer-item"><kbd>&uarr;</kbd><kbd>&darr;</kbd> Navigasi</span>
         <span class="cmd-footer-item"><kbd>&crarr;</kbd> Buka Rekam Medis</span>
         <span class="cmd-footer-item"><kbd>ESC</kbd> Tutup</span>
-        <span class="cmd-footer-badge">🏥 HL7 FHIR v4 • EWS/NEWS2 Ready</span>
+        <span class="cmd-footer-badge">🏥 Arsip Sensus EG 2A &amp; 2B</span>
       </div>
     </div>
   </div>
@@ -1775,7 +1616,7 @@
             <span>🔥</span>
             <span>HL7 FHIR Release 4 • Resource Bundle Viewer</span>
           </h2>
-          <span class="caption-text" id="fhirViewerSubtitle">Standar Interoperabilitas Rekam Medis Elektronik (RME) Kemenkes SATUSEHAT</span>
+          <span class="caption-text" id="fhirViewerSubtitle">Hanya memuat data pasien yang tercatat di spreadsheet (tanpa nilai bawaan)</span>
         </div>
         <button class="modal-close-btn" id="fhirViewerCloseBtn" aria-label="Tutup Modal">&times;</button>
       </div>
@@ -1783,8 +1624,8 @@
         <div class="fhir-toolbar" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
           <div class="fhir-meta-tags" id="fhirViewerMetaTags" style="display:flex; gap:0.4rem; flex-wrap:wrap;">
             <span class="badge badge-primary">FHIR R4 v4.0.1</span>
-            <span class="badge badge-outline" id="fhirViewerResourceCount">Resources: 12</span>
-            <span class="badge" style="background:#059669; color:#fff;">SatuSehat Valid</span>
+            <span class="badge badge-outline" id="fhirViewerResourceCount">Resources: —</span>
+            <span class="badge" style="background:#d97706; color:#fff;">Format FHIR R4, belum divalidasi SatuSehat</span>
           </div>
           <div class="fhir-actions" style="display:flex; gap:0.5rem;">
             <button class="btn btn-sm btn-secondary" id="btnCopyFhirJson">
@@ -1808,10 +1649,10 @@
   <!-- Print Container (hidden on screen, visible during printing) -->
   <div id="printContainer" class="print-only"></div>
 
-  <script src="logo_asset.js"></script>
-  <script src="fhir_adapter.js"></script>
-  <script src="jasa_pelayanan_data.js?v=20261130_01"></script>
-  <script src="jasa_pelayanan.js?v=20261127_02"></script>
-  <script src="app.js?v=20261127_02"></script>
+  <script src="logo_asset.js?v=20261204_01"></script>
+  <script src="fhir_adapter.js?v=20261204_01"></script>
+  <script src="jasa_pelayanan_data.js?v=20261204_01"></script>
+  <script src="jasa_pelayanan.js?v=20261204_01"></script>
+  <script src="app.js?v=20261204_01"></script>
 </body>
 </html>

@@ -339,8 +339,67 @@ function lockToManagementMode() {
 }
 
 
+// Helper tanggal lokal hari ini (YYYY-MM-DD)
+function getTodayLocalIso() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function updateArchiveStatusAndFooter() {
+  if (!state.data) return;
+  const latestDate = state.data.metadata?.latestDate || (state.data.allDates ? state.data.allDates[state.data.allDates.length - 1] : null);
+  const todayIso = getTodayLocalIso();
+  const isToday = latestDate === todayIso;
+
+  // Hitung selisih hari
+  let diffDays = 0;
+  if (latestDate) {
+    const d1 = new Date(latestDate + 'T00:00:00');
+    const d2 = new Date(todayIso + 'T00:00:00');
+    diffDays = Math.floor((d2 - d1) / (1000 * 60 * 60 * 24));
+  }
+
+  // Peringatan kuning bila data terakhir lebih tua dari 1 hari
+  const warnBanner = document.getElementById('archiveWarningBanner');
+  const warnText = document.getElementById('archiveWarningText');
+  if (warnBanner && warnText) {
+    if (diffDays > 1) {
+      warnBanner.style.display = 'flex';
+      warnText.textContent = `⚠️ Mode Arsip: Data terakhir tercatat pada ${formatIndonesianDate(latestDate)} (${diffDays} hari lalu). Ruang Enggang Gading 2 telah ditutup dan digantikan Ruang Kakap sejak 2 November 2026.`;
+    } else {
+      warnBanner.style.display = 'none';
+    }
+  }
+
+  // Tombol Hari Ini vs Data Terbaru
+  const todayBtn = document.getElementById('todayBtn');
+  if (todayBtn) {
+    todayBtn.textContent = isToday ? 'Hari Ini' : 'Data Terbaru';
+  }
+
+  // Badge jumlah hari di tab Analitik
+  const daysBadge = document.getElementById('analyticsTotalDaysBadge');
+  if (daysBadge && Array.isArray(state.data.allDates)) {
+    daysBadge.textContent = `${state.data.allDates.length} Hari Tercatat`;
+  }
+
+  // Footer sumber data otomatis
+  const footer = document.getElementById('dashboardSourceFooter');
+  if (footer) {
+    const lastUpdated = state.data.metadata?.lastUpdated || '—';
+    const dayObj = state.data.recentDays?.[latestDate] || state.data.today;
+    const nPasien = dayObj?.summary?.occupied ?? ((dayObj?.summary?.occA || 0) + (dayObj?.summary?.occB || 0));
+    footer.textContent = `Sumber: Google Sheets LAPORAN EG 2A/2B 2026 • tab tanggal terakhir: ${latestDate ? formatIndonesianDate(latestDate) : '—'} • ditarik: ${lastUpdated} • ${nPasien} pasien`;
+  }
+}
+
 // Load Dashboard Data
 async function loadData(forceRefresh = false) {
+  const errBanner = document.getElementById('dataLoadErrorBanner');
+  if (errBanner) errBanner.style.display = 'none';
   showToast('Memuat data sensus Ruang Enggang Gading 2...', 'info');
   try {
     const cacheBuster = forceRefresh ? `&_nocache=${Date.now()}` : '';
@@ -350,7 +409,8 @@ async function loadData(forceRefresh = false) {
     if (!res.ok) throw new Error('Gagal membaca file data sensus (HTTP ' + res.status + ')');
     state.data = await res.json();
     state.currentDate = state.data.metadata?.latestDate || (state.data.allDates ? state.data.allDates[state.data.allDates.length - 1] : null);
-    
+
+    try { updateArchiveStatusAndFooter(); } catch (e) { console.error('updateArchiveStatusAndFooter error:', e); }
     try { populateDateDropdown(); } catch (e) { console.error('populateDateDropdown error:', e); }
     try { populateDirectoryFilters(); } catch (e) { console.error('populateDirectoryFilters error:', e); }
     try { updateDashboard(); } catch (e) { console.error('updateDashboard error:', e); }
@@ -363,10 +423,17 @@ async function loadData(forceRefresh = false) {
       }
     } catch (e) { console.error('fetchSyncSchedule error:', e); }
 
-    showToast('Data berhasil dimuat! Sensus terkini: ' + formatIndonesianDate(state.currentDate), 'success');
+    showToast('Data berhasil dimuat. Data terakhir: ' + formatIndonesianDate(state.currentDate), 'success');
   } catch (err) {
     console.error('Error loading data:', err);
-    showToast('Terjadi kesalahan memuat data sensus: ' + err.message, 'error');
+    if (errBanner) {
+      errBanner.style.display = 'flex';
+      const errText = document.getElementById('dataLoadErrorText');
+      if (errText) errText.textContent = '❌ Gagal memuat data, coba lagi. (' + err.message + ')';
+      const retryBtn = document.getElementById('btnRetryLoadData');
+      if (retryBtn) retryBtn.onclick = () => loadData(true);
+    }
+    showToast('Gagal memuat data, coba lagi.', 'error');
   }
 }
 
@@ -647,14 +714,15 @@ function updateDashboard() {
     return;
   }
 
-  // Update Live Indicator
+  // Update Status Indicator (LIVE hanya jika data benar-benar hari ini)
   const liveIndicator = document.getElementById('liveIndicator');
   if (liveIndicator) {
-    if (state.currentDate === state.data.metadata.latestDate) {
+    const todayIso = getTodayLocalIso();
+    if (state.currentDate === todayIso) {
       liveIndicator.innerHTML = '<span class="pulsing-dot"></span> LIVE SENSUS';
       liveIndicator.className = 'badge live-badge';
     } else {
-      liveIndicator.textContent = 'ARSIP SENSUS';
+      liveIndicator.textContent = `Data terakhir: ${formatIndonesianDate(state.currentDate)} (Arsip)`;
       liveIndicator.className = 'badge badge-outline';
     }
   }
@@ -1585,96 +1653,12 @@ function openPatientModal(pt) {
   });
 
   // Shift Notes
-  document.getElementById('modalNotePagi').textContent = (pt.notes && pt.notes.pagi) || 'Tidak ada catatan shift pagi.';
-  document.getElementById('modalNoteSore').textContent = (pt.notes && pt.notes.sore) || 'Tidak ada catatan shift sore.';
-  document.getElementById('modalNoteMalam').textContent = (pt.notes && pt.notes.malam) || 'Tidak ada catatan shift malam.';
+  document.getElementById('modalNotePagi').textContent = (pt.notes && pt.notes.pagi) || 'Tidak tersedia di spreadsheet.';
+  document.getElementById('modalNoteSore').textContent = (pt.notes && pt.notes.sore) || 'Tidak tersedia di spreadsheet.';
+  document.getElementById('modalNoteMalam').textContent = (pt.notes && pt.notes.malam) || 'Tidak tersedia di spreadsheet.';
 
-  // Clinical Safety Triad & NEWS2 EWS Calculation
-  let news = { score: 0, riskLevel: 'LOW', riskLabel: 'Risiko Rendah', riskClass: 'news-low', clinicalResponse: 'Observasi rutin per shift (4-6 jam) oleh Perawat Pelaksana / PPJA.' };
-  if (typeof FHIRAdapter !== 'undefined' && FHIRAdapter.computeNews2) {
-    news = FHIRAdapter.computeNews2(pt);
-  }
-
-  // Update Safety Chips
-  const allergyChip = document.getElementById('modalSafetyAllergy');
-  const allergyVal = document.getElementById('modalSafetyAllergyVal');
-  const fullNotes = `${pt.notes?.pagi || ''} ${pt.notes?.sore || ''} ${pt.notes?.malam || ''} ${pt.diagnosis || ''}`.toLowerCase();
-  
-  if (fullNotes.includes('alergi')) {
-    allergyChip?.classList.add('allergy-alert');
-    if (allergyVal) allergyVal.textContent = '⚠️ Ada Catatan Alergi';
-  } else {
-    allergyChip?.classList.remove('allergy-alert');
-    if (allergyVal) allergyVal.textContent = 'NKDA (Nihil Alergi)';
-  }
-
-  const fallChip = document.getElementById('modalSafetyFall');
-  const fallVal = document.getElementById('modalSafetyFallVal');
-  const isHighFall = (pt.age && parseInt(pt.age) >= 60) || fullNotes.includes('lemah') || fullNotes.includes('penurunan kesadaran') || pt.los >= 7;
-  if (isHighFall) {
-    fallChip?.classList.add('fall-high');
-    if (fallVal) fallVal.textContent = 'Tinggi (Morse ≥ 45)';
-  } else {
-    fallChip?.classList.remove('fall-high');
-    if (fallVal) fallVal.textContent = 'Rendah (Morse < 25)';
-  }
-
-  const bradenChip = document.getElementById('modalSafetyBraden');
-  const bradenVal = document.getElementById('modalSafetyBradenVal');
-  const isHighBraden = fullNotes.includes('tirah baring') || fullNotes.includes('stroke') || fullNotes.includes('penurunan kesadaran');
-  if (isHighBraden) {
-    if (bradenVal) bradenVal.textContent = 'Skor 12 (Tinggi)';
-  } else {
-    if (bradenVal) bradenVal.textContent = 'Skor 16 (Rendah)';
-  }
-
-  const newsChip = document.getElementById('modalSafetyNews');
-  const newsVal = document.getElementById('modalSafetyNewsVal');
-  if (newsChip) {
-    newsChip.className = `safety-chip safety-news ${news.riskClass || 'news-low'}`;
-  }
-  if (newsVal) {
-    newsVal.textContent = `${news.score} • ${news.riskLabel}`;
-  }
-
-  // NEWS Escalation callout
-  const callout = document.getElementById('modalNewsEscalationCallout');
-  const calloutTitle = document.getElementById('modalNewsEscalationTitle');
-  const calloutDesc = document.getElementById('modalNewsEscalationDesc');
-  const calloutIcon = document.getElementById('modalNewsIcon');
-  if (callout) {
-    callout.className = `news2-escalation-callout ${news.riskLevel === 'HIGH' ? 'alert-high' : (news.riskLevel === 'MEDIUM' ? 'alert-medium' : '')}`;
-    if (calloutTitle) calloutTitle.textContent = `Protokol Respons Klinis EWS (${news.riskLabel}):`;
-    if (calloutDesc) calloutDesc.textContent = news.clinicalResponse;
-    if (calloutIcon) calloutIcon.textContent = news.riskLevel === 'HIGH' ? '🚨' : (news.riskLevel === 'MEDIUM' ? '⚠️' : 'ℹ️');
-  }
-
-  // Update 7 NEWS2 Physiological Parameter Breakdown
-  const aggBadge = document.getElementById('nvbAggregateBadge');
-  if (aggBadge) {
-    aggBadge.textContent = `Total Skor: ${news.score} • ${news.riskLabel}`;
-    aggBadge.className = `nvb-aggregate-badge ${news.riskClass || 'news-low'}`;
-  }
-
-  const setNvbParam = (idVal, idScore, valText, score) => {
-    const elVal = document.getElementById(idVal);
-    const elScore = document.getElementById(idScore);
-    if (elVal) elVal.textContent = valText;
-    if (elScore) {
-      elScore.textContent = `Skor ${score}`;
-      elScore.className = `nvb-score-pill score-${score}`;
-    }
-  };
-
-  const v = news.vitals || {};
-  const b = news.breakdown || {};
-  setNvbParam('nvbValRR', 'nvbScoreRR', `${v.rr} x/m`, b.rrScore ?? 0);
-  setNvbParam('nvbValSpO2', 'nvbScoreSpO2', `${v.spo2}%`, b.spo2Score ?? 0);
-  setNvbParam('nvbValO2', 'nvbScoreO2', v.onOxygen ? 'O2 (+ Suplemen)' : 'Udara Kamar', b.o2Score ?? 0);
-  setNvbParam('nvbValSBP', 'nvbScoreSBP', `${v.sbp} mmHg`, b.sbpScore ?? 0);
-  setNvbParam('nvbValHR', 'nvbScoreHR', `${v.hr} x/m`, b.hrScore ?? 0);
-  setNvbParam('nvbValAVPU', 'nvbScoreAVPU', v.avpu === 'A' ? 'Alert (Sadar)' : (v.avpu === 'V' ? 'Voice (Suara)' : 'Pain/Unresp'), b.avpuScore ?? 0);
-  setNvbParam('nvbValTemp', 'nvbScoreTemp', `${v.temp} °C`, b.tempScore ?? 0);
+  // Catatan: Tanda vital terstruktur, NEWS2, Alergi, Morse, Braden, dan Status Resusitasi
+  // tidak tersedia di spreadsheet LAPORAN EG 2A/2B, sehingga tidak dihitung atau diisi nilai bawaan.
 
   // FHIR Export & View Button Handlers
   const exportFhirBtn = document.getElementById('modalExportFhirBtn');
@@ -2191,50 +2175,55 @@ async function fetchSyncSchedule() {
     // Offline / static hosting fallback
   }
 
-  // Fallback client-side calculation (works 100% on Netlify, static hosting & offline)
-  const clientInfo = getClientSyncSchedule(state.data?.metadata);
-  state.syncSchedule = clientInfo;
-  updateSyncScheduleUI(clientInfo);
+  // Static hosting / arsip: jangan menampilkan klaim Auto-Sync aktif bila tidak ada server lokal
+  const lastUpdated = state.data?.metadata?.lastUpdated || null;
+  const latestDate = state.data?.metadata?.latestDate || null;
+  const staticInfo = {
+    isArchive: true,
+    lastSync: lastUpdated || (latestDate ? formatIndonesianDate(latestDate) : 'Tidak tersedia'),
+    lastMessage: 'Penarikan Manual (Arsip)',
+    nextSync: null
+  };
+  state.syncSchedule = staticInfo;
+  updateSyncScheduleUI(staticInfo);
 }
 
 function updateSyncScheduleUI(info) {
   if (!info) return;
 
   const nextBadge = document.getElementById('syncScheduleNextBadge');
-  if (nextBadge && info.nextSync) {
-    nextBadge.textContent = `Auto: ${info.nextSync.time} (${info.nextSync.remainingFormatted})`;
+  if (nextBadge) {
+    if (info.isArchive || !info.nextSync) {
+      const latestDate = state.data?.metadata?.latestDate;
+      nextBadge.textContent = latestDate ? `Arsip: ${formatIndonesianDate(latestDate)}` : 'Penarikan Manual';
+    } else {
+      nextBadge.textContent = `Auto: ${info.nextSync.time} (${info.nextSync.remainingFormatted})`;
+    }
   }
 
-  // Update Modal elements if open
+  const schedStatusEl = document.getElementById('metaSchedulerStatusVal');
+  if (schedStatusEl) {
+    schedStatusEl.textContent = info.isArchive ? 'Penarikan Manual (Auto-Sync Nonaktif)' : 'Aktif (Server Lokal)';
+  }
+
   const lastSyncEl = document.getElementById('metaLastSyncVal');
   if (lastSyncEl) {
-    lastSyncEl.textContent = info.lastSync ? `${info.lastSync} (${info.lastMessage || 'Tersinkronisasi'})` : 'Terjadwal Tiap Shift (07.00, 14.00, 20.00)';
+    lastSyncEl.textContent = info.lastSync ? `${info.lastSync}` : 'Tidak tersedia';
   }
 
   const nextSyncEl = document.getElementById('metaNextSyncVal');
-  if (nextSyncEl && info.nextSync) {
-    nextSyncEl.textContent = `${info.nextSync.datetime} WIB (${info.nextSync.shiftName} - ${info.nextSync.shiftDesc})`;
+  if (nextSyncEl) {
+    nextSyncEl.textContent = info.nextSync
+      ? `${info.nextSync.datetime} WIB (${info.nextSync.shiftName})`
+      : 'Tidak ada (Auto-Sync nonaktif)';
   }
 
   const countdownEl = document.getElementById('metaCountdownVal');
-  if (countdownEl && info.nextSync) {
-    countdownEl.textContent = `${info.nextSync.remainingFormatted} lagi`;
+  if (countdownEl) {
+    countdownEl.textContent = info.nextSync
+      ? `${info.nextSync.remainingFormatted} lagi`
+      : 'Dashboard berstatus Arsip (EG2 digantikan Ruang Kakap sejak 2 Nov 2026)';
   }
-
-  // Active shift card highlight
-  ['Pagi', 'Sore', 'Malam'].forEach(shift => {
-    const card = document.getElementById(`shiftCard${shift}`);
-    const status = document.getElementById(`shiftStatus${shift}`);
-    if (card && status && info.nextSync) {
-      if (info.nextSync.shiftName.includes(shift)) {
-        card.classList.add('active-next');
-        status.textContent = `★ Berikutnya (${info.nextSync.remainingFormatted})`;
-      } else {
-        card.classList.remove('active-next');
-        status.textContent = 'Terjadwal Harian';
-      }
-    }
-  });
 }
 
 function openSyncModal() {
@@ -2399,7 +2388,7 @@ async function triggerRealtimeCensusWA() {
       const cdsbTime = document.getElementById('cdsbTime');
       const cdsbPhone = document.getElementById('cdsbPhone');
       if (cdsbTime) cdsbTime.textContent = `${data.timestamp} WIB`;
-      if (cdsbPhone) cdsbPhone.textContent = `${data.recipient.phone_raw || '+6281284070082'} (${data.recipient.name})`;
+      if (cdsbPhone) cdsbPhone.textContent = `${data.recipient.phone_raw || '+62 812-xxxx-0082'} (${data.recipient.name})`;
 
       // Isi kartu-kartu metrik hasil sensus
       const stats = data.stats || {};
@@ -2436,19 +2425,19 @@ async function triggerRealtimeCensusWA() {
       fetchSyncSchedule();
       updateRealtimeBannerChips();
 
-      showToast('🎉 Sensus Real-Time BERHASIL dikirim ke WhatsApp Kepala Ruang (+6281284070082)!', 'success');
+      showToast('✅ Ringkasan sensus berhasil disusun untuk Kepala Ruang (+62 812-xxxx-0082).', 'success');
       return;
     }
   } catch (err) {
-    console.log('Local server endpoint not available, proceeding to client-side dispatch:', err);
+    console.log('Local server endpoint not available, proceeding to client-side summary:', err);
   }
 
-  // Client-Side Fallback (GitHub Pages / Standalone static)
+  // Client-Side Summary (GitHub Pages / Standalone static — tanpa token/nomor terbuka di kode publik)
   try {
     await loadData(true);
     const censusInfo = computeClientSideShiftCensus();
-    const targetPhone = '6281284070082';
-    const FONNTE_TOKEN = 'Ayfow2x1hFiscQZSphzq';
+    const savedPhone = (localStorage.getItem('eg2_karu_wa_phone') || '').replace(/\D/g, '');
+    const savedToken = localStorage.getItem('eg2_fonnte_token') || '';
 
     if (step1) {
       step1.className = 'stepper-step completed';
@@ -2460,22 +2449,24 @@ async function triggerRealtimeCensusWA() {
     }
 
     let gwSent = false;
-    try {
-      const gwRes = await fetch('https://api.fonnte.com/send', {
-        method: 'POST',
-        headers: {
-          'Authorization': FONNTE_TOKEN,
-          'Content-Type': 'application/x-www-form-urlencoded'
-        },
-        body: new URLSearchParams({
-          target: targetPhone,
-          message: censusInfo.message,
-          countryCode: '62'
-        })
-      });
-      if (gwRes.ok) gwSent = true;
-    } catch (e) {
-      console.warn('Direct gateway dispatch error:', e);
+    if (savedToken && savedPhone) {
+      try {
+        const gwRes = await fetch('https://api.fonnte.com/send', {
+          method: 'POST',
+          headers: {
+            'Authorization': savedToken,
+            'Content-Type': 'application/x-www-form-urlencoded'
+          },
+          body: new URLSearchParams({
+            target: savedPhone,
+            message: censusInfo.message,
+            countryCode: '62'
+          })
+        });
+        if (gwRes.ok) gwSent = true;
+      } catch (e) {
+        console.warn('Direct gateway dispatch error:', e);
+      }
     }
 
     if (step3) {
@@ -2487,7 +2478,7 @@ async function triggerRealtimeCensusWA() {
     const cdsbTime = document.getElementById('cdsbTime');
     const cdsbPhone = document.getElementById('cdsbPhone');
     if (cdsbTime) cdsbTime.textContent = `${new Date().toLocaleTimeString('id-ID')} WIB`;
-    if (cdsbPhone) cdsbPhone.textContent = `+6281284070082 (Ns. Rusmulyadi, S.Kep.,M.A.R.S)`;
+    if (cdsbPhone) cdsbPhone.textContent = `+62 812-xxxx-0082 (Ns. Rusmulyadi, S.Kep.,M.A.R.S)`;
 
     // Populate Metrics
     const elAwal = document.getElementById('cmValPxAwal');
@@ -2514,99 +2505,80 @@ async function triggerRealtimeCensusWA() {
 
     const webBtn = document.getElementById('btnOpenWebWA');
     if (webBtn) {
-      webBtn.href = `https://web.whatsapp.com/send?phone=${targetPhone}&text=${encodeURIComponent(censusInfo.message)}`;
+      webBtn.href = savedPhone
+        ? `https://web.whatsapp.com/send?phone=${savedPhone}&text=${encodeURIComponent(censusInfo.message)}`
+        : `https://api.whatsapp.com/send?text=${encodeURIComponent(censusInfo.message)}`;
     }
 
     updateRealtimeBannerChips();
 
     if (gwSent) {
-      showToast('🎉 Sensus Real-Time BERHASIL dikirim ke WA Karu (+6281284070082)!', 'success');
+      showToast('✅ Ringkasan sensus berhasil dikirim via gateway ke Karu (+62 812-xxxx-0082).', 'success');
     } else {
-      window.open(webBtn.href, '_blank');
-      showToast('🟢 Membuka WhatsApp Web dengan format sensus pembanding shift terakhir.', 'success');
+      showToast('📋 Ringkasan sensus siap. Gunakan tombol Salin Pesan atau Buka WhatsApp.', 'info');
     }
   } catch (err2) {
-    showToast('Kendala eksekusi sensus: ' + err2.message, 'error');
+    showToast('Kendala penyusunan sensus: ' + err2.message, 'error');
   } finally {
     setButtonsLoading(false);
   }
 }
 
 function computeClientSideShiftCensus() {
-  const now = new Date();
-  const hours = now.getHours();
-  const minutes = now.getMinutes();
-  const timeFloat = hours + minutes / 60;
+  const hist = state.data?.history || [];
+  const curIdx = hist.findIndex(h => h.date === state.currentDate);
+  const prevDay = curIdx > 0 ? hist[curIdx - 1] : (hist.length >= 2 ? hist[hist.length - 2] : null);
 
-  let currentShift = 'Shift Sore';
-  let baselineShiftName = 'Shift Pagi (14.00 WIB)';
-  let baselinePx = 52; // Baseline resmi shift sebelumnya (52 pasien)
+  let currentShift = 'Sensus Harian';
+  let baselineShiftName = prevDay ? `Hari Sebelumnya (${formatIndonesianDate(prevDay.date)})` : 'Data Sebelumnya Tidak Tersedia';
+  let baselinePx = prevDay ? prevDay.totalOcc : null;
 
-  if (timeFloat >= 7.0 && timeFloat < 14.0) {
-    currentShift = 'Shift Pagi';
-    baselineShiftName = 'Shift Malam (07.00 WIB)';
-    baselinePx = 52;
-  } else if (timeFloat >= 14.0 && timeFloat < 20.0) {
-    currentShift = 'Shift Sore';
-    baselineShiftName = 'Shift Pagi (14.00 WIB)';
-    baselinePx = 52;
-  } else if (timeFloat >= 20.0 && timeFloat <= 21.5) {
-    currentShift = 'Shift Sore';
-    baselineShiftName = 'Shift Pagi (14.00 WIB)';
-    baselinePx = 52;
-  } else {
-    currentShift = 'Shift Malam';
-    baselineShiftName = 'Shift Sore (20.00 WIB)';
-    baselinePx = 50;
-  }
-
-  const latestDay = state.data?.today || {};
+  const latestDay = state.data?.recentDays?.[state.currentDate] || state.data?.today || {};
   const sum = latestDay.summary || {};
-  
-  // Hitung jumlah cell pasien aktif (tidak diwarnai)
-  const activeA = Array.isArray(latestDay.eg2a) ? latestDay.eg2a.filter(p => p.isActive).length : (sum.occA || 16);
-  const activeB = Array.isArray(latestDay.eg2b) ? latestDay.eg2b.filter(p => p.isActive).length : (sum.occB || 34);
-  const pxSkrg = (activeA + activeB) || (sum.occupied || 50);
 
-  // Rule Baku Sensus Rawat Inap (Keseimbangan Sensus):
-  // Px awal + Px baru - (Px pulang + Px meninggal + Px pindah) = Px sekarang
+  // Hitung jumlah cell pasien aktif dari data nyata (tanpa fallback angka contoh 16/34/50)
+  const activeA = Array.isArray(latestDay.eg2a) ? latestDay.eg2a.filter(p => p.isActive).length : (sum.occA ?? 0);
+  const activeB = Array.isArray(latestDay.eg2b) ? latestDay.eg2b.filter(p => p.isActive).length : (sum.occB ?? 0);
+  const pxSkrg = (Array.isArray(latestDay.eg2a) || Array.isArray(latestDay.eg2b)) ? (activeA + activeB) : (sum.occupied ?? 0);
+
   const deathsToday = sum.deathsToday || 0;
-  const delta = pxSkrg - baselinePx;
-  
+  const delta = baselinePx !== null ? (pxSkrg - baselinePx) : 0;
+
   let pxBaru = '-';
   let pxPulang = '-';
   let pxMeninggal = '-';
   const pxPindah = '-';
 
-  if (delta > 0) {
-    pxBaru = delta;
-  } else {
-    const totalKeluar = Math.max(0, baselinePx - pxSkrg);
-    if (totalKeluar > 0 && deathsToday > 0) {
-      const numMeninggal = Math.min(deathsToday, totalKeluar);
-      pxMeninggal = numMeninggal;
-      const numPulang = Math.max(0, totalKeluar - numMeninggal);
-      pxPulang = numPulang > 0 ? numPulang : '-';
-    } else if (totalKeluar > 0) {
-      pxPulang = totalKeluar;
+  if (baselinePx !== null) {
+    if (delta > 0) {
+      pxBaru = delta;
+    } else {
+      const totalKeluar = Math.max(0, baselinePx - pxSkrg);
+      if (totalKeluar > 0 && deathsToday > 0) {
+        const numMeninggal = Math.min(deathsToday, totalKeluar);
+        pxMeninggal = numMeninggal;
+        const numPulang = Math.max(0, totalKeluar - numMeninggal);
+        pxPulang = numPulang > 0 ? numPulang : '-';
+      } else if (totalKeluar > 0) {
+        pxPulang = totalKeluar;
+      }
     }
   }
 
   const rencPulang = '-';
   const rencPindah = '-';
 
-  const freeBed = 56 - pxSkrg;
-  const occA = activeA || 16;
-  const occB = activeB || 34;
+  const freeBed = Math.max(0, 56 - pxSkrg);
+  const occA = activeA;
+  const occB = activeB;
   const textFreeA = sum.textFreeA || (occA >= 12 ? `${Math.max(0, 4 - (occA - 12))} ekstra bed` : `${12 - occA} + 4 ekstra bed`);
   const textFreeB = sum.textFreeB || (occB >= 36 ? `${Math.max(0, 4 - (occB - 36))} ekstra bed` : `${36 - occB} + 4 ekstra bed`);
   const bor = `${((pxSkrg / 56) * 100).toFixed(1).replace('.', ',')}%`;
 
-  // Format Pesan WhatsApp Baku Resmi Jam 20.00
   const message =
-    `Ruang Enggang Gading 2\n` +
-    `Kapasitas: 56 Bed (EG2-A: 12 + 4 ekstra bed, EG2-B: 36 + 4 ekstra bed) \n\n` +
-    `Px awal: ${baselinePx}\n` +
+    `Ruang Enggang Gading 2 (${state.currentDate ? formatIndonesianDate(state.currentDate) : '—'})\n` +
+    `Kapasitas: 56 Bed (EG2-A: 12 + 4 ekstra bed, EG2-B: 36 + 4 ekstra bed)\n\n` +
+    `Px awal: ${baselinePx !== null ? baselinePx : '—'}\n` +
     `Px baru: ${formatMetricWA(pxBaru)}\n` +
     `Px pindah: ${formatMetricWA(pxPindah)}\n` +
     `Px meninggal: ${formatMetricWA(pxMeninggal)}\n` +
@@ -2614,17 +2586,13 @@ function computeClientSideShiftCensus() {
     `Renc pulang: ${formatMetricWA(rencPulang)}\n` +
     `Renc pindah: ${formatMetricWA(rencPindah)}\n\n` +
     `Px sekarang: ${pxSkrg}\n\n` +
-    `Antrean:\n\n` +
-    `Free Bed:  ${freeBed} (EG2-A: ${textFreeA}, EG2-B: ${textFreeB})\n\n` +
-    `Persentase terisi: ${bor}\n\n` +
-    `Rencana/Antrean Pindah:\n\n` +
-    `Makaseh 🙏\n` +
-    `Semoga sehat selalu 😊`;
+    `Free Bed: ${freeBed} (EG2-A: ${textFreeA}, EG2-B: ${textFreeB})\n` +
+    `Persentase terisi: ${bor}`;
 
   return {
     message: message,
-    note: `Laporan Sensus Real-Time (${currentShift} • Pembanding ${baselineShiftName})`,
-    px_awal: baselinePx,
+    note: `Ringkasan Sensus (${currentShift} • Pembanding ${baselineShiftName})`,
+    px_awal: baselinePx !== null ? baselinePx : '—',
     px_baru: formatMetricWA(pxBaru),
     px_pulang: formatMetricWA(pxPulang),
     px_pindah: formatMetricWA(pxPindah),
@@ -2782,29 +2750,144 @@ function escapeHtml(str) {
 // BARBER JOHNSON & HOSPITAL QUALITY INDICATORS
 // ==========================================================================
 
+// Evaluasi tunggal & konsisten sesuai standar Kemenkes RI
+// BOR 60–85%, AVLOS 6–9h, TOI 1–3h, BTO 40–50x/tahun, GDR <= 45‰, NDR <= 25‰
+function evaluateKemenkesIndicator(metric, val) {
+  if (val === null || val === undefined || isNaN(val)) {
+    return { label: '—', chipClass: '', pillClass: '', color: '#64748b' };
+  }
+  switch (metric) {
+    case 'bor':
+      if (val < 60) return { label: 'Di Bawah Standar (<60%)', chipClass: 'chip-warning', pillClass: 'pill-warning', color: '#d97706' };
+      if (val <= 85) return { label: 'Sesuai Standar (60–85%)', chipClass: 'chip-success', pillClass: 'pill-success', color: '#059669' };
+      return { label: 'Di Atas Standar (>85%)', chipClass: 'chip-danger', pillClass: 'pill-danger', color: '#dc2626' };
+    case 'avlos':
+      if (val < 6) return { label: 'Di Bawah Standar (<6h)', chipClass: 'chip-warning', pillClass: 'pill-warning', color: '#d97706' };
+      if (val <= 9) return { label: 'Sesuai Standar (6–9h)', chipClass: 'chip-success', pillClass: 'pill-success', color: '#059669' };
+      return { label: 'Di Atas Standar (>9h)', chipClass: 'chip-danger', pillClass: 'pill-danger', color: '#dc2626' };
+    case 'toi':
+      if (val < 1) return { label: 'Di Bawah Standar (<1h)', chipClass: 'chip-warning', pillClass: 'pill-warning', color: '#d97706' };
+      if (val <= 3) return { label: 'Sesuai Standar (1–3h)', chipClass: 'chip-success', pillClass: 'pill-success', color: '#059669' };
+      return { label: 'Di Atas Standar (>3h)', chipClass: 'chip-danger', pillClass: 'pill-danger', color: '#dc2626' };
+    case 'bto':
+      if (val < 40) return { label: 'Di Bawah Standar (<40x/th)', chipClass: 'chip-warning', pillClass: 'pill-warning', color: '#d97706' };
+      if (val <= 50) return { label: 'Sesuai Standar (40–50x/th)', chipClass: 'chip-success', pillClass: 'pill-success', color: '#059669' };
+      return { label: 'Di Atas Standar (>50x/th)', chipClass: 'chip-danger', pillClass: 'pill-danger', color: '#dc2626' };
+    case 'gdr':
+      if (val <= 45) return { label: 'Sesuai Standar (≤45‰)', chipClass: 'chip-success', pillClass: 'pill-success', color: '#059669' };
+      return { label: 'Di Atas Standar (>45‰)', chipClass: 'chip-danger', pillClass: 'pill-danger', color: '#dc2626' };
+    case 'ndr':
+      if (val <= 25) return { label: 'Sesuai Standar (≤25‰)', chipClass: 'chip-success', pillClass: 'pill-success', color: '#059669' };
+      return { label: 'Di Atas Standar (>25‰)', chipClass: 'chip-danger', pillClass: 'pill-danger', color: '#dc2626' };
+    default:
+      return { label: '—', chipClass: '', pillClass: '', color: '#64748b' };
+  }
+}
+
 function renderBarberJohnsonTab() {
   if (!state.data || !state.data.hospitalIndicators) return;
 
   const hosp = state.data.hospitalIndicators;
   const overall = hosp.overall;
+  const totalDays = hosp.totalDays || 0;
+  const btoAnnualProj = totalDays >= 30 ? Number(((overall.bto / totalDays) * 365).toFixed(1)) : null;
 
-  // 1. KPI Values
-  const elBor = document.getElementById('bjValBor');
-  if (elBor) elBor.textContent = `${overall.bor}%`;
-  const elAvlos = document.getElementById('bjValAvlos');
-  if (elAvlos) elAvlos.textContent = `${overall.avlos}h`;
-  const elToi = document.getElementById('bjValToi');
-  if (elToi) elToi.textContent = `${overall.toi}h`;
-  const elBto = document.getElementById('bjValBto');
-  if (elBto) elBto.textContent = `${overall.bto}x`;
-  const elGdr = document.getElementById('bjValGdr');
-  if (elGdr) elGdr.textContent = `${overall.gdr}‰`;
-  const elNdr = document.getElementById('bjValNdr');
-  if (elNdr) elNdr.textContent = `${overall.ndr}‰`;
+  const evBor = evaluateKemenkesIndicator('bor', overall.bor);
+  const evAvlos = evaluateKemenkesIndicator('avlos', overall.avlos);
+  const evToi = evaluateKemenkesIndicator('toi', overall.toi);
+  const evBto = evaluateKemenkesIndicator('bto', btoAnnualProj !== null ? btoAnnualProj : overall.bto);
+  const evGdr = evaluateKemenkesIndicator('gdr', overall.gdr);
+  const evNdr = evaluateKemenkesIndicator('ndr', overall.ndr);
 
+  // 1. KPI Values + Consistent Labels + Progress Bars
+  const setKpi = (valId, chipId, fillId, valText, ev, fillPct) => {
+    const elV = document.getElementById(valId);
+    if (elV) elV.textContent = valText;
+    const elC = document.getElementById(chipId);
+    if (elC) {
+      elC.textContent = ev.label;
+      elC.className = `status-chip ${ev.chipClass}`;
+    }
+    const elF = document.getElementById(fillId);
+    if (elF) {
+      elF.style.width = `${Math.min(100, Math.max(0, fillPct))}%`;
+      elF.style.background = ev.color;
+    }
+  };
+
+  setKpi('bjValBor', 'bjBorChip', 'bjBorFill', `${overall.bor}%`, evBor, overall.bor);
+  setKpi('bjValAvlos', 'bjAvlosChip', 'bjAvlosFill', `${overall.avlos}h`, evAvlos, (overall.avlos / 15) * 100);
+  setKpi('bjValToi', 'bjToiChip', 'bjToiFill', `${overall.toi}h`, evToi, (overall.toi / 4) * 100);
+  setKpi('bjValBto', 'bjBtoChip', 'bjBtoFill', `${overall.bto}x`, evBto, ((btoAnnualProj ?? overall.bto) / 60) * 100);
+  setKpi('bjValGdr', 'bjGdrChip', 'bjGdrFill', `${overall.gdr}‰`, evGdr, (overall.gdr / 120) * 100);
+  setKpi('bjValNdr', 'bjNdrChip', 'bjNdrFill', `${overall.ndr}‰`, evNdr, (overall.ndr / 100) * 100);
+
+  const btoCap = document.getElementById('bjBtoCaption');
+  if (btoCap) {
+    btoCap.textContent = btoAnnualProj !== null
+      ? `Periode ${totalDays} hari: ${overall.bto}x (proyeksi 1 tahun: ~${btoAnnualProj}x)`
+      : `Frekuensi pemakaian tiap tempat tidur (${totalDays} hari tercatat)`;
+  }
 
   const elHp = document.getElementById('bjTotalHp');
-  if (elHp) elHp.textContent = `${hosp.totalHP.toLocaleString('id-ID')} Hari Perawatan`;
+  if (elHp) elHp.textContent = `${hosp.totalHP.toLocaleString('id-ID')} Hari (${totalDays} Hari Tercatat)`;
+
+  // Update 4 Parameter Card Footers dynamically (same single label per indicator)
+  const setCardFooter = (prefix, ev, diffText, descText) => {
+    const p = document.getElementById(`card${prefix}Pill`);
+    const d = document.getElementById(`card${prefix}Diff`);
+    const t = document.getElementById(`card${prefix}Desc`);
+    if (p) { p.textContent = ev.label; p.className = `eval-pill ${ev.pillClass}`; }
+    if (d) d.textContent = diffText;
+    if (t) t.textContent = descText;
+  };
+
+  const borDiff = overall.bor > 85 ? `+${(overall.bor - 85).toFixed(2)}% di atas 85%` : (overall.bor < 60 ? `${(overall.bor - 60).toFixed(2)}% di bawah 60%` : 'Dalam rentang 60–85%');
+  setCardFooter('Bor', evBor, borDiff, `BOR ${overall.bor}% (${hosp.totalHP.toLocaleString('id-ID')} HP ÷ (56 TT × ${totalDays} hari), penyebut 56 TT termasuk ekstra bed).`);
+
+  const avlosDiff = overall.avlos > 9 ? `+${(overall.avlos - 9).toFixed(2)}h di atas 9h` : (overall.avlos < 6 ? `${(overall.avlos - 6).toFixed(2)}h di bawah 6h` : 'Dalam rentang 6–9 hari');
+  setCardFooter('Avlos', evAvlos, avlosDiff, `AVLOS ${overall.avlos} hari (${hosp.totalHP.toLocaleString('id-ID')} HP ÷ ${hosp.totalDischarges.toLocaleString('id-ID')} pasien keluar tercatat warna cell).`);
+
+  const toiHours = (overall.toi * 24).toFixed(1);
+  const toiDiff = overall.toi < 1 ? `${(overall.toi * 24 - 24).toFixed(1)} jam dari batas min 24j` : (overall.toi > 3 ? `+${(overall.toi - 3).toFixed(2)}h di atas 3h` : `~${toiHours} jam (dalam rentang 24–72 jam)`);
+  setCardFooter('Toi', evToi, toiDiff, `TOI ${overall.toi} hari (~${toiHours} jam) tempat tidur kosong rata-rata sebelum terisi kembali.`);
+
+  const btoDiff = btoAnnualProj !== null ? `Proyeksi 1 thn: ~${btoAnnualProj}x` : `${totalDays} hari tercatat`;
+  setCardFooter('Bto', evBto, btoDiff, `BTO periode ${totalDays} hari: ${overall.bto} kali/TT (${hosp.totalDischarges.toLocaleString('id-ID')} pasien keluar ÷ 56 TT).${btoAnnualProj !== null ? ` Proyeksi setahun: ~${btoAnnualProj} kali.` : ''}`);
+
+  // Dynamic neutral insights (ZERO hardcoded narratives or unsupported claims)
+  const insightsEl = document.getElementById('bjInsightsDynamic');
+  if (insightsEl) {
+    const monthly = hosp.monthly || [];
+    const effMonths = monthly.filter(m => m.bor >= 75 && m.bor <= 85 && m.toi >= 1 && m.toi <= 3 && m.avlos >= 3 && m.avlos <= 12);
+    const effText = effMonths.length > 0
+      ? effMonths.map(m => `${m.month} (BOR ${m.bor}%, TOI ${m.toi}h, AVLOS ${m.avlos}h)`).join(', ')
+      : 'Tidak ada bulan yang seluruh parameternya jatuh di dalam Daerah Efisiensi (BOR 75–85%, TOI 1–3h, AVLOS 3–12h).';
+
+    insightsEl.innerHTML = `
+      <div class="insight-box insight-info">
+        <div class="insight-icon">📊</div>
+        <div class="insight-body">
+          <h4>Ringkasan Indikator dari Data Nyata (${totalDays} Hari Tercatat)</h4>
+          <p>Dari <strong>${hosp.totalHP.toLocaleString('id-ID')} hari perawatan</strong> (penyebut tetap 56 TT termasuk 8 ekstra bed) dan <strong>${hosp.totalDischarges.toLocaleString('id-ID')} pasien keluar</strong> tercatat warna cell: BOR <strong>${overall.bor}%</strong> (${evBor.label}), AVLOS <strong>${overall.avlos} hari</strong> (${evAvlos.label}), TOI <strong>${overall.toi} hari</strong> (${evToi.label}), BTO <strong>${overall.bto}x</strong>${btoAnnualProj !== null ? ` (proyeksi 1 tahun ~${btoAnnualProj}x, ${evBto.label})` : ''}.</p>
+        </div>
+      </div>
+      <div class="insight-box ${overall.gdr > 45 || overall.ndr > 25 ? 'insight-alert' : 'insight-success'}">
+        <div class="insight-icon">🏥</div>
+        <div class="insight-body">
+          <h4>Indikator Mortalitas (GDR &amp; NDR)</h4>
+          <p>GDR <strong>${overall.gdr}‰</strong> (${evGdr.label}, standar ≤45‰) dan NDR <strong>${overall.ndr}‰</strong> (${evNdr.label}, standar ≤25‰). Catatan: angka pasien keluar bergantung pada penandaan warna cell di spreadsheet.</p>
+        </div>
+      </div>
+      <div class="insight-box insight-info">
+        <div class="insight-icon">🎯</div>
+        <div class="insight-body">
+          <h4>Posisi Titik Bulanan terhadap Daerah Efisiensi Barber Johnson</h4>
+          <p>${effText}</p>
+        </div>
+      </div>
+    `;
+  }
 
   // 2. Render Barber Johnson SVG Diagram
   renderBarberJohnsonDiagram();
@@ -3157,8 +3240,10 @@ function renderBorGaugeChart(hosp, isDark) {
   const s3InStart = s2InEnd;
   const arc3 = `M ${s3OutStart.x.toFixed(1)} ${s3OutStart.y.toFixed(1)} A ${R} ${R} 0 0 1 ${s3OutEnd.x.toFixed(1)} ${s3OutEnd.y.toFixed(1)} L ${s3InEnd.x.toFixed(1)} ${s3InEnd.y.toFixed(1)} A ${rIn} ${rIn} 0 0 0 ${s3InStart.x.toFixed(1)} ${s3InStart.y.toFixed(1)} Z`;
 
-  // Needle for Actual BOR (87.8%)
-  const aNeedle = getAngle(bor);
+  // Needle for Actual BOR (clamped visually to 100% max angle, numeric label remains exact)
+  const evBor = evaluateKemenkesIndicator('bor', bor);
+  const borSubTxt = bor > 85 ? `▲ ${evBor.label} (+${(bor - 85).toFixed(2)}%)` : (bor < 60 ? `▼ ${evBor.label} (${(bor - 60).toFixed(2)}%)` : `✓ ${evBor.label}`);
+  const aNeedle = getAngle(Math.min(100, Math.max(0, bor)));
   const needleLen = 80;
   const nx = cx + needleLen * Math.cos(aNeedle);
   const ny = cy - needleLen * Math.sin(aNeedle);
@@ -3168,7 +3253,7 @@ function renderBorGaugeChart(hosp, isDark) {
   const bY = 164;
   const stdX1 = bLeft + 0.60 * bWidth;
   const stdX2 = bLeft + 0.85 * bWidth;
-  const actX = bLeft + (bor / 100) * bWidth;
+  const actX = bLeft + (Math.min(100, Math.max(0, bor)) / 100) * bWidth;
 
   container.innerHTML = `
     <svg class="param-svg-chart" viewBox="0 0 ${width} ${height}">
@@ -3201,7 +3286,7 @@ function renderBorGaugeChart(hosp, isDark) {
 
       <!-- Center Digital Readout -->
       <text x="${cx}" y="112" fill="var(--text-primary)" font-family="var(--font-heading)" font-size="22" font-weight="800" text-anchor="middle">${bor}%</text>
-      <text x="${cx}" y="127" fill="#f43f5e" font-family="var(--font-mono)" font-size="8.5" font-weight="700" text-anchor="middle">▲ Over-Capacity (+2.8%)</text>
+      <text x="${cx}" y="127" fill="${evBor.color}" font-family="var(--font-mono)" font-size="8.2" font-weight="700" text-anchor="middle">${borSubTxt}</text>
 
       <!-- Mini Benchmark Comparison Bar -->
       <line x1="${bLeft}" y1="${bY}" x2="${bRight}" y2="${bY}" stroke="${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(148,163,184,0.3)'}" stroke-width="5" stroke-linecap="round" />
@@ -3276,12 +3361,12 @@ function renderAvlosRangeChart(hosp, isDark) {
       <text x="${x12.toFixed(1)}" y="86" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="8" text-anchor="end">12h</text>
 
       <!-- Delta Flag -->
-      <text x="${xAct.toFixed(1)}" y="102" fill="#10b981" font-family="var(--font-heading)" font-size="8.5" font-weight="700">◄ -0.3 hari di bawah batas min (Alur Cepat)</text>
+      <text x="${leftPad}" y="102" fill="${evaluateKemenkesIndicator('avlos', avlos).color}" font-family="var(--font-heading)" font-size="8.5" font-weight="700">${evaluateKemenkesIndicator('avlos', avlos).label} (${avlos > 9 ? '+' + (avlos - 9).toFixed(2) + 'h di atas 9h' : (avlos < 6 ? (avlos - 6).toFixed(2) + 'h di bawah 6h' : 'dalam rentang 6–9h')})</text>
 
       <!-- Monthly Distribution Strip -->
       <line x1="${x0.toFixed(1)}" y1="132" x2="${x12.toFixed(1)}" y2="132" stroke="${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(148,163,184,0.3)'}" stroke-width="2" />
       ${monthlyDotsSvg}
-      <text x="${x0.toFixed(1)}" y="152" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="8">Titik Bulanan Jan-Okt 2026: Terkendali stabil (4.2h – 6.7h)</text>
+      <text x="${x0.toFixed(1)}" y="152" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="8">${monthly.length ? `Sebaran bulanan (${monthly.length} bln): ${Math.min(...monthly.map(m=>m.avlos))}h – ${Math.max(...monthly.map(m=>m.avlos))}h` : 'Sebaran bulanan belum tersedia'}</text>
 
       <defs>
         <linearGradient id="avlosBarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -3298,8 +3383,8 @@ function renderToiDialChart(hosp, isDark) {
   const container = document.getElementById('chartToiDial');
   if (!container) return;
 
-  const toi = hosp.overall.toi; // 0.79h = 18.9 jam
-  const toiHours = (toi * 24).toFixed(1); // 18.9 jam
+  const toi = hosp.overall.toi;
+  const toiHours = (toi * 24).toFixed(1);
   const width = 320;
   const height = 185;
 
@@ -3349,7 +3434,7 @@ function renderToiDialChart(hosp, isDark) {
         <text x="10" y="34" fill="#ea580c" font-family="var(--font-heading)" font-size="15" font-weight="800">${toiHours} Jam <tspan font-size="10" fill="var(--text-muted)">(${toi}h)</tspan></text>
         <text x="10" y="52" fill="#10b981" font-family="var(--font-mono)" font-size="8.5" font-weight="700">Std Depkes: 24 – 72 Jam</text>
         <text x="10" y="65" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="7.5">(Rentang 1 – 3 Hari)</text>
-        <text x="10" y="79" fill="#ea580c" font-family="var(--font-mono)" font-size="8" font-weight="700">⚡ Selisih: -5.1 Jam (Padat)</text>
+        <text x="10" y="79" fill="${evaluateKemenkesIndicator('toi', toi).color}" font-family="var(--font-mono)" font-size="7.8" font-weight="700">${evaluateKemenkesIndicator('toi', toi).label}</text>
       </g>
 
       <!-- Bottom Benchmark Interval Scale Bar -->
@@ -3374,9 +3459,10 @@ function renderBtoMilestoneChart(hosp, isDark) {
   const container = document.getElementById('chartBtoMilestone');
   if (!container) return;
 
-  const bto = hosp.overall.bto; // 44.41x
-  const totalDays = hosp.totalDays || 288;
-  const projectedBto = ((bto / totalDays) * 365).toFixed(1); // ~56.3x
+  const bto = hosp.overall.bto;
+  const totalDays = hosp.totalDays || 0;
+  const projectedBto = totalDays >= 30 ? Number(((bto / totalDays) * 365).toFixed(1)) : null;
+  const evBto = evaluateKemenkesIndicator('bto', projectedBto !== null ? projectedBto : bto);
   const width = 320;
   const height = 185;
 
@@ -3389,7 +3475,7 @@ function renderBtoMilestoneChart(hosp, isDark) {
   const x50 = scale(50);
   const x60 = scale(60);
   const xAct = scale(bto);
-  const xProj = scale(projectedBto);
+  const xProj = scale(projectedBto !== null ? projectedBto : bto);
 
   container.innerHTML = `
     <svg class="param-svg-chart" viewBox="0 0 ${width} ${height}">
@@ -3421,9 +3507,11 @@ function renderBtoMilestoneChart(hosp, isDark) {
         <text x="0" y="-11" fill="#000000" font-family="var(--font-heading)" font-size="8.5" font-weight="800" text-anchor="middle">★ ${bto}x</text>
       </g>
 
-      <!-- Projected Annual Marker -->
+      <!-- Projected Annual Marker (hanya bila data >= 30 hari) -->
+      ${projectedBto !== null ? `
       <line x1="${xProj.toFixed(1)}" y1="52" x2="${xProj.toFixed(1)}" y2="74" stroke="var(--text-muted)" stroke-width="1.6" stroke-dasharray="3,2" />
-      <text x="${xProj.toFixed(1)}" y="46" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="7.5" text-anchor="middle">Proy: ~${projectedBto}x</text>
+      <text x="${xProj.toFixed(1)}" y="46" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="7.5" text-anchor="middle">Proyeksi: ~${projectedBto}x/th</text>
+      ` : ''}
 
       <!-- Ticks -->
       <text x="${x0.toFixed(1)}" y="86" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="8">0x</text>
@@ -3434,8 +3522,8 @@ function renderBtoMilestoneChart(hosp, isDark) {
       <!-- Central Achievement Summary Card -->
       <g transform="translate(${leftPad}, 104)">
         <rect x="0" y="0" width="${plotW}" height="42" rx="6" fill="${isDark ? 'rgba(255,255,255,0.04)' : 'rgba(248,250,252,0.85)'}" stroke="${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(226,232,240,0.8)'}" />
-        <text x="${plotW / 2}" y="17" fill="#10b981" font-family="var(--font-heading)" font-size="9.5" font-weight="800" text-anchor="middle">★ CAPAIAN IDEAL NASIONAL TERCAPAI</text>
-        <text x="${plotW / 2}" y="31" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="8" text-anchor="middle">44.4x berada tepat di zona standar Depkes (40 - 50 kali/tahun)</text>
+        <text x="${plotW / 2}" y="17" fill="${evBto.color}" font-family="var(--font-heading)" font-size="9.2" font-weight="800" text-anchor="middle">${evBto.label}</text>
+        <text x="${plotW / 2}" y="31" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="7.8" text-anchor="middle">Periode ${totalDays} hari: ${bto}x${projectedBto !== null ? ` • Proyeksi 1 thn: ~${projectedBto}x` : ''}</text>
       </g>
     </svg>
   `;
@@ -5730,7 +5818,7 @@ function exportChronologyWord(patientKey) {
 }
 
 // ==========================================================================
-// WHATSAPP MESSENGER SYSTEM - KEPALA RUANG ENGGANG GADING 2 (+6281284070082)
+// WHATSAPP MESSENGER SYSTEM - KEPALA RUANG ENGGANG GADING 2 (+62 812-xxxx-0082)
 // ==========================================================================
 
 function initWhatsAppMessengerSystem() {
@@ -5743,7 +5831,9 @@ function initWhatsAppMessengerSystem() {
   const charCounter = document.getElementById('waCharCount');
   const tmplButtons = document.querySelectorAll('.wa-tmpl-btn');
 
-  const TARGET_PHONE = '6281284070082'; // Ns. Rusmulyadi, S.Kep.,M.A.R.S (Kepala Ruang Enggang Gading 2)
+  // Nomor lengkap tidak ditulis di kode publik; gunakan nomor tersimpan lokal bila ada
+  const getTargetPhone = () => (localStorage.getItem('eg2_karu_wa_phone') || '').replace(/\D/g, '');
+  const MASKED_PHONE = '+62 812-xxxx-0082';
 
   if (!modal) return;
   window.openWhatsAppMessengerModal = openModal;
@@ -5761,7 +5851,6 @@ function initWhatsAppMessengerSystem() {
       updateCharCount();
       setTimeout(() => {
         messageInput.focus();
-        messageInput.select();
       }, 50);
     }
   }
@@ -5798,27 +5887,25 @@ function initWhatsAppMessengerSystem() {
     messageInput.addEventListener('input', updateCharCount);
   }
 
-  // Quick Template Handlers
+  // Quick Template Handlers (hanya kerangka bersih & data sensus nyata)
   tmplButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       tmplButtons.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
 
       const tmplType = btn.getAttribute('data-tmpl');
-      let text = 'Test Boss';
+      let text = '';
 
-      if (tmplType === 'test') {
-        text = 'Test Boss';
-      } else if (tmplType === 'sensus') {
+      if (tmplType === 'sensus') {
         const census = computeClientSideShiftCensus();
         text = census.message;
       } else if (tmplType === 'operan') {
-        const total = (typeof state !== 'undefined' && state.patients)
-          ? state.patients.length
-          : 0;
-        text = `Yth. Kepala Ruang Enggang Gading 2,\n\nLaporan Operan Jaga Shift Enggang Gading 2:\n• Shift: Pagi / Sore / Malam\n• Jumlah Pasien Saat Ini: ${total} orang\n• Pasien Perhatian Khusus / Risti: Terpantau stabil\n• Kondisi Ruangan: Aman & Terkendali.\n\nDemikian laporan operan jaga shift kami sampaikan.`;
+        const dayObj = state.data?.recentDays?.[state.currentDate] || state.data?.today;
+        const total = dayObj?.summary?.occupied ?? '—';
+        const tglStr = state.currentDate ? formatIndonesianDate(state.currentDate) : '—';
+        text = `Yth. Kepala Ruang Enggang Gading 2,\n\nLaporan Operan Jaga Shift (${tglStr}):\n• Shift: ...\n• Jumlah Pasien Terdata: ${total} orang\n• Pasien Perhatian Khusus: ...\n• Catatan Ruangan: ...\n\nDemikian laporan operan jaga shift kami sampaikan.`;
       } else if (tmplType === 'kritis') {
-        text = `🚨 PEMBERITAHUAN SEGERA / EMERGENCY 🚨\n\nYth. Ns. Rusmulyadi, S.Kep.,M.A.R.S (Kepala Ruang Enggang Gading 2)\n\nMohon petunjuk & arahan, terdapat pasien dengan perburukan kondisi / kriteria khusus di Ruang Enggang Gading 2:\n- Bed / Kamar: ...\n- Nama Pasien: ...\n- Kondisi / Tanda Vital: ...\n- Tindakan Sementara: ...\n\nMohon instruksi lebih lanjut. Terima kasih.`;
+        text = `PEMBERITAHUAN PASIEN PERHATIAN KHUSUS\n\nYth. Ns. Rusmulyadi, S.Kep.,M.A.R.S (Kepala Ruang Enggang Gading 2)\n\nMohon arahan terkait pasien di Ruang Enggang Gading 2:\n- Bed / Kamar: ...\n- Inisial / No. RM: ...\n- Kondisi / Tanda Vital: ...\n- Tindakan Sementara: ...\n\nTerima kasih.`;
       }
 
       if (messageInput) {
@@ -5845,10 +5932,12 @@ function initWhatsAppMessengerSystem() {
 
   const sendAppBtn = document.getElementById('sendWhatsAppAppBtn');
 
-  // Helper to dispatch message via specific URL
   function dispatchWhatsApp(url, toastMsg) {
-    const msg = messageInput ? (messageInput.value.trim() || 'Test Boss') : 'Test Boss';
-    // Auto copy to clipboard as safeguard
+    const msg = messageInput ? messageInput.value.trim() : '';
+    if (!msg) {
+      showToast('⚠️ Isi pesan WhatsApp masih kosong.', 'warning');
+      return;
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(msg).catch(() => {});
     }
@@ -5860,44 +5949,36 @@ function initWhatsAppMessengerSystem() {
     }
 
     showToast(toastMsg, 'success');
-
-    // Also dispatch to local server API if running
-    try {
-      fetch('/api/whatsapp/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          phone: TARGET_PHONE,
-          message: msg,
-          open_browser: false
-        })
-      }).catch(() => {});
-    } catch (e) {}
-
     closeModal();
   }
 
-  // Send via Direct WhatsApp Web
   if (sendBtn && messageInput) {
     sendBtn.addEventListener('click', () => {
-      const msg = messageInput.value.trim() || 'Test Boss';
+      const msg = messageInput.value.trim();
+      if (!msg) { showToast('⚠️ Isi pesan masih kosong.', 'warning'); return; }
       const encodedMsg = encodeURIComponent(msg);
-      const webUrl = `https://web.whatsapp.com/send?phone=${TARGET_PHONE}&text=${encodedMsg}`;
-      dispatchWhatsApp(webUrl, '🟢 Membuka WhatsApp Web langsung ke chat Kepala Ruang. Tekan Enter untuk kirim!');
+      const phone = getTargetPhone();
+      const webUrl = phone
+        ? `https://web.whatsapp.com/send?phone=${phone}&text=${encodedMsg}`
+        : `https://api.whatsapp.com/send?text=${encodedMsg}`;
+      dispatchWhatsApp(webUrl, '🟢 Membuka WhatsApp Web. Pilih kontak Kepala Ruang lalu tekan Enter untuk kirim.');
     });
   }
 
-  // Send via Native WhatsApp App (Desktop / Mobile)
   if (sendAppBtn && messageInput) {
     sendAppBtn.addEventListener('click', () => {
-      const msg = messageInput.value.trim() || 'Test Boss';
+      const msg = messageInput.value.trim();
+      if (!msg) { showToast('⚠️ Isi pesan masih kosong.', 'warning'); return; }
       const encodedMsg = encodeURIComponent(msg);
-      const appUrl = `whatsapp://send?phone=${TARGET_PHONE}&text=${encodedMsg}`;
-      dispatchWhatsApp(appUrl, '📱 Membuka Aplikasi WhatsApp Desktop ke Kepala Ruang. Tekan Enter untuk kirim!');
+      const phone = getTargetPhone();
+      const appUrl = phone
+        ? `whatsapp://send?phone=${phone}&text=${encodedMsg}`
+        : `whatsapp://send?text=${encodedMsg}`;
+      dispatchWhatsApp(appUrl, '📱 Membuka Aplikasi WhatsApp.');
     });
   }
 
-  // Gateway Settings & Direct Background Sending (Fonnte / Wablas)
+  // Gateway Settings & Direct Background Sending (Token hanya di localStorage perangkat pengguna)
   const gwTokenInput = document.getElementById('waGatewayTokenInput');
   const gwSaveBtn = document.getElementById('saveGatewayTokenBtn');
   const gwSendBtn = document.getElementById('sendViaGatewayBtn');
@@ -5907,7 +5988,7 @@ function initWhatsAppMessengerSystem() {
   if (gwTokenInput && savedToken) {
     gwTokenInput.value = savedToken;
     if (gwNotice) {
-      gwNotice.textContent = '✅ Token Fonnte aktif! Anda dapat mengirim pesan 100% otomatis tanpa buka browser.';
+      gwNotice.textContent = '✅ Token lokal tersimpan di peramban ini.';
       gwNotice.style.color = '#15803d';
     }
   }
@@ -5917,17 +5998,17 @@ function initWhatsAppMessengerSystem() {
       const token = gwTokenInput.value.trim();
       if (!token) {
         localStorage.removeItem('eg2_fonnte_token');
-        showToast('Token Fonnte telah dihapus.', 'info');
+        showToast('Token Fonnte lokal telah dihapus.', 'info');
         if (gwNotice) {
-          gwNotice.textContent = 'Token tersimpan akan mengirimkan pesan otomatis dari nomor bot mana pun langsung ke +6281284070082.';
+          gwNotice.textContent = `Token hanya tersimpan di perangkat Anda (target ${MASKED_PHONE}).`;
           gwNotice.style.color = 'var(--text-muted, #64748b)';
         }
         return;
       }
       localStorage.setItem('eg2_fonnte_token', token);
-      showToast('✅ Token Fonnte berhasil disimpan di browser!', 'success');
+      showToast('✅ Token Fonnte berhasil disimpan di peramban Anda.', 'success');
       if (gwNotice) {
-        gwNotice.textContent = '✅ Token Fonnte aktif! Anda dapat mengirim pesan 100% otomatis tanpa buka browser.';
+        gwNotice.textContent = '✅ Token lokal tersimpan di peramban ini.';
         gwNotice.style.color = '#15803d';
       }
     });
@@ -5936,49 +6017,38 @@ function initWhatsAppMessengerSystem() {
   if (gwSendBtn && messageInput) {
     gwSendBtn.addEventListener('click', async () => {
       const token = (gwTokenInput ? gwTokenInput.value.trim() : '') || localStorage.getItem('eg2_fonnte_token') || '';
+      const phone = getTargetPhone();
       if (!token) {
-        showToast('⚠️ Masukkan API Token Fonnte terlebih dahulu!', 'warning');
+        showToast('⚠️ Masukkan API Token Fonnte terlebih dahulu.', 'warning');
         if (gwTokenInput) gwTokenInput.focus();
         return;
       }
-      const msg = messageInput.value.trim() || 'Test Boss';
-      showToast('⚡ Mengirim pesan otomatis via Gateway Fonnte...', 'info');
+      if (!phone) {
+        showToast('⚠️ Nomor tujuan belum disetel di peramban lokal. Gunakan Salin Pesan / WhatsApp Web.', 'warning');
+        return;
+      }
+      const msg = messageInput.value.trim();
+      if (!msg) {
+        showToast('⚠️ Isi pesan masih kosong.', 'warning');
+        return;
+      }
+      showToast('⚡ Mengirim pesan via Gateway Fonnte...', 'info');
 
       try {
-        let sent = false;
-        // Coba via server lokal terlebih dahulu jika aktif
-        try {
-          const srvRes = await fetch('/api/whatsapp/send-gateway', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ phone: TARGET_PHONE, message: msg, token: token, provider: 'fonnte' })
-          });
-          const json = await srvRes.json();
-          if (json.status === 'success' || (json.response && json.response.status)) {
-            sent = true;
-          }
-        } catch (e) {}
-
-        // Fallback langsung panggil API Fonnte dari browser
-        if (!sent) {
-          const fd = new FormData();
-          fd.append('target', TARGET_PHONE);
-          fd.append('message', msg);
-          fd.append('countryCode', '62');
-          const directRes = await fetch('https://api.fonnte.com/send', {
-            method: 'POST',
-            headers: { 'Authorization': token },
-            body: fd
-          });
-          const resJson = await directRes.json();
-          if (resJson.status) {
-            sent = true;
-          } else {
-            throw new Error(resJson.reason || resJson.detail || 'Pengiriman gateway gagal');
-          }
+        const fd = new FormData();
+        fd.append('target', phone);
+        fd.append('message', msg);
+        fd.append('countryCode', '62');
+        const directRes = await fetch('https://api.fonnte.com/send', {
+          method: 'POST',
+          headers: { 'Authorization': token },
+          body: fd
+        });
+        const resJson = await directRes.json();
+        if (!resJson.status) {
+          throw new Error(resJson.reason || resJson.detail || 'Pengiriman gateway gagal');
         }
-
-        showToast('🎉 Pesan WhatsApp BERHASIL terkirim ke Kepala Ruang (+6281284070082)!', 'success');
+        showToast(`✅ Pesan berhasil dikirim ke Kepala Ruang (${MASKED_PHONE}).`, 'success');
         closeModal();
       } catch (err) {
         showToast('❌ Gagal mengirim via Gateway: ' + err.message, 'error');
