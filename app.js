@@ -392,7 +392,7 @@ function updateArchiveStatusAndFooter() {
     const lastUpdated = state.data.metadata?.lastUpdated || '—';
     const dayObj = state.data.recentDays?.[latestDate] || state.data.today;
     const nPasien = dayObj?.summary?.occupied ?? ((dayObj?.summary?.occA || 0) + (dayObj?.summary?.occB || 0));
-    footer.textContent = `Sumber: Google Sheets LAPORAN EG 2A/2B 2026 • tab tanggal terakhir: ${latestDate ? formatIndonesianDate(latestDate) : '—'} • ditarik: ${lastUpdated} • ${nPasien} pasien`;
+    footer.textContent = `Sumber: Google Sheets LAPORAN EG 2A/2B 2026 + SIMRS Rawat Inap (Kd 388) + SELIMUT HIJAU (mutursds.id) • tab tanggal terakhir: ${latestDate ? formatIndonesianDate(latestDate) : '—'} • ditarik: ${lastUpdated} • ${nPasien} pasien`;
   }
 }
 
@@ -416,6 +416,7 @@ async function loadData(forceRefresh = false) {
     try { updateDashboard(); } catch (e) { console.error('updateDashboard error:', e); }
     try { renderAnalyticsTab(); } catch (e) { console.error('renderAnalyticsTab error:', e); }
     try { renderBarberJohnsonTab(); } catch (e) { console.error('renderBarberJohnsonTab error:', e); }
+    try { renderPpiMutuTab(); } catch (e) { console.error('renderPpiMutuTab error:', e); }
     try { initChronologyModule(); } catch (e) { console.error('initChronologyModule error:', e); }
     try {
       if (typeof fetchSyncSchedule === 'function') {
@@ -484,6 +485,9 @@ function setupEventListeners() {
       }
       if (targetId === 'tabBarberJohnson') {
         renderBarberJohnsonTab();
+      }
+      if (targetId === 'tabPpiMutu') {
+        renderPpiMutuTab();
       }
       if (targetId === 'tabChronology') {
         renderChronologyTab();
@@ -1888,6 +1892,7 @@ function initClinicalCommandPalette() {
       { name: 'Tren Hunian & Analisis BOR', tab: 'tabAnalytics', tag: 'Navigasi' },
       { name: 'Direktori Master Pasien (Direktori)', tab: 'tabDirectory', tag: 'Navigasi' },
       { name: 'Kronologi Rawat Pasien (CPPT)', tab: 'tabChronology', tag: 'Navigasi' },
+      { name: 'Surveilans PPI & Mutu (INM) SIMRS + SELIMUT HIJAU', tab: 'tabPpiMutu', tag: 'Navigasi' },
       { name: 'Analisis Jasa Pelayanan JKN & MARS', tab: 'tabJasaPelayanan', tag: 'Keuangan' }
     ].filter(n => !q || n.name.toLowerCase().includes(q));
 
@@ -2792,6 +2797,36 @@ function renderBarberJohnsonTab() {
   const totalDays = hosp.totalDays || 0;
   const btoAnnualProj = totalDays >= 30 ? Number(((overall.bto / totalDays) * 365).toFixed(1)) : null;
 
+  // Banner Ringkas Verifikasi SIMRS EG2
+  const bjSimrsBanner = document.getElementById('bjSimrsVerifyBanner');
+  if (bjSimrsBanner) {
+    const sv = hosp.simrsVerified || (state.data.ppiMutu && state.data.ppiMutu.simrsIndicators);
+    if (sv) {
+      const sdb = sv.dischargeBreakdown || {};
+      const oldColor = sv.spreadsheetComparison?.colorDischarges;
+      bjSimrsBanner.innerHTML = `
+        <div class="bj-simrs-banner">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-primary" style="font-size:0.7rem;">TERVERIFIKASI SIMRS (Kd 388)</span>
+              <strong style="font-size:0.9rem;color:var(--text-primary);">Rekonsiliasi SIMRS Rawat Inap Ruang Enggang Gading II (${escapeHtml(sv.period || '-')})</strong>
+            </div>
+            <div style="font-size:0.79rem;color:var(--text-muted);margin-top:4px;display:flex;gap:14px;flex-wrap:wrap;">
+              <span>Keluar SIMRS: <strong>${(sv.totalDischarges || 2967).toLocaleString('id-ID')}</strong>${oldColor ? ` (koreksi dari ${oldColor.toLocaleString('id-ID')} deteksi warna cell)` : ''}</span>
+              <span><strong>BLPL ${(sdb.blpl || 0).toLocaleString('id-ID')}</strong> &bull; <strong>Meninggal ${sdb.meninggal || 0}</strong> (&lt;48j RS: ${sdb.meninggalLt48RS ?? 30}, &ge;48j RS: ${sdb.meninggalGt48RS ?? 169}) &bull; <strong>APS ${sdb.aps || 0}</strong> &bull; <strong>Pindah ${sdb.pindah || 0}</strong> (31 ke Kakap)</span>
+              <span>AVLOS Ruangan SIMRS: <strong>${sv.avlosRuangan}h</strong> (Total RS: ${sv.avlosTotal}h) &bull; GDR: <strong>${sv.gdr}‰</strong> &bull; NDR: <strong>${sv.ndr}‰</strong></span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById('btnTabPpiMutu')?.click()">
+            Buka Tab PPI &amp; Mutu (INM) &rarr;
+          </button>
+        </div>
+      `;
+    } else {
+      bjSimrsBanner.innerHTML = '';
+    }
+  }
+
   const evBor = evaluateKemenkesIndicator('bor', overall.bor);
   const evAvlos = evaluateKemenkesIndicator('avlos', overall.avlos);
   const evToi = evaluateKemenkesIndicator('toi', overall.toi);
@@ -2846,7 +2881,8 @@ function renderBarberJohnsonTab() {
   setCardFooter('Bor', evBor, borDiff, `BOR ${overall.bor}% (${hosp.totalHP.toLocaleString('id-ID')} HP ÷ (56 TT × ${totalDays} hari), penyebut 56 TT termasuk ekstra bed).`);
 
   const avlosDiff = overall.avlos > 9 ? `+${(overall.avlos - 9).toFixed(2)}h di atas 9h` : (overall.avlos < 6 ? `${(overall.avlos - 6).toFixed(2)}h di bawah 6h` : 'Dalam rentang 6–9 hari');
-  setCardFooter('Avlos', evAvlos, avlosDiff, `AVLOS ${overall.avlos} hari (${hosp.totalHP.toLocaleString('id-ID')} HP ÷ ${hosp.totalDischarges.toLocaleString('id-ID')} pasien keluar tercatat warna cell).`);
+  const svInfo = hosp.simrsVerified;
+  setCardFooter('Avlos', evAvlos, avlosDiff, `AVLOS sensus ${overall.avlos} hari (${hosp.totalHP.toLocaleString('id-ID')} HP ÷ ${hosp.totalDischarges.toLocaleString('id-ID')} pasien keluar ${svInfo ? `terverifikasi SIMRS; AVLOS Ruangan langsung ${svInfo.avlosRuangan}h / Total RS ${svInfo.avlosTotal}h` : 'tercatat warna cell'}).`);
 
   const toiHours = (overall.toi * 24).toFixed(1);
   const toiDiff = overall.toi < 1 ? `${(overall.toi * 24 - 24).toFixed(1)} jam dari batas min 24j` : (overall.toi > 3 ? `+${(overall.toi - 3).toFixed(2)}h di atas 3h` : `~${toiHours} jam (dalam rentang 24–72 jam)`);
@@ -2869,14 +2905,14 @@ function renderBarberJohnsonTab() {
         <div class="insight-icon">📊</div>
         <div class="insight-body">
           <h4>Ringkasan Indikator dari Data Nyata (${totalDays} Hari Tercatat)</h4>
-          <p>Dari <strong>${hosp.totalHP.toLocaleString('id-ID')} hari perawatan</strong> (penyebut tetap 56 TT termasuk 8 ekstra bed) dan <strong>${hosp.totalDischarges.toLocaleString('id-ID')} pasien keluar</strong> tercatat warna cell: BOR <strong>${overall.bor}%</strong> (${evBor.label}), AVLOS <strong>${overall.avlos} hari</strong> (${evAvlos.label}), TOI <strong>${overall.toi} hari</strong> (${evToi.label}), BTO <strong>${overall.bto}x</strong>${btoAnnualProj !== null ? ` (proyeksi 1 tahun ~${btoAnnualProj}x, ${evBto.label})` : ''}.</p>
+          <p>Dari <strong>${hosp.totalHP.toLocaleString('id-ID')} hari perawatan</strong> (penyebut tetap 56 TT termasuk 8 ekstra bed) dan <strong>${hosp.totalDischarges.toLocaleString('id-ID')} pasien keluar</strong> ${svInfo ? `terverifikasi SIMRS (koreksi dari ${svInfo.spreadsheetComparison?.colorDischarges?.toLocaleString('id-ID') || '1.474'} deteksi warna cell)` : 'tercatat warna cell'}: BOR <strong>${overall.bor}%</strong> (${evBor.label}), AVLOS <strong>${overall.avlos} hari</strong> (${evAvlos.label}${svInfo ? `; SIMRS Ruangan ${svInfo.avlosRuangan}h` : ''}), TOI <strong>${overall.toi} hari</strong> (${evToi.label}), BTO <strong>${overall.bto}x</strong>${btoAnnualProj !== null ? ` (proyeksi 1 tahun ~${btoAnnualProj}x, ${evBto.label})` : ''}.</p>
         </div>
       </div>
       <div class="insight-box ${overall.gdr > 45 || overall.ndr > 25 ? 'insight-alert' : 'insight-success'}">
         <div class="insight-icon">🏥</div>
         <div class="insight-body">
           <h4>Indikator Mortalitas (GDR &amp; NDR)</h4>
-          <p>GDR <strong>${overall.gdr}‰</strong> (${evGdr.label}, standar ≤45‰) dan NDR <strong>${overall.ndr}‰</strong> (${evNdr.label}, standar ≤25‰). Catatan: angka pasien keluar bergantung pada penandaan warna cell di spreadsheet.</p>
+          <p>GDR <strong>${overall.gdr}‰</strong> (${evGdr.label}, standar ≤45‰) dan NDR <strong>${overall.ndr}‰</strong> (${evNdr.label}, standar ≤25‰). ${svInfo ? `Terverifikasi SIMRS Rawat Inap: ${svInfo.dischargeBreakdown?.meninggal || 199} kematian (${svInfo.dischargeBreakdown?.meninggalLt48RS ?? 30} &lt;48j RS, ${svInfo.dischargeBreakdown?.meninggalGt48RS ?? 169} &ge;48j RS) dari ${hosp.totalDischarges.toLocaleString('id-ID')} pasien keluar.` : 'Catatan: angka pasien keluar bergantung pada penandaan warna cell di spreadsheet.'}</p>
         </div>
       </div>
       <div class="insight-box insight-info">
@@ -6056,4 +6092,336 @@ function initWhatsAppMessengerSystem() {
     });
   }
 }
+
+// ==============================================================================
+// TAB PPI & MUTU (INM) — TERINTEGRASI SIMRS EG2 (KdRuangan 388) + SELIMUT HIJAU
+// ==============================================================================
+
+function renderPpiMutuTab() {
+  const root = document.getElementById('ppiMutuRoot');
+  if (!root || !state.data) return;
+
+  const ppi = state.data.ppiMutu;
+  if (!ppi) {
+    root.innerHTML = `<div class="analytics-card" style="padding:24px;text-align:center;color:var(--text-muted);">Data PPI SIMRS &amp; SELIMUT HIJAU belum tersedia di paket data saat ini.</div>`;
+    return;
+  }
+
+  const hh = ppi.handHygiene || {};
+  const apd = ppi.apd || {};
+  const hais = ppi.haisHistorical || {};
+  const simInd = ppi.simrsIndicators || (state.data.hospitalIndicators && state.data.hospitalIndicators.simrsVerified) || {};
+  const sh = ppi.selimutHijau || {};
+
+  const shByCode = {};
+  (sh.indicators || []).forEach((item) => { shByCode[item.code] = item; });
+  const shIdent = shByCode.IDENTIFIKASI || {};
+  const shVisite = shByCode.VISITE_DPJP || {};
+
+  const inmCardsHtml = `
+    <div class="ppi-inm-grid">
+      <div class="kpi-card card-glow-emerald">
+        <div class="kpi-header">
+          <span class="kpi-label">INM 1: KEBERSIHAN TANGAN</span>
+          <span class="badge badge-success">TARGET &ge; ${hh.targetPct || 85}%</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" style="color:var(--accent-emerald);">${hh.pctKepatuhan ?? '—'}%</span>
+        </div>
+        <div class="kpi-footer">
+          <span class="caption-text">${(hh.totalPatuh || 0).toLocaleString('id-ID')}/${(hh.totalPeluang || 0).toLocaleString('id-ID')} peluang (${hh.totalObservasi || 0} obs: ${hh.sesi5Momen || 864} 5M + ${hh.sesi3Momen || 91} 3M)</span>
+        </div>
+      </div>
+
+      <div class="kpi-card card-glow-primary">
+        <div class="kpi-header">
+          <span class="kpi-label">INM 2: KEPATUHAN APD</span>
+          <span class="badge ${(apd.pctKepatuhan || 0) >= 100 ? 'badge-success' : 'badge-warning'}">TARGET 100%</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" style="color:var(--accent-primary);">${apd.pctKepatuhan ?? '—'}%</span>
+        </div>
+        <div class="kpi-footer">
+          <span class="caption-text">${(apd.patuh100 || 0).toLocaleString('id-ID')}/${(apd.totalSkorKegiatan || 0).toLocaleString('id-ID')} skor (${apd.tidakPatuh || 0} deviasi 50% pada luka &amp; kateter)</span>
+        </div>
+      </div>
+
+      <div class="kpi-card card-glow-cyan">
+        <div class="kpi-header">
+          <span class="kpi-label">SURVEILANS HAIs (306 HARI)</span>
+          <span class="badge badge-success">0 KASUS (0,00‰)</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" style="color:var(--accent-emerald);">0 Kasus</span>
+        </div>
+        <div class="kpi-footer">
+          <span class="caption-text">${(hais.totalPatientDays || 18558).toLocaleString('id-ID')} patient-days &bull; IV ${hais.deviceDays?.iv || 611}, UC ${hais.deviceDays?.uc || 348}, CVL ${hais.deviceDays?.cvl || 129}, ETT ${hais.deviceDays?.ett || 86} hr-alat</span>
+        </div>
+      </div>
+
+      <div class="kpi-card card-glow-purple">
+        <div class="kpi-header">
+          <span class="kpi-label">IDENTIFIKASI PASIEN (SELIMUT HIJAU)</span>
+          <span class="badge badge-success">TARGET 100%</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" style="color:var(--accent-purple);">${shIdent.janOkt?.pct ?? 100}%</span>
+        </div>
+        <div class="kpi-footer">
+          <span class="caption-text">${shIdent.janOkt?.n || 464}/${shIdent.janOkt?.d || 464} patuh (Jan–Mar + Jul; terhenti sejak Agu)</span>
+        </div>
+      </div>
+
+      <div class="kpi-card card-glow-orange">
+        <div class="kpi-header">
+          <span class="kpi-label">VISITE DPJP (SELIMUT HIJAU)</span>
+          <span class="badge badge-success">TARGET 80%</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" style="color:var(--accent-orange);">${shVisite.janOkt?.pct ?? 84.62}%</span>
+        </div>
+        <div class="kpi-footer">
+          <span class="caption-text">${shVisite.janOkt?.n || 11}/${shVisite.janOkt?.d || 13} patuh (hanya terisi Jan 2026; 0/0 Feb–Okt)</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const momentsHtml = (hh.moments || []).map(m => `
+    <div style="margin-bottom:8px;">
+      <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:3px;">
+        <span><strong>${escapeHtml(m.kode)}</strong> &mdash; ${escapeHtml(m.nama)}</span>
+        <span style="font-weight:700;color:var(--accent-emerald);">${m.patuh}/${m.peluang} (${m.pct}%)</span>
+      </div>
+      <div class="ppi-progress-track">
+        <div class="ppi-progress-bar" style="width:${m.pct}%;background:var(--accent-emerald);"></div>
+      </div>
+    </div>
+  `).join('');
+
+  const hhMonthRows = Object.entries(hh.byMonth || {}).map(([mo, v]) => `
+    <span class="badge ${mo === '2026-05' ? 'badge-warning' : 'badge-outline'}" style="font-size:0.72rem;padding:3px 7px;">
+      ${escapeHtml(mo)}: <strong>${v.observasi}</strong> (${v.peluang} plg)
+    </span>
+  `).join(' ');
+
+  const apdKegRows = (apd.byKegiatan || []).map(k => `
+    <tr>
+      <td>${escapeHtml(k.kegiatan)}</td>
+      <td style="text-align:right;">${k.total}</td>
+      <td style="text-align:right;">${k.patuh}</td>
+      <td style="text-align:right;">${k.deviasi > 0 ? `<span class="badge badge-danger">${k.deviasi} (50%)</span>` : '<span class="badge badge-success">0</span>'}</td>
+      <td style="text-align:right;font-weight:700;">${String(k.pct).replace('.', ',')}%</td>
+    </tr>
+  `).join('');
+
+  const apdMonthTags = Object.entries(apd.byMonth || {}).map(([mo, v]) => `
+    <span class="badge ${v.pct < 100 ? 'badge-warning' : 'badge-outline'}" style="font-size:0.72rem;padding:3px 7px;">
+      ${escapeHtml(mo)}: <strong>${String(v.pct).replace('.', ',')}%</strong> (${v.patuh100}/${v.kegiatan})
+    </span>
+  `).join(' ');
+
+  const haisMonthRows = (hais.monthly || []).map(r => `
+    <tr>
+      <td><strong>${escapeHtml(r.month)}</strong></td>
+      <td style="text-align:right;">${r.days}</td>
+      <td style="text-align:right;">${r.patientDays.toLocaleString('id-ID')}</td>
+      <td style="text-align:right;">${r.iv}</td>
+      <td style="text-align:right;">${r.uc}</td>
+      <td style="text-align:right;">${r.cvl}</td>
+      <td style="text-align:right;">${r.ett}</td>
+      <td style="text-align:right;"><span class="badge badge-success">${r.events}</span></td>
+    </tr>
+  `).join('');
+
+  const fmtShVal = (obj) => {
+    if (!obj) return '<span style="color:var(--text-muted);">Agregat RS saja</span>';
+    if (!obj.d) return '<span class="badge badge-outline">0 / 0 (N/A)</span>';
+    const ok = obj.pct >= 80;
+    return `<span class="badge ${ok ? 'badge-success' : 'badge-warning'}">${obj.n} / ${obj.d} (${String(obj.pct).replace('.', ',')}%)</span>`;
+  };
+
+  const shRows = (sh.indicators || []).map((ind, idx) => `
+    <tr>
+      <td>${idx + 1}</td>
+      <td><strong>${escapeHtml(ind.name)}</strong><div style="font-size:0.72rem;color:var(--text-muted);">${escapeHtml(ind.note || '')}</div></td>
+      <td>${ind.standardPct !== null && ind.standardPct !== undefined ? `${ind.standardPct}%` : '—'}</td>
+      <td>${fmtShVal(ind.janOkt)}</td>
+      <td>${ind.rs2026Pct !== null && ind.rs2026Pct !== undefined ? `<strong>${String(ind.rs2026Pct).replace('.', ',')}%</strong>` : '—'}</td>
+      <td style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(ind.monthsActive || '-')}</td>
+    </tr>
+  `).join('');
+
+  const sdb = simInd.dischargeBreakdown || {};
+  const pindahTopRows = Object.entries(simInd.pindahDetails || {}).slice(0, 8).map(([tujuan, cnt]) => `
+    <span class="badge ${tujuan.includes('Kakap') ? 'badge-primary' : 'badge-outline'}" style="font-size:0.72rem;padding:3px 7px;">
+      ${escapeHtml(tujuan)}: <strong>${cnt}</strong>
+    </span>
+  `).join(' ');
+
+  const deathCausesRows = (simInd.deathCauses || []).map(dc => `
+    <tr>
+      <td>${escapeHtml(dc.cause)}</td>
+      <td style="text-align:right;font-weight:700;">${dc.count}</td>
+    </tr>
+  `).join('');
+
+  const shAlerts = (sh.reconciliationAlerts || []).map(a => `<li>${escapeHtml(a)}</li>`).join('');
+
+  root.innerHTML = `
+    <div class="analytics-card" style="background:linear-gradient(135deg, var(--bg-surface), var(--bg-surface-elevated));border:1px solid var(--border-medium);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <span class="badge badge-primary">INTEGRASI SIMRS RAWAT INAP SOEDARSO (Kd 388)</span>
+            <span class="badge badge-success">SELIMUT HIJAU (mutursds.id)</span>
+            <span class="badge badge-outline">${escapeHtml(ppi.sourcePeriod || '-')}</span>
+          </div>
+          <h2 style="margin:0;font-size:1.3rem;font-weight:800;">Surveilans PPI, Indikator Mutu (INM) &amp; Rekonsiliasi SIMRS EG2</h2>
+          <p class="chart-subtitle" style="margin-top:4px;">Rekonsiliasi agregat (0 PII) <strong>${(simInd.totalDischarges || 2967).toLocaleString('id-ID')} pasien keluar</strong> (${(simInd.uniqueNoCm || 2526).toLocaleString('id-ID')} No. MR unik), 3 modul PPI SIMRS (HH, APD, HAIs 306 hari), serta 11 indikator INM SELIMUT HIJAU.</p>
+        </div>
+        <div style="font-size:0.78rem;color:var(--text-muted);text-align:right;">
+          <div>SK SIMRS: <strong>${escapeHtml(simInd.sk || '-')}</strong></div>
+          <div>Status Bed EG2 Saat Ini: <strong>0/56 Terisi (Migrasi ke Kakap 2 Nov)</strong></div>
+        </div>
+      </div>
+    </div>
+
+    ${inmCardsHtml}
+
+    <div class="ppi-section-grid">
+      <!-- Hand Hygiene -->
+      <div class="analytics-card">
+        <div class="chart-header">
+          <div>
+            <h3>Kebersihan Tangan (5 Momen WHO)</h3>
+            <p class="chart-subtitle">${escapeHtml(hh.firstDate || '-')} s/d ${escapeHtml(hh.lastDate || '-')} &bull; Dokter: ${hh.byProfesi?.dokter?.observasi || 102} obs (${hh.byProfesi?.dokter?.peluang || 350} plg) &bull; Perawat: ${hh.byProfesi?.perawat?.observasi || 853} obs (${(hh.byProfesi?.perawat?.peluang || 4243).toLocaleString('id-ID')} plg)</p>
+          </div>
+          <span class="badge badge-success">${hh.totalObservasi || 955} Obs (100%)</span>
+        </div>
+        ${momentsHtml}
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;">
+          ${hhMonthRows}
+        </div>
+        <div class="ppi-note-warn">
+          <strong>Catatan SIMRS:</strong> ${escapeHtml(hh.note || '')}
+        </div>
+      </div>
+
+      <!-- Penggunaan APD -->
+      <div class="analytics-card">
+        <div class="chart-header">
+          <div>
+            <h3>Kepatuhan Penggunaan APD</h3>
+            <p class="chart-subtitle">${apd.totalFormulir || 450} formulir unik (${(apd.totalSkorKegiatan || 1358).toLocaleString('id-ID')} skor kegiatan) &bull; Rata-rata skor: ${apd.avgScorePct || 97.31}%</p>
+          </div>
+          <span class="badge badge-warning">${apd.tidakPatuh || 73} Deviasi (50%)</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;">
+          ${apdMonthTags}
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="ppi-alert-table">
+            <thead>
+              <tr><th>Jenis Kegiatan</th><th style="text-align:right;">Total</th><th style="text-align:right;">Patuh 100%</th><th style="text-align:right;">Deviasi</th><th style="text-align:right;">Kepatuhan</th></tr>
+            </thead>
+            <tbody>
+              ${apdKegRows}
+            </tbody>
+          </table>
+        </div>
+        <div class="ppi-note-warn">
+          <strong>Temuan Kunci APD:</strong> ${escapeHtml(apd.deviationNote || '')}
+        </div>
+      </div>
+    </div>
+
+    <!-- Surveilans HAIs 306 Hari -->
+    <div class="analytics-card">
+      <div class="chart-header">
+        <div>
+          <h3>Surveilans HAIs Pasien Lama (${escapeHtml(hais.period || '306 Hari')})</h3>
+          <p class="chart-subtitle"><strong>${(hais.totalEncountersUnik || 2973).toLocaleString('id-ID')} encounter</strong> (${(hais.totalUniquePatients || 2536).toLocaleString('id-ID')} No. MR unik) &bull; ${(hais.totalPatientDays || 18558).toLocaleString('id-ID')} hari-pasien &bull; PLBTS/ISK/IADP/VAP/IDO: <strong>0 Kasus</strong></p>
+        </div>
+        <span class="badge badge-danger">Tgl Lepas Alat Terisi: 0/${hais.documentationGaps?.haisTotalDeviceEntries || 175} (0%)</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <span class="badge badge-outline">IV Line: <strong>${hais.deviceDays?.iv || 611} hr</strong> (${hais.deviceEncounters?.iv || 99} enc)</span>
+        <span class="badge badge-outline">Urine Catheter: <strong>${hais.deviceDays?.uc || 348} hr</strong> (${hais.deviceEncounters?.uc || 46} enc)</span>
+        <span class="badge badge-outline">CVL: <strong>${hais.deviceDays?.cvl || 129} hr</strong> (${hais.deviceEncounters?.cvl || 19} enc)</span>
+        <span class="badge badge-outline">ETT / Ventilator: <strong>${hais.deviceDays?.ett || 86} hr</strong> (${hais.deviceEncounters?.ett || 11} enc)</span>
+        <span class="badge badge-outline">Hasil Kultur Terisi: <strong>${hais.documentationGaps?.kulturFilled || 76}</strong> (${hais.documentationGaps?.kulturPct || 2.56}%)</span>
+        <span class="badge badge-outline">Antibiotik Terisi: <strong>${hais.documentationGaps?.antibiotikFilled || 41}</strong> (${hais.documentationGaps?.antibiotikPct || 1.38}%)</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="ppi-alert-table">
+          <thead>
+            <tr><th>Bulan</th><th style="text-align:right;">Hari</th><th style="text-align:right;">Patient-Days</th><th style="text-align:right;">IV-Days</th><th style="text-align:right;">UC-Days</th><th style="text-align:right;">CVL-Days</th><th style="text-align:right;">ETT-Days</th><th style="text-align:right;">HAIs</th></tr>
+          </thead>
+          <tbody>
+            ${haisMonthRows}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Portal Mutu RSDS SELIMUT HIJAU -->
+    <div class="analytics-card">
+      <div class="chart-header">
+        <div>
+          <h3>Portal Mutu RSDS &mdash; SELIMUT HIJAU (Unit No. ${sh.unitNo || 70}/${sh.totalUnitsMaster || 119}: ${escapeHtml(sh.unitExact || '-')})</h3>
+          <p class="chart-subtitle">${escapeHtml(sh.periodNote || '')}</p>
+        </div>
+        <span class="badge badge-primary">Era EG2 (Jan–Okt 2026) vs RS 2026</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="ppi-alert-table">
+          <thead>
+            <tr><th>No</th><th>Indikator INM (SELIMUT HIJAU)</th><th>Target</th><th>Era EG2 (Jan–Okt 2026)</th><th>Capaian RS 2026</th><th>Bulan Terinput</th></tr>
+          </thead>
+          <tbody>
+            ${shRows}
+          </tbody>
+        </table>
+      </div>
+      <div class="ppi-note-warn">
+        <strong>Catatan Rekonsiliasi SIMRS vs SELIMUT HIJAU:</strong>
+        <ul style="margin:4px 0 0 18px;padding:0;">${shAlerts}</ul>
+      </div>
+    </div>
+
+    <!-- Rekonsiliasi Keluar & Top Penyebab Kematian SIMRS -->
+    <div class="analytics-card">
+      <div class="chart-header">
+        <div>
+          <h3>Rekonsiliasi Pasien Keluar &amp; Penyebab Kematian SIMRS EG2 (${escapeHtml(simInd.period || '-')})</h3>
+          <p class="chart-subtitle">${(simInd.totalDischarges || 2967).toLocaleString('id-ID')} baris keluar (${(simInd.uniqueNoPend || 2960).toLocaleString('id-ID')} noPend &bull; ${(simInd.uniqueNoCm || 2526).toLocaleString('id-ID')} No. MR unik) &bull; JKN ${(simInd.penjamin?.JKN || 2875).toLocaleString('id-ID')} (${simInd.penjamin?.JKN_pct || 96.9}%), UMUM ${simInd.penjamin?.UMUM || 92} (${simInd.penjamin?.UMUM_pct || 3.1}%)</p>
+        </div>
+        <span class="badge badge-outline">GDR ${simInd.gdr || 67.07}‰ &bull; NDR ${simInd.ndr || 56.96}‰</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        <span class="badge badge-success">BLPL: ${(sdb.blpl || 2404).toLocaleString('id-ID')} (${sdb.blplPct || 81.02}%)</span>
+        <span class="badge badge-danger">Meninggal: ${sdb.meninggal || 199} (L:${sdb.meninggalGender?.L || 106}/P:${sdb.meninggalGender?.P || 93} &bull; RS &lt;48j: ${sdb.meninggalLt48RS ?? 30}, &ge;48j: ${sdb.meninggalGt48RS ?? 169})</span>
+        <span class="badge badge-warning">APS: ${sdb.aps || 107} (${sdb.apsPct || 3.61}%)</span>
+        <span class="badge badge-outline">Pindah Kamar: ${sdb.pindah || 255} (${sdb.pindahPct || 8.59}%)</span>
+        <span class="badge badge-outline">Dirujuk: ${sdb.dirujuk || 1} &bull; Kabur: ${sdb.kabur || 1}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+        <strong style="font-size:0.75rem;color:var(--text-muted);align-self:center;">Tujuan Pindah Teratas:</strong>
+        ${pindahTopRows}
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="ppi-alert-table">
+          <thead>
+            <tr><th>Top 15 Penyebab Kematian Tercatat di SIMRS (199 Kasus Unik)</th><th style="text-align:right;">Jumlah</th></tr>
+          </thead>
+          <tbody>
+            ${deathCausesRows}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
 

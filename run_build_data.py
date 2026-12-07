@@ -709,6 +709,17 @@ def run():
     with open("hospital_indicators.json", "w") as f_hosp:
         json.dump(hospital_indicators, f_hosp, indent=2)
 
+    try:
+        import integrate_indicators
+        enrichment = integrate_indicators.load_simrs_mutu_enrichment()
+        if enrichment:
+            hospital_indicators = integrate_indicators.reconcile_hospital_indicators(hospital_indicators, enrichment)
+            with open("hospital_indicators.json", "w", encoding="utf-8") as f_hosp:
+                json.dump(hospital_indicators, f_hosp, ensure_ascii=False, indent=2)
+    except Exception as exc:
+        print(f"[WARN] Lewati rekonsiliasi SIMRS opsional: {exc}")
+        enrichment = None
+
     CLINICAL_DIAGNOSES = [
         ("Anemia (Semua Jenis)", [r"\bANEMIA\b"]),
         ("Chronic Kidney Disease (CKD / GGK)", [r"\bCKD\b", r"CHRONIC KIDNEY", r"GAGAL GINJAL KRONIK"]),
@@ -785,6 +796,10 @@ def run():
         "recentDays": recent_days,
         "today": recent_days.get(latest_date)
     }
+
+    if enrichment:
+        import integrate_indicators
+        integrate_indicators.apply_enrichment_to_payload(payload, hospital_indicators, enrichment)
 
     with open("dashboard_data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)

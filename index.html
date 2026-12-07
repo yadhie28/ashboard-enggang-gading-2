@@ -154,6 +154,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
           <span>Kronologi Rawat Pasien</span>
         </button>
+        <button class="tab-btn" data-tab="tabPpiMutu" id="btnTabPpiMutu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>PPI &amp; Mutu (INM)</span>
+        </button>
         <button class="tab-btn" data-tab="tabJasaPelayanan" id="btnTabJasaPelayanan">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
           <span>Analisis Jasa Pelayanan</span>
@@ -442,6 +446,8 @@
           </div>
         </div>
       </div>
+
+      <div id="bjSimrsVerifyBanner"></div>
 
 
       <!-- 4 PARAMETER EFISIENSI: 4 DIAGRAM TERPISAH & VARIATIF DIBANDINGKAN STANDAR DEPKES (POSISI ATAS) -->
@@ -1032,6 +1038,15 @@
             <h3>Pilih Pasien untuk Menampilkan / Membuat Kronologi Rawat</h3>
             <p>Pilih salah satu pasien di atas, cari berdasarkan Nomor RM / Nama, atau klik tombol "Kronologi" pada tabel Direktori Pasien / Detail Bed.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: SURVEILANS PPI, INDIKATOR NASIONAL MUTU (INM) & SELIMUT HIJAU -->
+    <section id="tabPpiMutu" class="tab-content">
+      <div id="ppiMutuRoot" class="ppi-mutu-root">
+        <div class="analytics-card" style="text-align:center;padding:32px;color:var(--text-muted);">
+          Memuat data Surveilans PPI SIMRS &amp; SELIMUT HIJAU Ruang Enggang Gading 2...
         </div>
       </div>
     </section>
