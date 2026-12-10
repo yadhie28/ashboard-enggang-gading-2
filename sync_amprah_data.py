@@ -170,7 +170,7 @@ def build_amprah_payload(
     farmasi_dokumen = []
     farmasi_available = False
     farmasi_note = ""
-    if farmasi_raw and room_key == "kakap":
+    if farmasi_raw:
         farmasi_available = True
         details_by_no = farmasi_raw.get("details_by_no_pesan", {})
         for row in farmasi_raw.get("amprah_list", []):

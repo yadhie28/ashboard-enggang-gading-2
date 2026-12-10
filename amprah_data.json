@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-10 09:43:02 WIB",
+    "generated_at": "2026-12-10 09:51:46 WIB",
     "room_key": "enggang_gading",
     "room_label": "Ruang Enggang Gading 2",
     "period_start": "2026-01-05",
@@ -26,13 +26,13 @@
       }
     },
     "farmasi": {
-      "available": false,
-      "note": "Akses SIMRS Rawat Inap (192.168.234.100/rawatinap/pesanbarang) pada sesi saat ini terbatas pada hak akses Ruang Kakap. Untuk menampilkan amprah Farmasi Enggang Gading 2, jalankan sinkronisasi menggunakan akun SIMRS unit Enggang Gading.",
-      "total_dokumen": 0,
-      "sudah_dikirim": 0,
-      "belum_dikirim": 0,
+      "available": true,
+      "note": "",
+      "total_dokumen": 46,
+      "sudah_dikirim": 44,
+      "belum_dikirim": 2,
       "dibatalkan": 0,
-      "total_item_baris": 0
+      "total_item_baris": 250
     }
   },
   "logistik_dokumen": [
@@ -10687,5 +10687,3242 @@
       "total_keluar": 7.0
     }
   ],
-  "farmasi_dokumen": []
+  "farmasi_dokumen": [
+    {
+      "no_pesan": "2610261294",
+      "tanggal": "2026-10-26",
+      "tanggal_waktu": "2026-10-26 11:37:56",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2610001583",
+      "no_konfirmasi": "2610260084",
+      "status": "Sudah Dikirim",
+      "total_item": 7,
+      "total_qty_pesan": 62.0,
+      "total_qty_konfirmasi": 62.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-10-26 13:08:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331220",
+          "nama_barang": "ECG PAPER 210*300 MESIN PHILIPS",
+          "satuan": "Pack",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-10-26 13:08:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020160145",
+          "nama_barang": "OneScrub/Poliwash 4% 500ml",
+          "satuan": "Botol",
+          "jumlah_pesan": "12.00",
+          "tgl_terima": "2026-10-26 13:08:00.000",
+          "jumlah_konfirmasi": 12
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-10-26 13:08:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "16.00",
+          "tgl_terima": "2026-10-26 13:08:00.000",
+          "jumlah_konfirmasi": 16
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330029",
+          "nama_barang": "BLOOD LANCET",
+          "satuan": "Box",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-10-26 13:08:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-10-26 13:08:00.000",
+          "jumlah_konfirmasi": 1
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2610191096",
+      "tanggal": "2026-10-19",
+      "tanggal_waktu": "2026-10-19 10:58:24",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2610001115",
+      "no_konfirmasi": "2610190044",
+      "status": "Sudah Dikirim",
+      "total_item": 6,
+      "total_qty_pesan": 72.0,
+      "total_qty_konfirmasi": 72.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180549",
+          "nama_barang": "Topi Operasi",
+          "satuan": "Box",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-10-19 11:09:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-10-19 11:09:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "30.00",
+          "tgl_terima": "2026-10-19 11:09:00.000",
+          "jumlah_konfirmasi": 30
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-10-19 11:09:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330029",
+          "nama_barang": "BLOOD LANCET",
+          "satuan": "Box",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-10-19 11:09:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-10-19 11:09:00.000",
+          "jumlah_konfirmasi": 15
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2610150714",
+      "tanggal": "2026-10-15",
+      "tanggal_waktu": "2026-10-15 09:29:37",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2610000896",
+      "no_konfirmasi": "2610150023",
+      "status": "Sudah Dikirim",
+      "total_item": 1,
+      "total_qty_pesan": 15.0,
+      "total_qty_konfirmasi": 15.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-10-15 09:32:00.000",
+          "jumlah_konfirmasi": 15
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2610120837",
+      "tanggal": "2026-10-12",
+      "tanggal_waktu": "2026-10-12 10:11:42",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2610000670",
+      "no_konfirmasi": "2610120037",
+      "status": "Sudah Dikirim",
+      "total_item": 6,
+      "total_qty_pesan": 102.0,
+      "total_qty_konfirmasi": 102.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-10-12 10:57:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "30.00",
+          "tgl_terima": "2026-10-12 10:57:00.000",
+          "jumlah_konfirmasi": 30
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180315",
+          "nama_barang": "Kasa 3,6 M X 10 Cm",
+          "satuan": "Rol",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-10-12 10:57:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330029",
+          "nama_barang": "BLOOD LANCET",
+          "satuan": "Box",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-10-12 10:57:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-10-12 10:57:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-10-12 10:57:00.000",
+          "jumlah_konfirmasi": 10
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2610051075",
+      "tanggal": "2026-10-05",
+      "tanggal_waktu": "2026-10-05 10:48:35",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2610000250",
+      "no_konfirmasi": "2610050074",
+      "status": "Sudah Dikirim",
+      "total_item": 6,
+      "total_qty_pesan": 78.0,
+      "total_qty_konfirmasi": 78.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330967",
+          "nama_barang": "MASKER N95 (A)",
+          "satuan": "Pcs",
+          "jumlah_pesan": "20.00",
+          "tgl_terima": "2026-10-05 13:15:00.000",
+          "jumlah_konfirmasi": 20
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "20.00",
+          "tgl_terima": "2026-10-05 13:15:00.000",
+          "jumlah_konfirmasi": 20
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180315",
+          "nama_barang": "Kasa 3,6 M X 10 Cm",
+          "satuan": "Rol",
+          "jumlah_pesan": "20.00",
+          "tgl_terima": "2026-10-05 13:15:00.000",
+          "jumlah_konfirmasi": 20
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180007",
+          "nama_barang": "ALKOHOL 70% @1l",
+          "satuan": "Botol",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-10-05 13:15:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "16.00",
+          "tgl_terima": "2026-10-05 13:15:00.000",
+          "jumlah_konfirmasi": 16
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180440",
+          "nama_barang": "Povidon Iodin 300ml",
+          "satuan": "Botol",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-10-05 13:15:00.000",
+          "jumlah_konfirmasi": 1
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2609141290",
+      "tanggal": "2026-09-14",
+      "tanggal_waktu": "2026-09-14 14:17:12",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2609000925",
+      "no_konfirmasi": "2609150014",
+      "status": "Sudah Dikirim",
+      "total_item": 12,
+      "total_qty_pesan": 217.0,
+      "total_qty_konfirmasi": 217.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020160145",
+          "nama_barang": "OneScrub/Poliwash 4% 500ml",
+          "satuan": "Botol",
+          "jumlah_pesan": ".00",
+          "tgl_terima": "2026-09-15 08:16:00.000",
+          "jumlah_konfirmasi": 0
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180007",
+          "nama_barang": "ALKOHOL 70% @1l",
+          "satuan": "Botol",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-09-15 08:16:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "40.00",
+          "tgl_terima": "2026-09-15 08:16:00.000",
+          "jumlah_konfirmasi": 40
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": ".00",
+          "tgl_terima": "2026-09-15 08:16:00.000",
+          "jumlah_konfirmasi": 0
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-09-15 08:16:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "12.00",
+          "tgl_terima": "2026-09-15 08:16:00.000",
+          "jumlah_konfirmasi": 12
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330011",
+          "nama_barang": "AQUA JELLY/MY JELLY 82 GR",
+          "satuan": "Tube",
+          "jumlah_pesan": "4.00",
+          "tgl_terima": "2026-09-15 08:16:00.000",
+          "jumlah_konfirmasi": 4
+        },
+        {
+          "no": 8,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330590",
+          "nama_barang": "ASEPTAN/MEDIKACARE 0.5% 500ML",
+          "satuan": "Botol",
+          "jumlah_pesan": "12.00",
+          "tgl_terima": "2026-09-15 08:16:00.000",
+          "jumlah_konfirmasi": 12
+        },
+        {
+          "no": 9,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "80.00",
+          "tgl_terima": "2026-09-15 08:16:00.000",
+          "jumlah_konfirmasi": 80
+        },
+        {
+          "no": 10,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180315",
+          "nama_barang": "Kasa 3,6 M X 10 Cm",
+          "satuan": "Rol",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-09-15 08:16:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 11,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180607",
+          "nama_barang": "H2O2 3% @ 1 liter",
+          "satuan": "Botol",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-09-15 08:16:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 12,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330029",
+          "nama_barang": "BLOOD LANCET",
+          "satuan": "Box",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-09-15 08:16:00.000",
+          "jumlah_konfirmasi": 2
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2609070909",
+      "tanggal": "2026-09-07",
+      "tanggal_waktu": "2026-09-07 10:24:14",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2609000467",
+      "no_konfirmasi": "2609070055",
+      "status": "Sudah Dikirim",
+      "total_item": 9,
+      "total_qty_pesan": 141.0,
+      "total_qty_konfirmasi": 141.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-09-07 11:53:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-09-07 11:53:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331248",
+          "nama_barang": "POLIFIX 5 CM X 5 M (2 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "6.00",
+          "tgl_terima": "2026-09-07 11:53:00.000",
+          "jumlah_konfirmasi": 6
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330029",
+          "nama_barang": "BLOOD LANCET",
+          "satuan": "Box",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-09-07 11:53:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020160145",
+          "nama_barang": "OneScrub/Poliwash 4% 500ml",
+          "satuan": "Botol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-09-07 11:53:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-09-07 11:53:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "6.00",
+          "tgl_terima": "2026-09-07 11:53:00.000",
+          "jumlah_konfirmasi": 6
+        },
+        {
+          "no": 8,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180315",
+          "nama_barang": "Kasa 3,6 M X 10 Cm",
+          "satuan": "Rol",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-09-07 11:53:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 9,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "6.00",
+          "tgl_terima": "2026-09-07 11:53:00.000",
+          "jumlah_konfirmasi": 6
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2608311639",
+      "tanggal": "2026-08-31",
+      "tanggal_waktu": "2026-08-31 13:53:19",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2608002143",
+      "no_konfirmasi": "2608310089",
+      "status": "Sudah Dikirim",
+      "total_item": 1,
+      "total_qty_pesan": 10.0,
+      "total_qty_konfirmasi": 10.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-08-31 14:39:00.000",
+          "jumlah_konfirmasi": 10
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2608311308",
+      "tanggal": "2026-08-31",
+      "tanggal_waktu": "2026-08-31 12:01:04",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2608002120",
+      "no_konfirmasi": "2608310066",
+      "status": "Sudah Dikirim",
+      "total_item": 1,
+      "total_qty_pesan": 10.0,
+      "total_qty_konfirmasi": 10.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-08-31 13:32:00.000",
+          "jumlah_konfirmasi": 10
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2608240345",
+      "tanggal": "2026-08-24",
+      "tanggal_waktu": "2026-08-24 08:36:36",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2608001630",
+      "no_konfirmasi": "2608240016",
+      "status": "Sudah Dikirim",
+      "total_item": 7,
+      "total_qty_pesan": 72.0,
+      "total_qty_konfirmasi": 72.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-08-24 08:49:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020160145",
+          "nama_barang": "OneScrub/Poliwash 4% 500ml",
+          "satuan": "Botol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-08-24 08:49:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-08-24 08:49:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-08-24 08:49:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330590",
+          "nama_barang": "ASEPTAN/MEDIKACARE 0.5% 500ML",
+          "satuan": "Botol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-08-24 08:49:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "20.00",
+          "tgl_terima": "2026-08-24 08:49:00.000",
+          "jumlah_konfirmasi": 20
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-08-24 08:49:00.000",
+          "jumlah_konfirmasi": 10
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2608190371",
+      "tanggal": "2026-08-19",
+      "tanggal_waktu": "2026-08-19 08:30:37",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2608001391",
+      "no_konfirmasi": "2608190068",
+      "status": "Sudah Dikirim",
+      "total_item": 1,
+      "total_qty_pesan": 8.0,
+      "total_qty_konfirmasi": 8.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "8.00",
+          "tgl_terima": "2026-08-19 15:17:00.000",
+          "jumlah_konfirmasi": 8
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2608190365",
+      "tanggal": "2026-08-19",
+      "tanggal_waktu": "2026-08-19 08:28:55",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2608001390",
+      "no_konfirmasi": "2608190067",
+      "status": "Sudah Dikirim",
+      "total_item": 1,
+      "total_qty_pesan": 8.0,
+      "total_qty_konfirmasi": 8.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "8.00",
+          "tgl_terima": "2026-08-19 15:17:00.000",
+          "jumlah_konfirmasi": 8
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2608101568",
+      "tanggal": "2026-08-10",
+      "tanggal_waktu": "2026-08-10 13:20:36",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2608000723",
+      "no_konfirmasi": "2608100097",
+      "status": "Sudah Dikirim",
+      "total_item": 2,
+      "total_qty_pesan": 3.0,
+      "total_qty_konfirmasi": 3.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-08-10 14:11:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330029",
+          "nama_barang": "BLOOD LANCET",
+          "satuan": "Box",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-08-10 14:11:00.000",
+          "jumlah_konfirmasi": 1
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2608101557",
+      "tanggal": "2026-08-10",
+      "tanggal_waktu": "2026-08-10 13:16:07",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2608000724",
+      "no_konfirmasi": "2608100098",
+      "status": "Sudah Dikirim",
+      "total_item": 2,
+      "total_qty_pesan": 25.0,
+      "total_qty_konfirmasi": 25.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-08-10 14:11:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020160145",
+          "nama_barang": "OneScrub/Poliwash 4% 500ml",
+          "satuan": "Botol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-08-10 14:11:00.000",
+          "jumlah_konfirmasi": 10
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2608101351",
+      "tanggal": "2026-08-10",
+      "tanggal_waktu": "2026-08-10 11:50:59",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2608000691",
+      "no_konfirmasi": "2608100065",
+      "status": "Sudah Dikirim",
+      "total_item": 1,
+      "total_qty_pesan": 12.0,
+      "total_qty_konfirmasi": 12.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330590",
+          "nama_barang": "ASEPTAN/MEDIKACARE 0.5% 500ML",
+          "satuan": "Botol",
+          "jumlah_pesan": "12.00",
+          "tgl_terima": "2026-08-10 12:11:00.000",
+          "jumlah_konfirmasi": 12
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2608101288",
+      "tanggal": "2026-08-10",
+      "tanggal_waktu": "2026-08-10 11:32:46",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2608000690",
+      "no_konfirmasi": "2608100064",
+      "status": "Sudah Dikirim",
+      "total_item": 2,
+      "total_qty_pesan": 25.0,
+      "total_qty_konfirmasi": 25.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-08-10 12:11:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-08-10 12:11:00.000",
+          "jumlah_konfirmasi": 10
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2608040293",
+      "tanggal": "2026-08-04",
+      "tanggal_waktu": "2026-08-04 08:13:53",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "",
+      "no_konfirmasi": "",
+      "status": "Belum Dikirim",
+      "total_item": 1,
+      "total_qty_pesan": 15.0,
+      "total_qty_konfirmasi": 0.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": 15,
+          "tgl_terima": null,
+          "jumlah_konfirmasi": null
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2608040274",
+      "tanggal": "2026-08-04",
+      "tanggal_waktu": "2026-08-04 08:08:34",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2608000192",
+      "no_konfirmasi": "2608040006",
+      "status": "Sudah Dikirim",
+      "total_item": 5,
+      "total_qty_pesan": 44.0,
+      "total_qty_konfirmasi": 44.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-08-04 08:13:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-08-04 08:13:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330029",
+          "nama_barang": "BLOOD LANCET",
+          "satuan": "Box",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-08-04 08:13:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-08-04 08:13:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-08-04 08:13:00.000",
+          "jumlah_konfirmasi": 15
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2608030733",
+      "tanggal": "2026-08-03",
+      "tanggal_waktu": "2026-08-03 09:54:23",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2608000084",
+      "no_konfirmasi": "2608030053",
+      "status": "Sudah Dikirim",
+      "total_item": 1,
+      "total_qty_pesan": 15.0,
+      "total_qty_konfirmasi": 15.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-08-03 10:01:00.000",
+          "jumlah_konfirmasi": 15
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2607270506",
+      "tanggal": "2026-07-27",
+      "tanggal_waktu": "2026-07-27 08:55:58",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2607001627",
+      "no_konfirmasi": "2607270031",
+      "status": "Sudah Dikirim",
+      "total_item": 6,
+      "total_qty_pesan": 70.0,
+      "total_qty_konfirmasi": 70.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-07-27 09:20:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-07-27 09:20:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "30.00",
+          "tgl_terima": "2026-07-27 09:20:00.000",
+          "jumlah_konfirmasi": 30
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-07-27 09:20:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330029",
+          "nama_barang": "BLOOD LANCET",
+          "satuan": "Box",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-07-27 09:20:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330590",
+          "nama_barang": "ASEPTAN/MEDIKACARE 0.5% 500ML",
+          "satuan": "Botol",
+          "jumlah_pesan": "12.00",
+          "tgl_terima": "2026-07-27 09:20:00.000",
+          "jumlah_konfirmasi": 12
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2607200407",
+      "tanggal": "2026-07-20",
+      "tanggal_waktu": "2026-07-20 08:40:56",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2607001108",
+      "no_konfirmasi": "2607200021",
+      "status": "Sudah Dikirim",
+      "total_item": 7,
+      "total_qty_pesan": 131.0,
+      "total_qty_konfirmasi": 131.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331645",
+          "nama_barang": "POT URINE 50 ML NON STERILE",
+          "satuan": "Pcs",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-07-20 08:58:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330029",
+          "nama_barang": "BLOOD LANCET",
+          "satuan": "Box",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-07-20 08:58:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331248",
+          "nama_barang": "POLIFIX 5 CM X 5 M (2 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": ".00",
+          "tgl_terima": "2026-07-20 08:58:00.000",
+          "jumlah_konfirmasi": 0
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-07-20 08:58:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-07-20 08:58:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-07-20 08:58:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-07-20 08:58:00.000",
+          "jumlah_konfirmasi": 10
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2607060910",
+      "tanggal": "2026-07-06",
+      "tanggal_waktu": "2026-07-06 10:31:54",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2607000281",
+      "no_konfirmasi": "2607060027",
+      "status": "Sudah Dikirim",
+      "total_item": 8,
+      "total_qty_pesan": 61.0,
+      "total_qty_konfirmasi": 61.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "3.00",
+          "tgl_terima": "2026-07-06 10:33:00.000",
+          "jumlah_konfirmasi": 3
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331220",
+          "nama_barang": "ECG PAPER 210*300 MESIN PHILIPS",
+          "satuan": "Pack",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-07-06 10:33:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330590",
+          "nama_barang": "ASEPTAN/MEDIKACARE 0.5% 500ML",
+          "satuan": "Botol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-07-06 10:33:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-07-06 10:33:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "6.00",
+          "tgl_terima": "2026-07-06 10:33:00.000",
+          "jumlah_konfirmasi": 6
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "3.00",
+          "tgl_terima": "2026-07-06 10:33:00.000",
+          "jumlah_konfirmasi": 3
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331736",
+          "nama_barang": "PAPER ECG 210MMx140MMx142",
+          "satuan": "Pack",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-07-06 10:33:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 8,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331645",
+          "nama_barang": "POT URINE 50 ML NON STERILE",
+          "satuan": "Pcs",
+          "jumlah_pesan": "20.00",
+          "tgl_terima": "2026-07-06 10:33:00.000",
+          "jumlah_konfirmasi": 20
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2606150892",
+      "tanggal": "2026-06-15",
+      "tanggal_waktu": "2026-06-15 11:01:48",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2606000874",
+      "no_konfirmasi": "2606150052",
+      "status": "Sudah Dikirim",
+      "total_item": 7,
+      "total_qty_pesan": 163.0,
+      "total_qty_konfirmasi": 163.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180440",
+          "nama_barang": "Povidon Iodin 300ml",
+          "satuan": "Botol",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-06-15 12:33:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-06-15 12:33:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330029",
+          "nama_barang": "BLOOD LANCET",
+          "satuan": "Box",
+          "jumlah_pesan": "6.00",
+          "tgl_terima": "2026-06-15 12:33:00.000",
+          "jumlah_konfirmasi": 6
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180315",
+          "nama_barang": "Kasa 3,6 M X 10 Cm",
+          "satuan": "Rol",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-06-15 12:33:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-06-15 12:33:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "70.00",
+          "tgl_terima": "2026-06-15 12:33:00.000",
+          "jumlah_konfirmasi": 70
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-06-15 12:33:00.000",
+          "jumlah_konfirmasi": 10
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2606081007",
+      "tanggal": "2026-06-08",
+      "tanggal_waktu": "2026-06-08 10:56:59",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2606000453",
+      "no_konfirmasi": "2606080051",
+      "status": "Sudah Dikirim",
+      "total_item": 7,
+      "total_qty_pesan": 101.0,
+      "total_qty_konfirmasi": 101.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-06-08 10:59:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-06-08 10:59:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331645",
+          "nama_barang": "POT URINE 50 ML NON STERILE",
+          "satuan": "Pcs",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-06-08 10:59:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330029",
+          "nama_barang": "BLOOD LANCET",
+          "satuan": "Box",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-06-08 10:59:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "20.00",
+          "tgl_terima": "2026-06-08 10:59:00.000",
+          "jumlah_konfirmasi": 20
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-06-08 10:59:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "4.00",
+          "tgl_terima": "2026-06-08 10:59:00.000",
+          "jumlah_konfirmasi": 4
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2606020544",
+      "tanggal": "2026-06-02",
+      "tanggal_waktu": "2026-06-02 08:56:47",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2606000028",
+      "no_konfirmasi": "2606020022",
+      "status": "Sudah Dikirim",
+      "total_item": 6,
+      "total_qty_pesan": 29.0,
+      "total_qty_konfirmasi": 29.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "7.00",
+          "tgl_terima": "2026-06-02 09:03:00.000",
+          "jumlah_konfirmasi": 7
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-06-02 09:03:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330029",
+          "nama_barang": "BLOOD LANCET",
+          "satuan": "Box",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-06-02 09:03:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "7.00",
+          "tgl_terima": "2026-06-02 09:03:00.000",
+          "jumlah_konfirmasi": 7
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330011",
+          "nama_barang": "AQUA JELLY/MY JELLY 82 GR",
+          "satuan": "Tube",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-06-02 09:03:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-06-02 09:03:00.000",
+          "jumlah_konfirmasi": 10
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2605250635",
+      "tanggal": "2026-05-25",
+      "tanggal_waktu": "2026-05-25 09:21:05",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2605001510",
+      "no_konfirmasi": "2605250028",
+      "status": "Sudah Dikirim",
+      "total_item": 7,
+      "total_qty_pesan": 126.0,
+      "total_qty_konfirmasi": 126.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020160145",
+          "nama_barang": "OneScrub/Poliwash 4% 500ml",
+          "satuan": "Botol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-05-25 09:21:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-05-25 09:21:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "6.00",
+          "tgl_terima": "2026-05-25 09:21:00.000",
+          "jumlah_konfirmasi": 6
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-05-25 09:21:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-05-25 09:21:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331645",
+          "nama_barang": "POT URINE 50 ML NON STERILE",
+          "satuan": "Pcs",
+          "jumlah_pesan": "20.00",
+          "tgl_terima": "2026-05-25 09:21:00.000",
+          "jumlah_konfirmasi": 20
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "20.00",
+          "tgl_terima": "2026-05-25 09:21:00.000",
+          "jumlah_konfirmasi": 20
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2605180513",
+      "tanggal": "2026-05-18",
+      "tanggal_waktu": "2026-05-18 08:53:13",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2605001037",
+      "no_konfirmasi": "2605180078",
+      "status": "Sudah Dikirim",
+      "total_item": 6,
+      "total_qty_pesan": 94.0,
+      "total_qty_konfirmasi": 94.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-05-18 11:41:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "30.00",
+          "tgl_terima": "2026-05-18 11:41:00.000",
+          "jumlah_konfirmasi": 30
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-05-18 11:41:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "17.00",
+          "tgl_terima": "2026-05-18 11:41:00.000",
+          "jumlah_konfirmasi": 17
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "7.00",
+          "tgl_terima": "2026-05-18 11:41:00.000",
+          "jumlah_konfirmasi": 7
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180315",
+          "nama_barang": "Kasa 3,6 M X 10 Cm",
+          "satuan": "Rol",
+          "jumlah_pesan": "28.00",
+          "tgl_terima": "2026-05-18 11:41:00.000",
+          "jumlah_konfirmasi": 28
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2605110391",
+      "tanggal": "2026-05-11",
+      "tanggal_waktu": "2026-05-11 08:41:49",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2605000587",
+      "no_konfirmasi": "2605110020",
+      "status": "Sudah Dikirim",
+      "total_item": 8,
+      "total_qty_pesan": 169.0,
+      "total_qty_konfirmasi": 169.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-05-11 08:52:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-05-11 08:52:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "4.00",
+          "tgl_terima": "2026-05-11 08:52:00.000",
+          "jumlah_konfirmasi": 4
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-05-11 08:52:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-05-11 08:52:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180315",
+          "nama_barang": "Kasa 3,6 M X 10 Cm",
+          "satuan": "Rol",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-05-11 08:52:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331116",
+          "nama_barang": "POT URINE STERILE 60 ML",
+          "satuan": "Pcs",
+          "jumlah_pesan": "20.00",
+          "tgl_terima": "2026-05-11 08:52:00.000",
+          "jumlah_konfirmasi": 20
+        },
+        {
+          "no": 8,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-05-11 08:52:00.000",
+          "jumlah_konfirmasi": 15
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2605040508",
+      "tanggal": "2026-05-04",
+      "tanggal_waktu": "2026-05-04 09:31:05",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2605000071",
+      "no_konfirmasi": "2605040036",
+      "status": "Sudah Dikirim",
+      "total_item": 5,
+      "total_qty_pesan": 77.0,
+      "total_qty_konfirmasi": 77.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-05-04 10:20:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-05-04 10:20:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-05-04 10:20:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-05-04 10:20:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-05-04 10:20:00.000",
+          "jumlah_konfirmasi": 2
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2604280405",
+      "tanggal": "2026-04-28",
+      "tanggal_waktu": "2026-04-28 08:38:46",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2604001678",
+      "no_konfirmasi": "2604280005",
+      "status": "Sudah Dikirim",
+      "total_item": 1,
+      "total_qty_pesan": 2.0,
+      "total_qty_konfirmasi": 2.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-04-28 08:43:00.000",
+          "jumlah_konfirmasi": 2
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2604270587",
+      "tanggal": "2026-04-27",
+      "tanggal_waktu": "2026-04-27 09:25:11",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2604001588",
+      "no_konfirmasi": "2604270032",
+      "status": "Sudah Dikirim",
+      "total_item": 7,
+      "total_qty_pesan": 141.0,
+      "total_qty_konfirmasi": 141.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-04-27 09:52:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180315",
+          "nama_barang": "Kasa 3,6 M X 10 Cm",
+          "satuan": "Rol",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-04-27 09:52:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-04-27 09:52:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180549",
+          "nama_barang": "Topi Operasi",
+          "satuan": "Box",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-04-27 09:52:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-04-27 09:52:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-04-27 09:52:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-04-27 09:52:00.000",
+          "jumlah_konfirmasi": 15
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2604200974",
+      "tanggal": "2026-04-20",
+      "tanggal_waktu": "2026-04-20 10:41:17",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2604001128",
+      "no_konfirmasi": "2604200048",
+      "status": "Sudah Dikirim",
+      "total_item": 6,
+      "total_qty_pesan": 117.0,
+      "total_qty_konfirmasi": 117.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020160145",
+          "nama_barang": "OneScrub/Poliwash 4% 500ml",
+          "satuan": "Botol",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-04-20 10:42:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-04-20 10:42:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-04-20 10:42:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180315",
+          "nama_barang": "Kasa 3,6 M X 10 Cm",
+          "satuan": "Rol",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-04-20 10:42:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "20.00",
+          "tgl_terima": "2026-04-20 10:42:00.000",
+          "jumlah_konfirmasi": 20
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330984",
+          "nama_barang": "ASEPTAN/ CHLORHEXIDINE 0.5% 500ML (A)",
+          "satuan": "Botol",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-04-20 10:42:00.000",
+          "jumlah_konfirmasi": 15
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2604140958",
+      "tanggal": "2026-04-14",
+      "tanggal_waktu": "2026-04-14 11:34:32",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2604000845",
+      "no_konfirmasi": "2604150013",
+      "status": "Sudah Dikirim",
+      "total_item": 5,
+      "total_qty_pesan": 96.0,
+      "total_qty_konfirmasi": 96.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180007",
+          "nama_barang": "ALKOHOL 70% @1l",
+          "satuan": "Botol",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-04-15 09:00:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020160145",
+          "nama_barang": "OneScrub/Poliwash 4% 500ml",
+          "satuan": "Botol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-04-15 09:00:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-04-15 09:00:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "20.00",
+          "tgl_terima": "2026-04-15 09:00:00.000",
+          "jumlah_konfirmasi": 20
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180315",
+          "nama_barang": "Kasa 3,6 M X 10 Cm",
+          "satuan": "Rol",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-04-15 09:00:00.000",
+          "jumlah_konfirmasi": 50
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2604061773",
+      "tanggal": "2026-04-06",
+      "tanggal_waktu": "2026-04-06 16:04:32",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2604000332",
+      "no_konfirmasi": "2604070003",
+      "status": "Sudah Dikirim",
+      "total_item": 4,
+      "total_qty_pesan": 38.0,
+      "total_qty_konfirmasi": 38.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-04-07 08:02:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-04-07 08:02:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-04-07 08:02:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330029",
+          "nama_barang": "BLOOD LANCET",
+          "satuan": "Box",
+          "jumlah_pesan": "6.00",
+          "tgl_terima": "2026-04-07 08:02:00.000",
+          "jumlah_konfirmasi": 6
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2603160556",
+      "tanggal": "2026-03-16",
+      "tanggal_waktu": "2026-03-16 09:44:42",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2603001042",
+      "no_konfirmasi": "2603160040",
+      "status": "Sudah Dikirim",
+      "total_item": 10,
+      "total_qty_pesan": 232.0,
+      "total_qty_konfirmasi": 232.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-03-16 11:12:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020160145",
+          "nama_barang": "OneScrub/Poliwash 4% 500ml",
+          "satuan": "Botol",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-03-16 11:12:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330011",
+          "nama_barang": "AQUA JELLY/MY JELLY 82 GR",
+          "satuan": "Tube",
+          "jumlah_pesan": "6.00",
+          "tgl_terima": "2026-03-16 11:12:00.000",
+          "jumlah_konfirmasi": 6
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-03-16 11:12:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-03-16 11:12:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330984",
+          "nama_barang": "ASEPTAN/ CHLORHEXIDINE 0.5% 500ML (A)",
+          "satuan": "Botol",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-03-16 11:12:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331645",
+          "nama_barang": "POT URINE 50 ML NON STERILE",
+          "satuan": "Pcs",
+          "jumlah_pesan": ".00",
+          "tgl_terima": "2026-03-16 11:12:00.000",
+          "jumlah_konfirmasi": 0
+        },
+        {
+          "no": 8,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "25.00",
+          "tgl_terima": "2026-03-16 11:12:00.000",
+          "jumlah_konfirmasi": 25
+        },
+        {
+          "no": 9,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180549",
+          "nama_barang": "Topi Operasi",
+          "satuan": "Box",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-03-16 11:12:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 10,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "100.00",
+          "tgl_terima": "2026-03-16 11:12:00.000",
+          "jumlah_konfirmasi": 100
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2603090576",
+      "tanggal": "2026-03-09",
+      "tanggal_waktu": "2026-03-09 09:49:26",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2603000598",
+      "no_konfirmasi": "2603090064",
+      "status": "Sudah Dikirim",
+      "total_item": 9,
+      "total_qty_pesan": 95.0,
+      "total_qty_konfirmasi": 95.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-03-09 11:34:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180007",
+          "nama_barang": "ALKOHOL 70% @1l",
+          "satuan": "Botol",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-03-09 11:34:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330011",
+          "nama_barang": "AQUA JELLY/MY JELLY 82 GR",
+          "satuan": "Tube",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-03-09 11:34:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-03-09 11:34:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330984",
+          "nama_barang": "ASEPTAN/ CHLORHEXIDINE 0.5% 500ML (A)",
+          "satuan": "Botol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-03-09 11:34:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-03-09 11:34:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-03-09 11:34:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 8,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-03-09 11:34:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 9,
+          "jenis_barang": "BHP",
+          "kd_barang": "020160145",
+          "nama_barang": "OneScrub/Poliwash 4% 500ml",
+          "satuan": "Botol",
+          "jumlah_pesan": "7.00",
+          "tgl_terima": "2026-03-09 11:34:00.000",
+          "jumlah_konfirmasi": 7
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2603020559",
+      "tanggal": "2026-03-02",
+      "tanggal_waktu": "2026-03-02 09:35:16",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2603000030",
+      "no_konfirmasi": "2603020018",
+      "status": "Sudah Dikirim",
+      "total_item": 9,
+      "total_qty_pesan": 132.0,
+      "total_qty_konfirmasi": 132.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "20.00",
+          "tgl_terima": "2026-03-02 09:41:00.000",
+          "jumlah_konfirmasi": 20
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020160145",
+          "nama_barang": "OneScrub/Poliwash 4% 500ml",
+          "satuan": "Botol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-03-02 09:41:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331645",
+          "nama_barang": "POT URINE 50 ML NON STERILE",
+          "satuan": "Pcs",
+          "jumlah_pesan": "20.00",
+          "tgl_terima": "2026-03-02 09:41:00.000",
+          "jumlah_konfirmasi": 20
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-03-02 09:41:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-03-02 09:41:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330984",
+          "nama_barang": "ASEPTAN/ CHLORHEXIDINE 0.5% 500ML (A)",
+          "satuan": "Botol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-03-02 09:41:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-03-02 09:41:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 8,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-03-02 09:41:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 9,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-03-02 09:41:00.000",
+          "jumlah_konfirmasi": 5
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2602230417",
+      "tanggal": "2026-02-23",
+      "tanggal_waktu": "2026-02-23 09:21:01",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2602001973",
+      "no_konfirmasi": "2602230042",
+      "status": "Sudah Dikirim",
+      "total_item": 10,
+      "total_qty_pesan": 146.0,
+      "total_qty_konfirmasi": 146.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330029",
+          "nama_barang": "BLOOD LANCET",
+          "satuan": "Box",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-02-23 10:56:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-02-23 10:56:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330011",
+          "nama_barang": "AQUA JELLY/MY JELLY 82 GR",
+          "satuan": "Tube",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-02-23 10:56:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-02-23 10:56:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-02-23 10:56:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-02-23 10:56:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-02-23 10:56:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 8,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "8.00",
+          "tgl_terima": "2026-02-23 10:56:00.000",
+          "jumlah_konfirmasi": 8
+        },
+        {
+          "no": 9,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331645",
+          "nama_barang": "POT URINE 50 ML NON STERILE",
+          "satuan": "Pcs",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-02-23 10:56:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 10,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330984",
+          "nama_barang": "ASEPTAN/ CHLORHEXIDINE 0.5% 500ML (A)",
+          "satuan": "Botol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-02-23 10:56:00.000",
+          "jumlah_konfirmasi": 10
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2602180395",
+      "tanggal": "2026-02-18",
+      "tanggal_waktu": "2026-02-18 09:19:33",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2602001557",
+      "no_konfirmasi": "2602180022",
+      "status": "Sudah Dikirim",
+      "total_item": 8,
+      "total_qty_pesan": 96.0,
+      "total_qty_konfirmasi": 96.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180549",
+          "nama_barang": "Topi Operasi",
+          "satuan": "Box",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-02-18 09:24:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-02-18 09:24:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-02-18 09:24:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330984",
+          "nama_barang": "ASEPTAN/ CHLORHEXIDINE 0.5% 500ML (A)",
+          "satuan": "Botol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-02-18 09:24:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "30.00",
+          "tgl_terima": "2026-02-18 09:24:00.000",
+          "jumlah_konfirmasi": 30
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331247",
+          "nama_barang": "POLIFIX 10 CM X 5 M (4 INCH)",
+          "satuan": "Rol",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-02-18 09:24:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331645",
+          "nama_barang": "POT URINE 50 ML NON STERILE",
+          "satuan": "Pcs",
+          "jumlah_pesan": "30.00",
+          "tgl_terima": "2026-02-18 09:24:00.000",
+          "jumlah_konfirmasi": 30
+        },
+        {
+          "no": 8,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-02-18 09:24:00.000",
+          "jumlah_konfirmasi": 10
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2602090144",
+      "tanggal": "2026-02-09",
+      "tanggal_waktu": "2026-02-09 07:30:46",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2602000734",
+      "no_konfirmasi": "2602090006",
+      "status": "Sudah Dikirim",
+      "total_item": 6,
+      "total_qty_pesan": 48.0,
+      "total_qty_konfirmasi": 48.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": ".00",
+          "tgl_terima": "2026-02-09 07:36:00.000",
+          "jumlah_konfirmasi": 0
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-02-09 07:36:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020160145",
+          "nama_barang": "OneScrub/Poliwash 4% 500ml",
+          "satuan": "Botol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-02-09 07:36:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331489",
+          "nama_barang": "HANDSCOEN POWDER FREE UK L (BOX)",
+          "satuan": "Box",
+          "jumlah_pesan": "15.00",
+          "tgl_terima": "2026-02-09 07:36:00.000",
+          "jumlah_konfirmasi": 15
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180315",
+          "nama_barang": "Kasa 3,6 M X 10 Cm",
+          "satuan": "Rol",
+          "jumlah_pesan": "20.00",
+          "tgl_terima": "2026-02-09 07:36:00.000",
+          "jumlah_konfirmasi": 20
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180549",
+          "nama_barang": "Topi Operasi",
+          "satuan": "Box",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-02-09 07:36:00.000",
+          "jumlah_konfirmasi": 1
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2602020456",
+      "tanggal": "2026-02-02",
+      "tanggal_waktu": "2026-02-02 09:10:19",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2602000077",
+      "no_konfirmasi": "2602020053",
+      "status": "Sudah Dikirim",
+      "total_item": 9,
+      "total_qty_pesan": 89.0,
+      "total_qty_konfirmasi": 89.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020160145",
+          "nama_barang": "OneScrub/Poliwash 4% 500ml",
+          "satuan": "Botol",
+          "jumlah_pesan": ".00",
+          "tgl_terima": "2026-02-02 10:50:00.000",
+          "jumlah_konfirmasi": 0
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331268",
+          "nama_barang": "POLIFIX 15 CM X 5 CM ( 6 INCH )",
+          "satuan": "Pcs",
+          "jumlah_pesan": "8.00",
+          "tgl_terima": "2026-02-02 10:50:00.000",
+          "jumlah_konfirmasi": 8
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-02-02 10:50:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-02-02 10:50:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180607",
+          "nama_barang": "H2O2 3% @ 1 liter",
+          "satuan": "Botol",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-02-02 10:50:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180315",
+          "nama_barang": "Kasa 3,6 M X 10 Cm",
+          "satuan": "Rol",
+          "jumlah_pesan": "50.00",
+          "tgl_terima": "2026-02-02 10:50:00.000",
+          "jumlah_konfirmasi": 50
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180007",
+          "nama_barang": "ALKOHOL 70% @1l",
+          "satuan": "Botol",
+          "jumlah_pesan": "1.00",
+          "tgl_terima": "2026-02-02 10:50:00.000",
+          "jumlah_konfirmasi": 1
+        },
+        {
+          "no": 8,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "20.00",
+          "tgl_terima": "2026-02-02 10:50:00.000",
+          "jumlah_konfirmasi": 20
+        },
+        {
+          "no": 9,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330029",
+          "nama_barang": "BLOOD LANCET",
+          "satuan": "Box",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-02-02 10:50:00.000",
+          "jumlah_konfirmasi": 2
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2601260497",
+      "tanggal": "2026-01-26",
+      "tanggal_waktu": "2026-01-26 09:26:20",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2601002004",
+      "no_konfirmasi": "2601260044",
+      "status": "Sudah Dikirim",
+      "total_item": 4,
+      "total_qty_pesan": 2012.0,
+      "total_qty_konfirmasi": 2012.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020180350",
+          "nama_barang": "Masker Disposible Tie On Hope",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2000.00",
+          "tgl_terima": "2026-01-26 09:50:00.000",
+          "jumlah_konfirmasi": 2000
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020160145",
+          "nama_barang": "OneScrub/Poliwash 4% 500ml",
+          "satuan": "Botol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-01-26 09:50:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 3,
+          "jenis_barang": "implant",
+          "kd_barang": "900010763",
+          "nama_barang": "poliaxial 6,5x40",
+          "satuan": "Pcs",
+          "jumlah_pesan": ".00",
+          "tgl_terima": "2026-01-26 09:50:00.000",
+          "jumlah_konfirmasi": 0
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-01-26 09:50:00.000",
+          "jumlah_konfirmasi": 2
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2601190668",
+      "tanggal": "2026-01-19",
+      "tanggal_waktu": "2026-01-19 09:46:40",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2601001342",
+      "no_konfirmasi": "2601190045",
+      "status": "Sudah Dikirim",
+      "total_item": 6,
+      "total_qty_pesan": 90.0,
+      "total_qty_konfirmasi": 90.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "implant",
+          "kd_barang": "900010763",
+          "nama_barang": "poliaxial 6,5x40",
+          "satuan": "Pcs",
+          "jumlah_pesan": ".00",
+          "tgl_terima": "2026-01-19 10:11:00.000",
+          "jumlah_konfirmasi": 0
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "30.00",
+          "tgl_terima": "2026-01-19 10:11:00.000",
+          "jumlah_konfirmasi": 30
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "18.00",
+          "tgl_terima": "2026-01-19 10:11:00.000",
+          "jumlah_konfirmasi": 18
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020160145",
+          "nama_barang": "OneScrub/Poliwash 4% 500ml",
+          "satuan": "Botol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-01-19 10:11:00.000",
+          "jumlah_konfirmasi": 10
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331645",
+          "nama_barang": "POT URINE 50 ML NON STERILE",
+          "satuan": "Pcs",
+          "jumlah_pesan": "30.00",
+          "tgl_terima": "2026-01-19 10:11:00.000",
+          "jumlah_konfirmasi": 30
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330029",
+          "nama_barang": "BLOOD LANCET",
+          "satuan": "Box",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-01-19 10:11:00.000",
+          "jumlah_konfirmasi": 2
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2601121820",
+      "tanggal": "2026-01-12",
+      "tanggal_waktu": "2026-01-12 17:10:50",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2601000845",
+      "no_konfirmasi": "2601130020",
+      "status": "Sudah Dikirim",
+      "total_item": 7,
+      "total_qty_pesan": 67.0,
+      "total_qty_konfirmasi": 67.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": "2.00",
+          "tgl_terima": "2026-01-13 09:02:00.000",
+          "jumlah_konfirmasi": 2
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330008",
+          "nama_barang": "ALKOHOL SWAB",
+          "satuan": "Box",
+          "jumlah_pesan": "5.00",
+          "tgl_terima": "2026-01-13 09:02:00.000",
+          "jumlah_konfirmasi": 5
+        },
+        {
+          "no": 3,
+          "jenis_barang": "Reagen",
+          "kd_barang": "000050078",
+          "nama_barang": "BLOOD GROUPING PLATE",
+          "satuan": "Box",
+          "jumlah_pesan": ".00",
+          "tgl_terima": "2026-01-13 09:02:00.000",
+          "jumlah_konfirmasi": 0
+        },
+        {
+          "no": 4,
+          "jenis_barang": "implant",
+          "kd_barang": "900010763",
+          "nama_barang": "poliaxial 6,5x40",
+          "satuan": "Pcs",
+          "jumlah_pesan": ".00",
+          "tgl_terima": "2026-01-13 09:02:00.000",
+          "jumlah_konfirmasi": 0
+        },
+        {
+          "no": 5,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": "20.00",
+          "tgl_terima": "2026-01-13 09:02:00.000",
+          "jumlah_konfirmasi": 20
+        },
+        {
+          "no": 6,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": "30.00",
+          "tgl_terima": "2026-01-13 09:02:00.000",
+          "jumlah_konfirmasi": 30
+        },
+        {
+          "no": 7,
+          "jenis_barang": "BHP",
+          "kd_barang": "020160145",
+          "nama_barang": "OneScrub/Poliwash 4% 500ml",
+          "satuan": "Botol",
+          "jumlah_pesan": "10.00",
+          "tgl_terima": "2026-01-13 09:02:00.000",
+          "jumlah_konfirmasi": 10
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2601060488",
+      "tanggal": "2026-01-06",
+      "tanggal_waktu": "2026-01-06 09:08:48",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "",
+      "no_konfirmasi": "",
+      "status": "Belum Dikirim",
+      "total_item": 5,
+      "total_qty_pesan": 64.0,
+      "total_qty_konfirmasi": 0.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": 10,
+          "tgl_terima": null,
+          "jumlah_konfirmasi": null
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": 30,
+          "tgl_terima": null,
+          "jumlah_konfirmasi": null
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330984",
+          "nama_barang": "ASEPTAN/ CHLORHEXIDINE 0.5% 500ML (A)",
+          "satuan": "Botol",
+          "jumlah_pesan": 10,
+          "tgl_terima": null,
+          "jumlah_konfirmasi": null
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": 4,
+          "tgl_terima": null,
+          "jumlah_konfirmasi": null
+        },
+        {
+          "no": 5,
+          "jenis_barang": "implant",
+          "kd_barang": "900010763",
+          "nama_barang": "poliaxial 6,5x40",
+          "satuan": "Pcs",
+          "jumlah_pesan": 10,
+          "tgl_terima": null,
+          "jumlah_konfirmasi": null
+        }
+      ],
+      "error": ""
+    },
+    {
+      "no_pesan": "2601060488",
+      "tanggal": "2026-01-06",
+      "tanggal_waktu": "2026-01-06 09:08:48",
+      "ruangan_pemesan": "Ruang Enggang Gading II",
+      "ruangan_tujuan": "Gudang Farmasi",
+      "no_kirim": "2601000254",
+      "no_konfirmasi": "2601060026",
+      "status": "Sudah Dikirim",
+      "total_item": 5,
+      "total_qty_pesan": 64.0,
+      "total_qty_konfirmasi": 0.0,
+      "items": [
+        {
+          "no": 1,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330276",
+          "nama_barang": "Masker Disposible Earlope",
+          "satuan": "Box",
+          "jumlah_pesan": 10,
+          "tgl_terima": null,
+          "jumlah_konfirmasi": null
+        },
+        {
+          "no": 2,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330798",
+          "nama_barang": "HANDSCOEN POWDER FREE UK M @ 100 PCS",
+          "satuan": "Box",
+          "jumlah_pesan": 30,
+          "tgl_terima": null,
+          "jumlah_konfirmasi": null
+        },
+        {
+          "no": 3,
+          "jenis_barang": "BHP",
+          "kd_barang": "020330984",
+          "nama_barang": "ASEPTAN/ CHLORHEXIDINE 0.5% 500ML (A)",
+          "satuan": "Botol",
+          "jumlah_pesan": 10,
+          "tgl_terima": null,
+          "jumlah_konfirmasi": null
+        },
+        {
+          "no": 4,
+          "jenis_barang": "BHP",
+          "kd_barang": "020331188",
+          "nama_barang": "GLUCOSE STRIP NIPRO",
+          "satuan": "Pcs",
+          "jumlah_pesan": 4,
+          "tgl_terima": null,
+          "jumlah_konfirmasi": null
+        },
+        {
+          "no": 5,
+          "jenis_barang": "implant",
+          "kd_barang": "900010763",
+          "nama_barang": "poliaxial 6,5x40",
+          "satuan": "Pcs",
+          "jumlah_pesan": 10,
+          "tgl_terima": null,
+          "jumlah_konfirmasi": null
+        }
+      ],
+      "error": ""
+    }
+  ]
 }
