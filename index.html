@@ -162,6 +162,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
           <span>Analisis Jasa Pelayanan</span>
         </button>
+        <button class="tab-btn" data-tab="tabAmprah" id="btnTabAmprah">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span>Amprah Logistik &amp; Farmasi</span>
+        </button>
       </div>
 
       <!-- Quick Filter Chips (Shown when Bed Map or Directory is active) -->
@@ -1056,6 +1060,9 @@
       <div id="jasaPelayananRoot" class="jp-wrapper"></div>
     </section>
 
+    <!-- TAB 8: AMPRAH LOGISTIK, ATIK & FARMASI -->
+    <section id="tabAmprah" class="tab-content"></section>
+
     <!-- Sumber Data Footer (Otomatis dari Data Nyata) -->
     <footer id="dashboardSourceFooter" style="margin-top:1.5rem; padding:0.75rem 1rem; border-top:1px solid var(--border-color, #e2e8f0); font-size:0.78rem; color:var(--text-muted, #64748b); text-align:center;">
       Sumber: Google Sheets LAPORAN EG 2A/2B 2026 &bull; tab tanggal terakhir: — &bull; ditarik: — &bull; — pasien
@@ -1668,6 +1675,7 @@
   <script src="fhir_adapter.js?v=20261204_01"></script>
   <script src="jasa_pelayanan_data.js?v=20261204_01"></script>
   <script src="jasa_pelayanan.js?v=20261204_01"></script>
+  <script src="amprah_module.js?v=20261210-1"></script>
   <script src="app.js?v=20261204_01"></script>
 </body>
 </html>

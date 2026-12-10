@@ -492,6 +492,9 @@ function setupEventListeners() {
       if (targetId === 'tabChronology') {
         renderChronologyTab();
       }
+      if (targetId === 'tabAmprah' && window.AmprahModule) {
+        window.AmprahModule.init();
+      }
     });
   });
 
