@@ -1,10 +1,13 @@
 {
   "meta": {
-    "generated_at": "2026-12-10 09:51:46 WIB",
+    "generated_at": "2026-12-10 10:28:55 WIB",
     "room_key": "enggang_gading",
     "room_label": "Ruang Enggang Gading 2",
     "period_start": "2026-01-05",
     "period_end": "2026-10-22",
+    "date_filter_start": "",
+    "date_filter_end": "2026-11-02",
+    "transition_note": "Periode transisi Ruang Enggang Gading 2: hingga 2 November 2026",
     "sources": {
       "logistik_atik": "http://192.168.234.14/logistik/permintaan-barang",
       "farmasi": "http://192.168.234.100/rawatinap/pesanbarang"
