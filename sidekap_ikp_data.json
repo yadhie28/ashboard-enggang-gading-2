@@ -1,0 +1,187 @@
+{
+  "source": "SIDEKAP RSUD dr. Soedarso",
+  "source_url": "https://mutursds.id/sidekap/",
+  "as_of": "2026-12-12",
+  "as_of_label": "12 Desember 2026",
+  "year": 2026,
+  "unit_display": "Ruang Enggang Gading 2",
+  "sidekap_unit_name": "Ruangan Enggang Gading",
+  "unit_scope_note": "Catatan struktur SIDEKAP: master unit SIDEKAP belum memisahkan Enggang Gading 1 & 2 (seluruhnya tercatat pada 'Ruangan Enggang Gading'). Menampilkan 8 insiden unik yang melibatkan Ruangan Enggang Gading (5 sebagai pelapor, 5 sebagai lokasi/terkait), dengan penanda khusus untuk laporan yang eksplisit menyebut EG 2.",
+  "unit_summary": {
+    "total_unique": 8,
+    "as_reporter": 5,
+    "as_location": 5,
+    "explicit_sub_unit": 1,
+    "by_type": {
+      "KPCS": 2,
+      "KTD": 2,
+      "KTC": 1,
+      "KNC": 3,
+      "Sentinel": 0
+    },
+    "by_outcome": {
+      "Tidak Ada Cedera": 7,
+      "Cedera Ringan": 0,
+      "Cedera Sedang": 0,
+      "Cedera Berat": 0,
+      "Kematian": 1
+    }
+  },
+  "hospital_summary_2026": {
+    "total_entries": 1058,
+    "by_type": {
+      "KPCS": 656,
+      "KTD": 150,
+      "KTC": 138,
+      "KNC": 113,
+      "Sentinel": 1
+    },
+    "by_outcome": {
+      "Tidak Ada Cedera": 929,
+      "Cedera Ringan": 88,
+      "Cedera Sedang": 24,
+      "Cedera Berat": 8,
+      "Kematian": 9
+    }
+  },
+  "monthly_2026": [
+    { "month": "2026-01", "label": "Jan", "unit_reporter": 0, "unit_involved": 0, "rs_total": 0 },
+    { "month": "2026-02", "label": "Feb", "unit_reporter": 0, "unit_involved": 0, "rs_total": 0 },
+    { "month": "2026-03", "label": "Mar", "unit_reporter": 0, "unit_involved": 0, "rs_total": 14 },
+    { "month": "2026-04", "label": "Apr", "unit_reporter": 1, "unit_involved": 1, "rs_total": 185 },
+    { "month": "2026-05", "label": "Mei", "unit_reporter": 0, "unit_involved": 2, "rs_total": 103 },
+    { "month": "2026-06", "label": "Jun", "unit_reporter": 0, "unit_involved": 0, "rs_total": 34 },
+    { "month": "2026-07", "label": "Jul", "unit_reporter": 1, "unit_involved": 1, "rs_total": 125 },
+    { "month": "2026-08", "label": "Agu", "unit_reporter": 1, "unit_involved": 2, "rs_total": 82 },
+    { "month": "2026-09", "label": "Sep", "unit_reporter": 1, "unit_involved": 1, "rs_total": 138 },
+    { "month": "2026-10", "label": "Okt", "unit_reporter": 1, "unit_involved": 1, "rs_total": 164 },
+    { "month": "2026-11", "label": "Nov", "unit_reporter": 0, "unit_involved": 0, "rs_total": 134 },
+    { "month": "2026-12", "label": "Des*", "unit_reporter": 0, "unit_involved": 0, "rs_total": 79 }
+  ],
+  "incidents": [
+    {
+      "id": 206,
+      "report_month": "2026-04",
+      "incident_date": "2026-04-29",
+      "reporter_unit": "Ruangan Enggang Gading",
+      "location_unit": "Ruangan Enggang Gading",
+      "role": "keduanya",
+      "type": "KTD",
+      "outcome": "Tidak Ada Cedera",
+      "title": "Kebakaran pemanas air pasien",
+      "recurring": "Tidak",
+      "explicit_sub_unit": false,
+      "sub_unit_note": "Ruangan Enggang Gading (tidak menyebut nomor lantai)"
+    },
+    {
+      "id": 259,
+      "report_month": "2026-05",
+      "incident_date": "2026-05-07",
+      "reporter_unit": "IGD",
+      "location_unit": "Ruangan Enggang Gading",
+      "role": "lokasi",
+      "type": "KTD",
+      "outcome": "Kematian",
+      "title": "Pasien meninggal setelah UGD tanpa pendampingan perawat",
+      "recurring": "Tidak",
+      "explicit_sub_unit": false,
+      "sub_unit_note": "Menyebut 'enggang gading' (tidak spesifik lantai)"
+    },
+    {
+      "id": 280,
+      "report_month": "2026-05",
+      "incident_date": "2026-03-02",
+      "reporter_unit": "IRM",
+      "location_unit": "Ruangan Enggang Gading",
+      "role": "lokasi",
+      "type": "KTC",
+      "outcome": "Tidak Ada Cedera",
+      "title": "Pasien dirawat inap tanpa penerbitan SEP",
+      "recurring": "Ya",
+      "explicit_sub_unit": false,
+      "sub_unit_note": "Ruangan Enggang Gading (tidak menyebut nomor lantai)"
+    },
+    {
+      "id": 420,
+      "report_month": "2026-07",
+      "incident_date": "2026-07-14",
+      "reporter_unit": "Ruangan Enggang Gading",
+      "location_unit": "Lain-Lain (Depo IGD)",
+      "role": "pelapor",
+      "type": "KNC",
+      "outcome": "Tidak Ada Cedera",
+      "title": "Salah obat",
+      "recurring": "Ya",
+      "explicit_sub_unit": false,
+      "sub_unit_note": "Ruangan Enggang Gading (tidak menyebut nomor lantai)"
+    },
+    {
+      "id": 488,
+      "report_month": "2026-08",
+      "incident_date": "2026-08-06",
+      "reporter_unit": "PPI",
+      "location_unit": "Ruangan Enggang Gading",
+      "role": "lokasi",
+      "type": "KPCS",
+      "outcome": "Tidak Ada Cedera",
+      "title": "Pasien didorong portir dari ranap EG 2 ke HD tidak menggunakan gelang identitas pasien",
+      "recurring": "Tidak",
+      "explicit_sub_unit": true,
+      "sub_unit_note": "Eksplisit menyebut 'ranap eg 2'"
+    },
+    {
+      "id": 538,
+      "report_month": "2026-08",
+      "incident_date": "2026-08-27",
+      "reporter_unit": "Ruangan Enggang Gading",
+      "location_unit": "Instalasi Farmasi",
+      "role": "pelapor",
+      "type": "KNC",
+      "outcome": "Tidak Ada Cedera",
+      "title": "Salah obat",
+      "recurring": "Ya",
+      "explicit_sub_unit": false,
+      "sub_unit_note": "Ruangan Enggang Gading (tidak menyebut nomor lantai)"
+    },
+    {
+      "id": 643,
+      "report_month": "2026-09",
+      "incident_date": "2026-09-19",
+      "reporter_unit": "Ruangan Enggang Gading",
+      "location_unit": "Lain-Lain (-)",
+      "role": "pelapor",
+      "type": "KNC",
+      "outcome": "Tidak Ada Cedera",
+      "title": "Obat tertukar dengan pasien lain",
+      "recurring": "Tidak",
+      "explicit_sub_unit": false,
+      "sub_unit_note": "Ruangan Enggang Gading (tidak menyebut nomor lantai)"
+    },
+    {
+      "id": 851,
+      "report_month": "2026-10",
+      "incident_date": "2026-10-30",
+      "reporter_unit": "Ruangan Enggang Gading",
+      "location_unit": "Ruangan Enggang Gading",
+      "role": "keduanya",
+      "type": "KPCS",
+      "outcome": "Tidak Ada Cedera",
+      "title": "AC error",
+      "recurring": "Ya",
+      "explicit_sub_unit": false,
+      "sub_unit_note": "Ruangan Enggang Gading (tidak menyebut nomor lantai)"
+    }
+  ],
+  "related_chronology_notes": [
+    {
+      "id": 552,
+      "report_month": "2026-08",
+      "reporter_unit": "Ruangan HCU",
+      "location_unit": "Lain-Lain (OK IGD, Lab Mikrobiologi)",
+      "type": "KTD",
+      "outcome": "Tidak Ada Cedera",
+      "title": "Sampel PA hilang",
+      "note": "Tgl insiden 2026-08-17; secara eksplisit menyebut 'enggang gading 2' dalam kronologi laporan Ruangan HCU."
+    }
+  ]
+}
