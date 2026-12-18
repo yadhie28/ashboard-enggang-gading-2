@@ -246,7 +246,7 @@
       const sumHp26 = m26.reduce((s, m) => s + m.clinical.hp, 0);
       const avgYield = sumHp26 > 0 ? sumJl26 / sumHp26 : 0;
       yieldVal = fmtRp(avgYield) + ' / HP';
-      yieldSub = `Rata-rata Jan–Sep 2026 (${sumHp26.toLocaleString('id-ID')} HP)`;
+      yieldSub = `Rata-rata Jan–Okt 2026 (${sumHp26.toLocaleString('id-ID')} HP)`;
     }
 
     const periodTitle = isAll
@@ -304,7 +304,7 @@
 
         <div class="jp-filters">
           <select id="jpFilterPeriod" class="jp-select" aria-label="Pilih Periode">
-            <option value="ALL" ${jpState.period === 'ALL' ? 'selected' : ''}>📅 Semua Periode (Des 2025 – Sep 2026)</option>
+            <option value="ALL" ${jpState.period === 'ALL' ? 'selected' : ''}>📅 Semua Periode (${esc(data.meta.periodRange || 'Des 2025 – Okt 2026')})</option>
             ${data.monthly.map(m => `<option value="${m.period}" ${jpState.period === m.period ? 'selected' : ''}>${esc(m.labelBulan)} (${fmtRpShort(m.nettoTotal)})</option>`).join('')}
           </select>
           <select id="jpFilterStatus" class="jp-select" aria-label="Filter Status Kepegawaian">
@@ -396,7 +396,7 @@
           <div class="modal-header">
             <div>
               <h3 class="modal-title" id="jpModalStaffTitle">Profil Remunerasi Pegawai</h3>
-              <span class="caption-text" id="jpModalStaffSub">Riwayat Jasa Pelayanan Des 2025 – Sep 2026</span>
+              <span class="caption-text" id="jpModalStaffSub">Riwayat Jasa Pelayanan ${esc(data.meta.periodRange || 'Des 2025 – Okt 2026')}</span>
             </div>
             <button class="modal-close-btn" id="jpModalCloseBtn">&times;</button>
           </div>
@@ -425,7 +425,7 @@
         <div class="jp-card jp-span-2">
           <div class="jp-card-header">
             <div>
-              <h3 class="jp-card-title">📈 Tren Bulanan Komposisi Jasa Pelayanan (Des 2025 – Sep 2026)</h3>
+              <h3 class="jp-card-title">📈 Tren Bulanan Komposisi Jasa Pelayanan (${esc(data.meta.periodRange || 'Des 2025 – Okt 2026')})</h3>
               <p class="jp-card-desc">Perbandingan Jasa Tak Langsung, Jasa Langsung R.Inap, dan Proporsi Kebijakan (sudah dideduplikasi dari sheet ganda &amp; revisi).</p>
             </div>
             <div class="jp-legend-inline">
@@ -522,7 +522,7 @@
             </tbody>
             <tfoot>
               <tr class="jp-tfoot-row">
-                <td colspan="2"><strong>TOTAL AKUMULASI (9 PERIODE)</strong></td>
+                <td colspan="2"><strong>TOTAL AKUMULASI (${data.meta.totalPeriods} PERIODE)</strong></td>
                 <td class="num"><strong>${data.meta.totalUniqueStaff} unik</strong></td>
                 <td class="num"><strong>${fmtRp(data.summary.grandJtlBruto)}</strong></td>
                 <td class="num"><strong>${fmtRp(data.summary.grandJlBruto)}</strong></td>
@@ -536,6 +536,66 @@
           </table>
         </div>
       </div>
+
+      ${data.bludOrientasi && Array.isArray(data.bludOrientasi.staff) ? `
+        <div class="jp-card jp-span-2">
+          <div class="jp-card-header">
+            <div>
+              <h3 class="jp-card-title">🎓 Rincian Jasa Pelayanan ${esc(data.bludOrientasi.unit)} — ${esc(data.bludOrientasi.labelBulan)}</h3>
+              <p class="jp-card-desc">
+                Data koreksian final terpisah untuk <strong>${data.bludOrientasi.totalStaff} tenaga BLUD Orientasi</strong> (19 Hari Kerja, Pajak 0%):
+                JKN <strong>${fmtRp(data.bludOrientasi.jknNetto)}</strong> + Pasien Umum <strong>${fmtRp(data.bludOrientasi.umumNetto)}</strong> = Total Netto <strong>${fmtRp(data.bludOrientasi.totalNetto)}</strong>.
+              </p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table jp-table">
+              <thead>
+                <tr>
+                  <th class="num">No</th>
+                  <th>Nama Tenaga BLUD</th>
+                  <th>Kelompok</th>
+                  <th>No. Rekening</th>
+                  <th class="num">Idx Tk.Lsg</th>
+                  <th class="num">HK</th>
+                  <th class="num">JKN Tk.Lsg</th>
+                  <th class="num">Prop. Kebijakan</th>
+                  <th class="num">Netto JKN</th>
+                  <th class="num">Netto Umum</th>
+                  <th class="num">Total Netto</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.bludOrientasi.staff.map(s => `
+                  <tr>
+                    <td class="num">${s.no}</td>
+                    <td><strong>${esc(s.nama)}</strong></td>
+                    <td><span class="jp-mini-badge">${esc(s.kelompok)}</span></td>
+                    <td><code>${esc(s.rekening)}</code></td>
+                    <td class="num">${s.idxTkLsg}</td>
+                    <td class="num">${s.hk}</td>
+                    <td class="num">${fmtRp(s.jknJtl)}</td>
+                    <td class="num">${fmtRp(s.jknKeb)}</td>
+                    <td class="num">${fmtRp(s.jknNetto)}</td>
+                    <td class="num">${fmtRp(s.umumNetto)}</td>
+                    <td class="num"><strong>${fmtRp(s.totalNetto)}</strong></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+              <tfoot>
+                <tr class="jp-tfoot-row">
+                  <td colspan="6"><strong>TOTAL BLUD ORIENTASI (${data.bludOrientasi.totalStaff} TENAGA)</strong></td>
+                  <td class="num"><strong>${fmtRp(data.bludOrientasi.jknJtlBruto)}</strong></td>
+                  <td class="num"><strong>${fmtRp(data.bludOrientasi.jknKebBruto)}</strong></td>
+                  <td class="num"><strong>${fmtRp(data.bludOrientasi.jknNetto)}</strong></td>
+                  <td class="num"><strong>${fmtRp(data.bludOrientasi.umumNetto)}</strong></td>
+                  <td class="num"><strong>${fmtRp(data.bludOrientasi.totalNetto)}</strong></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      ` : ''}
     `;
   }
 
@@ -633,7 +693,7 @@
           <div class="jp-card-header">
             <div>
               <h3 class="jp-card-title">🩺 Korelasi Beban Kerja Klinis (BOR %) vs Yield Jasa Langsung per Hari Perawatan (Rp/HP)</h3>
-              <p class="jp-card-desc">Integrasi data sensus rawat inap Ruang Enggang Gading 2 (<code>hospital_indicators.json</code>) dengan realisasi Jasa Pelayanan JKN, Susulan &amp; Umum Jan–Sep 2026.</p>
+              <p class="jp-card-desc">Integrasi data sensus rawat inap Ruang Enggang Gading 2 (<code>hospital_indicators.json</code>) dengan realisasi Jasa Pelayanan JKN, Susulan &amp; Umum Jan–Okt 2026.</p>
             </div>
             <div class="jp-legend-inline">
               <span><i style="background:#0284c7"></i>BOR (%)</span>
@@ -661,7 +721,7 @@
         <div class="jp-card jp-span-2">
           <div class="jp-card-header">
             <div>
-              <h3 class="jp-card-title">📊 Matriks Integrasi Indikator Mutu RS &amp; Produktivitas Jasa Pelayanan (Jan–Sep 2026)</h3>
+              <h3 class="jp-card-title">📊 Matriks Integrasi Indikator Mutu RS &amp; Produktivitas Jasa Pelayanan (Jan–Okt 2026)</h3>
               <p class="jp-card-desc">Menghubungkan beban kerja asuhan keperawatan (HP/Perawat Aktif) dengan produktivitas finansial per hari rawat dan per episode pulang (klaim).</p>
             </div>
           </div>
